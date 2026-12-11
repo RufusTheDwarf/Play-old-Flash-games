@@ -2,40 +2,16 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+import sys
+
 
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "/RufusTheDwarf/Play-old-Flash-games/releases/download/"
+if __package__ in (None, ''):
+    sys.path.insert(0, str(ROOT))
 
-
-def validate(data, schema):
-    errors = [f"{e.json_path}: {e.message}" for e in Draft202012Validator(schema).iter_errors(data)]
-    if errors:
-        return errors
-    seen = set()
-    for game in data["games"]:
-        game_id = game["id"]
-        if game_id in seen:
-            errors.append(f"Duplicate game ID: {game_id}")
-        seen.add(game_id)
-        for field in ("source_url", "download_url"):
-            try:
-                url = urlsplit(game[field])
-                if url.scheme != "https" or not url.hostname or url.username or url.password or url.fragment or url.port not in (None, 443) or "\\" in game[field]:
-                    raise ValueError("Expected a plain HTTPS URL")
-            except ValueError as exc:
-                errors.append(f"{game_id}: {field}: {exc}")
-        if game["distribution"] == "github_release":
-            try:
-                url = urlsplit(game["download_url"])
-                suffix = url.path[len(PREFIX):].split("/")
-                if url.hostname != "github.com" or not url.path.startswith(PREFIX) or len(suffix) != 2 or not all(suffix) or suffix[0] == "latest" or url.query or any(x in (".", "..") for x in suffix):
-                    errors.append(f"{game_id}: expected a versioned project release asset URL")
-            except ValueError:
-                pass  # malformed URL is reported above
-    return errors
+from launcher.flasharchive.catalog_rules import validate
 
 
 def main():

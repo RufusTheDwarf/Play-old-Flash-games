@@ -1,0 +1,10 @@
+Flash Archive Launcher 0.1.0
+Desktop Edition
+
+The golden age of browser gaming.
+Created and published by Onlyrutsuu
+Developed by RufusTheDwarf
+Copyright (C) 2026 Onlyrutsuu (RufusTheDwarf)
+GPL-3.0-or-later
+
+The localized welcome text is defined in FlashArchive.iss.

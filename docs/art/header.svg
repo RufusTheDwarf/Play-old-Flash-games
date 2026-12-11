@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" role="img" aria-labelledby="title desc">
+  <title id="title">Flash Archive</title>
+  <desc id="desc">A pixel cartridge on a graphite and amber banner</desc>
+  <defs>
+    <linearGradient id="band">
+      <stop offset="0" stop-color="#a22f21"/><stop offset="1" stop-color="#e87a35"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 7h4" stroke="#444039" opacity=".45"/>
+    </pattern>
+  </defs>
+  <path fill="#141414" d="M0 0h960v210H0z"/>
+  <path fill="url(#scan)" d="M0 0h960v210H0z"/>
+  <path fill="url(#band)" d="M0 0h960v5H0zm0 200h960v10H0z"/>
+  <path fill="none" stroke="#674938" d="M24 24h912v160H24zM33 33h894v142H33z"/>
+  <g transform="translate(74 47) scale(4)" shape-rendering="crispEdges">
+    <path fill="#100e0d" d="M3 3h26v26H3z"/>
+    <path fill="#8b8176" d="M4 4h24v1H5v22H4z"/>
+    <path fill="#403a36" d="M5 5h23v22H5z"/>
+    <path fill="#161311" d="M7 7h18v14H7zm1 16h16v1H8zm0 2h16v1H8z"/>
+    <path fill="#a22f21" d="M8 8h16v12H8z"/>
+    <path fill="#e87a35" d="M9 9h14v2H9z"/>
+    <path fill="#ffe09a" d="M17 9h5l-6 5h5l-11 6 4-5h-3z"/>
+    <path fill="#c28d36" d="M9 28h2v3H9zm3 0h2v3h-2zm3 0h2v3h-2zm3 0h2v3h-2zm3 0h2v3h-2z"/>
+  </g>
+  <text x="229" y="101" fill="#ffb453" font-family="Consolas,monospace" font-size="52" font-weight="bold">FLASH ARCHIVE</text>
+  <text x="232" y="137" fill="#eeeeee" font-family="Tahoma,sans-serif" font-size="18">The golden age of browser gaming.</text>
+  <path d="M754 151h118" stroke="#614139"/>
+  <path d="M754 151h24" stroke="#e87a35" stroke-width="4">
+    <animate attributeName="d" values="M754 151h24;M848 151h24;M754 151h24" dur="6s" repeatCount="indefinite"/>
+  </path>
+</svg>

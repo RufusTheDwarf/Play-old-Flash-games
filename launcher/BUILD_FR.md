@@ -1,0 +1,69 @@
+# Flash Archive Desktop Edition / Build Windows
+
+Flash Archive Launcher 0.1.0 est créé et publié par Onlyrutsuu. Le code source original est sous GPL-3.0-or-later.
+
+## Compiler et installer
+
+Double-cliquer sur [Build Flash Archive.cmd](Build%20Flash%20Archive.cmd), ou exécuter depuis la racine du clone.
+
+~~~powershell
+powershell.exe -NoProfile -File .\launcher\build.ps1
+~~~
+
+Le build vérifie Windows x64, réutilise CPython 3.14 x64 et Inno Setup 6.7.x quand ils sont disponibles, et installe les prérequis manquants dans le profil utilisateur. L’amorçage utilise CPython 3.14.11 et Inno Setup 6.7.4, téléchargés chez les éditeurs et vérifiés par SHA-256 et Authenticode. Le build utilise un environnement Python isolé dans launcher/.venv. Le premier build demande Internet.
+
+Après les tests, le script compile le setup, vérifie le démarrage de l’exécutable assemblé, installe Flash Archive dans **%LOCALAPPDATA%\Programs\FlashArchive** et vérifie également le démarrage depuis l’emplacement installé. Le dossier d’une installation existante reste utilisé. L’installation est par utilisateur. Le raccourci Flash Archive se trouve dans le menu Démarrer.
+
+La console attend une validation à la fin, en cas de succès comme d’échec. **launcher/logs/dernier-build.txt** contient le chemin du dernier journal. Le journal principal contient les étapes, sorties standard et erreurs des outils et codes de retour. Les fichiers adjacents détaillent pip, les installateurs et les sondes de démarrage.
+
+Pour les builds lancés par une automatisation, ajouter **-NoPause**. **-BuildOnly** compile et vérifie l’installateur sans l’appliquer. **-PythonPath** et **-IsccPath** permettent de désigner des outils installés ailleurs. **-SkipInstaller** garde la sortie portable complète de développement à titre d’option. Le build normal produit d’abord l’application installable.
+
+## Lancer les sources
+
+Depuis la racine du dépôt, ouvrir PowerShell et exécuter les commandes suivantes.
+
+~~~powershell
+Set-Location launcher
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe tools\prepare_runtime.py
+.\.venv\Scripts\python.exe main.py
+~~~
+
+Importer un SWF local avec **Import SWF...**, puis choisir **Play**. Le catalogue de secours contient zéro jeu approuvé. Les titres en révision restent dans catalog/review-queue.json. Le launcher démarrera avec la bibliothèque locale si GitHub ne répond pas.
+
+## Artefacts et diagnostics
+
+| Sortie dans launcher/dist | Usage |
+| --- | --- |
+| FlashArchive/FlashArchive.exe | Paquet de test assemblé à utiliser avec tout son dossier, dont _internal et runtime. |
+| FlashArchive-Setup.exe | Assistant anglais ou français avec raccourci Bureau facultatif pour une installation manuelle. |
+| SHA256SUMS.txt | Empreintes des artefacts produits par le build courant. |
+| BUILD_REPORT.txt | Environnement, versions, moteur, statut Authenticode et chemin de l’installation vérifiée. |
+| FlashArchive-Portable.zip | Sortie complète en mode -SkipInstaller. |
+
+PyInstaller conserve ses fichiers intermédiaires dans launcher/.build-cache/pyinstaller. Un ancien EXE de travail dans launcher/build ne contient pas les DLL Python. Exécuter Flash Archive depuis le menu Démarrer ou garder ensemble tous les fichiers d’un paquet assemblé.
+
+Pour choisir un autre Ruffle stable, fournir ensemble **-RuffleTag** et **-RuffleSha256**. Le script compare cette empreinte au digest officiel et vérifie le ZIP lui-même. Le build épingle Ruffle v0.8.0. Son archive upstream a pour SHA-256 7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82. Le paquet inclut les notices et le README upstream. Les roues du build sont verrouillées en version. Les sorties peuvent différer d’une machine ou d’une date à l’autre.
+
+## Comportement et mises à jour
+
+- **Catalogue**. Le JSON est identifié par le dépôt, la branche main, son chemin et ses versions de schéma et de contenu. Le cache survit à une réponse invalide, à une régression de version ou à une panne. Les adresses GitHub des jeux sont figées sur un tag catalog-X.Y.Z. Un jeu HTTPS externe autorisé peut rediriger sur son propre hôte.
+- **Téléchargements**. Un transfert de fichier à la fois. Les interruptions réseau transitoires peuvent être retentées deux fois. La taille et le SHA-256 sont vérifiés avant installation. La reprise partielle n'est pas proposée.
+- **Ruffle**. Settings permet de trouver les versions officielles, d’en installer une et de réactiver un moteur local antérieur ou le moteur fourni. La bascule concerne les prochains lancements. Le processus déjà ouvert continue avec son moteur. Les préversions suivent les tags alpha, beta et rc. Les builds nightly datés restent hors de ce canal.
+- **Launcher**. Check for Updates lit les releases vX.Y.Z et éventuellement leurs préversions. Le setup doit posséder un digest GitHub, une signature Authenticode valide et un certificat éditeur dont l’empreinte est inscrite dans releases.py. L’utilisateur confirme le téléchargement, puis le lancement. Le build local 0.1.0 est sans signature et sans certificat épinglé. Il affiche les releases admissibles et dirige vers GitHub.
+- **Fréquence**. Les deux vérifications au démarrage sont configurables indépendamment et répétées par défaut toutes les six heures. L’installation automatique de Ruffle est désactivée par défaut. Les programmes de mise à jour du launcher exigent toujours une confirmation.
+
+L’empreinte publiée par GitHub protège contre les transferts corrompus. Une compromission du canal en amont peut remplacer ensemble jeu ou moteur et empreinte. Pour le launcher, épingler les certificats réels avant de publier, utiliser une signature horodatée, prévoir le renouvellement en gardant temporairement les anciens et nouveaux certificats et générer les empreintes après signature. La provenance du moteur et du catalogue reste liée aux comptes GitHub upstream et projet. Les propriétés Windows et la mention Onlyrutsuu sont des métadonnées d’éditeur.
+
+## Données
+
+Le programme par défaut se trouve dans %LOCALAPPDATA%\Programs\FlashArchive. Le dossier %LOCALAPPDATA%\FlashArchive contient games, runtime, catalog, downloads, saves, ruffle-config, ruffle-cache, logs et settings.json. Le launcher lit les anciens emplacements de cache et moteur du pack. Une configuration JSON illisible est conservée sous un nouveau nom et signalée. Les mises à niveau et la désinstallation ne retirent que les fichiers du programme enregistrés par Inno Setup et ses raccourcis.
+
+Ruffle utilise le dossier saves pour ses objets partagés locaux sur disque. La clé de sauvegarde peut dépendre de l’URL ou du chemin du jeu et du comportement du SWF. La réactivation d’un moteur conserve les arguments de stockage. La portabilité entre un navigateur, un emplacement SWF différent et une autre machine reste à vérifier jeu par jeu. Le launcher demande à Ruffle de refuser les liens externes, les connexions TCP Flash et les accès locaux non interactifs. Les accès réseau HTTP des SWF restent possibles. Le profil Ruffle initial désactive OpenH264, ce qui évite le téléchargement automatique du codec. Les préférences existantes de Ruffle sont conservées. La compatibilité hors ligne est confirmée seulement lorsqu’elle a été testée.
+
+## Vérifier et distribuer
+
+Consulter le [rapport de tests](TEST_REPORT.md) et les [notices tierces](../THIRD_PARTY_NOTICES.md). Avant distribution publique, joindre le code source correspondant et les informations de reconstruction, et vérifier les notices et sources des dépendances effectivement livrées selon leurs licences. Les binaires historiques du dossier Ruffle et les jeux tiers restent en dehors du paquet.
+
+Références officielles [compatibilité Windows de Qt](https://doc.qt.io/qt-6/windows.html), [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_4), [Ruffle v0.8.0](https://github.com/ruffle-rs/ruffle/releases/tag/v0.8.0), [assets GitHub](https://docs.github.com/en/rest/releases/assets) et [PyInstaller](https://pyinstaller.org/en/stable/usage.html).

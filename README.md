@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,35:8D1010,70:E52D27,100:FF6B00&height=250&section=header&text=FLASH%20ARCHIVE&fontSize=58&fontColor=FFFFFF&fontAlignY=35&desc=THE%20GOLDEN%20AGE%20OF%20BROWSER%20GAMING&descSize=15&descAlignY=57&animation=fadeIn" width="100%" alt="Flash Archive"/>
+<img src="docs/art/header.svg" width="100%" alt="Flash Archive"/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=12&duration=3000&pause=1200&color=FF6B35&center=true&vCenter=true&width=720&height=48&lines=INSERT+COIN+TO+CONTINUE;THE+GAMES+ARE+STILL+HERE.;PRESS+START." alt="Animated arcade welcome"/>
 
@@ -10,21 +10,21 @@
 
 An independent digital preservation project for the games we grew up with.
 
-[![Status](https://img.shields.io/badge/LAUNCHER-PLANNED-FF6B35?style=flat)](#03--the-launcher)
-[![Platform](https://img.shields.io/badge/TARGET-WINDOWS-333333?style=flat&logo=windows)](#03--the-launcher)
-[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-E63946?style=flat)](https://ruffle.rs/)
-[![License](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat)](LICENSE)
+[![Status](https://img.shields.io/badge/LAUNCHER-0.1.0-FF6B35?style=flat-square)](#03--the-launcher)
+[![Platform](https://img.shields.io/badge/WINDOWS-10%2F11_x64-333333?style=flat-square&logo=windows)](#03--the-launcher)
+[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-E63946?style=flat-square)](https://ruffle.rs/)
+[![License](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat-square)](LICENSE)
 
-[![Releases](https://img.shields.io/github/v/release/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946&label=Release)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
-[![Stars](https://img.shields.io/github/stars/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/commits/main)
+[![Releases](https://img.shields.io/github/v/release/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=E63946&label=Release)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
+[![Stars](https://img.shields.io/github/stars/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/commits/main)
 
-[![Forks](https://img.shields.io/github/forks/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/forks)
-[![Watchers](https://img.shields.io/github/watchers/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/watchers)
-[![Issues](https://img.shields.io/github/issues/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
-[![Repository size](https://img.shields.io/github/repo-size/RufusTheDwarf/Play-old-Flash-games?style=flat&color=8D1010)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
-[![Format](https://img.shields.io/badge/FORMAT-SWF-E63946?style=flat)](https://en.wikipedia.org/wiki/SWF)
-[![Preservation](https://img.shields.io/badge/MISSION-DIGITAL_PRESERVATION-7B2CBF?style=flat)](https://archive.org/)
+[![Forks](https://img.shields.io/github/forks/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/forks)
+[![Watchers](https://img.shields.io/github/watchers/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/watchers)
+[![Issues](https://img.shields.io/github/issues/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=E63946)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
+[![Repository size](https://img.shields.io/github/repo-size/RufusTheDwarf/Play-old-Flash-games?style=flat-square&color=8D1010)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
+[![Format](https://img.shields.io/badge/FORMAT-SWF-E63946?style=flat-square)](https://en.wikipedia.org/wiki/SWF)
+[![Preservation](https://img.shields.io/badge/MISSION-DIGITAL_PRESERVATION-7B2CBF?style=flat-square)](https://archive.org/)
 
 <br>
 <img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="58" alt="Arcade joystick"/>
@@ -44,12 +44,12 @@ Flash games were once a part of everyday life on the Internet. A browser was all
 
 Flash Archive is a personal project created to preserve that experience and make classic browser games easier to access on modern computers, without installing Adobe Flash Player.
 
-The next step is a free, open source Windows launcher with a curated game library. Instead of downloading an entire collection, users will be able to choose the games they want, download them individually and play them through [Ruffle](https://ruffle.rs/).
+Flash Archive Launcher is a free, open source Windows desktop application with a curated catalog and a personal library. Import local games, install approved entries individually, and play compatible titles through [Ruffle](https://ruffle.rs/).
 
 This project has no commercial purpose. There are no plans for advertising, subscriptions, paid access or monetization of third party games. The original developers remain at the heart of the project.
 
 > [!NOTE]
-> The launcher and its download infrastructure are planned features. The current repository still contains the original manual archive and bundled Ruffle files. This README describes both the existing project and its future direction.
+> Desktop Edition 0.1.0 can be built locally. The original manual archive and its bundled Ruffle files are preserved as part of the project history. The launcher uses its own pinned upstream Ruffle release.
 
 ### The Flash era
 
@@ -144,7 +144,7 @@ The earlier inventory identified each pair as byte-identical. Duplicate copies d
 
 ### Future catalog
 
-The collection will grow as games are identified, tested and reviewed. Titles such as Bloons TD, Jacksmith, Rogue Soul and Fireboy & Watergirl are candidates for investigation, not confirmed downloadable releases. Commercial titles and other third party games are subject to their respective rights and distribution conditions.
+The collection will grow as games are identified, tested and reviewed. Jacksmith, Rogue Soul, and Fireboy & Watergirl remain candidates for investigation. The historical catalog-0.1.0 release includes Bloons Tower Defense, whose redistribution rights remain under review. The launcher excludes it from public downloads and supports importing a local copy. Commercial titles and other third party games are subject to their respective rights and distribution conditions.
 
 Each catalog entry is intended to document the game title, developer, original source, version, file size, SHA-256 checksum, rights status and compatibility with a specific Ruffle build.
 
@@ -160,12 +160,12 @@ A game that opens successfully is not necessarily fully playable. Controls, soun
 <b>One application. Your own game library.</b>
 </div>
 
-The planned launcher, `FlashArchive.exe`, will provide a Windows desktop interface for browsing, installing and playing classic Flash games.
+Flash Archive Launcher, `FlashArchive.exe`, provides a Windows desktop interface for browsing, installing and playing classic Flash games. Desktop Edition was created and published by Onlyrutsuu, with development under the name RufusTheDwarf.
 
-| Feature | Planned behavior |
+| Feature | Desktop Edition behavior |
 | :--- | :--- |
-| Game library | Browse the catalog, search by name and filter by genre |
-| Downloads | Choose individual games or download several at once |
+| Game library | Browse the catalog, search by title or developer, filter by category and keep favorites |
+| Downloads | Choose eligible games and track one transfer at a time |
 | Local library | See installed games and manage local files |
 | Play | Launch compatible SWF files with Ruffle |
 | Offline mode | Play installed games that do not require external services |
@@ -174,9 +174,9 @@ The planned launcher, `FlashArchive.exe`, will provide a Windows desktop interfa
 | Local import | Add SWF files already available on the user's computer |
 | Updates | Keep the launcher and catalog versioned separately |
 
-The launcher will not contain the entire game collection. Only the games selected by the user will be downloaded. No account is planned for browsing or playing local games.
+The launcher downloads the games selected by the user from the approved catalog. Browsing and local play require no account. Read the [French build guide](launcher/BUILD_FR.md) for the Windows installer, portable ZIP, checksums, and source build commands. The [test report](launcher/TEST_REPORT.md) describes the local Windows run. On Windows, open [Build Flash Archive.cmd](launcher/Build%20Flash%20Archive.cmd) to build, verify and install the desktop application for your user. The console keeps the result visible and records diagnostics under launcher/logs.
 
-### Planned architecture
+### Desktop architecture
 
 ```mermaid
 flowchart TD
@@ -196,25 +196,25 @@ flowchart TD
 
 GitHub will be the primary distribution infrastructure for the project's software and game files whose redistribution is permitted. Authorized external sources can complement the catalog. The catalog will not depend on the availability of a single archive for every game.
 
-On Windows, the proposed local storage location is `%LOCALAPPDATA%\FlashArchive\`. Downloaded files, settings and local library data will be stored outside the source repository.
+On Windows, local storage is under `%LOCALAPPDATA%\FlashArchive\`. Downloaded files, settings and local library data are stored outside the source repository.
 
 ### User experience
 
-The planned interface takes inspiration from classic browser game menus and arcade libraries. Its focus is a quick path from discovery to play, rather than an account system or a storefront.
+The desktop interface takes inspiration from classic browser game menus and arcade libraries. Its focus is a quick path from discovery to play, rather than an account system or a storefront.
 
 | View | Purpose |
 | :--- | :--- |
-| Home | Browse the collection and recently added entries |
+| All Games | Browse and filter the approved catalog and local collection |
 | Game details | View original credits, source, size and compatibility notes |
-| Downloads | Track progress, cancel transfers and retry failures |
-| My library | Play, import and manage locally installed games |
+| Downloads | Track size, progress, speed, errors and cancellations |
+| Installed Games and Favorites | Play, import and organize games |
 | Settings | Configure the local player, storage and display preferences |
 
-### Proposed technology stack
+### Desktop technology stack
 
 | Component | Proposed implementation |
 | :--- | :--- |
-| Windows desktop interface | Python and PySide6 |
+| Windows desktop interface | Python and PySide6 Essentials |
 | Executable build | PyInstaller |
 | Flash playback | Separately versioned Ruffle Desktop |
 | Catalog | JSON validated against a versioned schema |
@@ -222,9 +222,16 @@ The planned interface takes inspiration from classic browser game menus and arca
 | Integrity | SHA-256 and exact file size validation |
 | Local storage | Windows per-user application data directory |
 
-These choices are proposals and may change during implementation. The first version should prioritize a reliable download and playback flow before adding themes, automatic updates or more advanced queue management.
+The first edition uses a compact game list and details panel, a dark Qt stylesheet and a classic Inno Setup wizard. Launcher and emulator update checks have separate startup controls. Launcher installers require a trusted publisher and explicit confirmation to run.
 
-See [Launcher technical brief](docs/LAUNCHER.md) for the planned implementation.
+See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and file handling.
+
+### Windows 11 captures
+
+<img src="docs/screenshots/launcher.png" width="96%" alt="Flash Archive Launcher showing the local library and game information"/>
+
+<img src="docs/screenshots/setup.png" width="70%" alt="Flash Archive Setup showing the illustrated welcome page"/>
+
 
 <p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
@@ -242,13 +249,13 @@ GitHub Releases will be used to publish versioned launcher builds and eligible g
 
 | Tag example | Purpose | Planned assets |
 | :--- | :--- | :--- |
-| `v0.1.0` | First launcher version | `FlashArchive.exe`, `SHA256SUMS.txt` |
+| `v0.1.0` | First launcher version | `FlashArchive-Setup.exe`, `FlashArchive-Portable.zip`, `SHA256SUMS.txt` |
 | `catalog-0.1.0` | First game collection | Individually downloadable, authorized SWF files |
 | `test-0.0.1` | Infrastructure test | Non copyrighted test asset or an original test game |
 
 These are naming examples, not announcements of published releases. Launcher releases and catalog releases will follow separate version sequences. The actual game catalog will point to specific release assets rather than assuming the newest release contains every file.
 
-### Future download workflow
+### Download workflow
 
 ```text
 Browse catalog
@@ -264,7 +271,7 @@ Add to local library
 Launch with Ruffle
 ```
 
-Until the launcher is available, use Ruffle directly as explained below.
+Build the launcher locally using the guide above, or use Ruffle directly as explained below.
 
 ### Why Releases instead of Git commits?
 
@@ -317,7 +324,7 @@ For a trusted portable build, open the application and select a local SWF. For t
 
 ### macOS and Linux
 
-Ruffle can also run independently of the planned Windows launcher. Visit the upstream download page, select the appropriate platform and architecture, and follow the upstream installation instructions. Then open a compatible SWF from local storage.
+Ruffle can also run independently of the Windows launcher. Visit the upstream download page, select the appropriate platform and architecture, and follow the upstream installation instructions. Then open a compatible SWF from local storage.
 
 ### Drag and drop or browser playback
 
@@ -331,7 +338,7 @@ Depending on the desktop build, drag a local SWF into the Ruffle window or open 
 <a href="https://ruffle.rs/"><img src="https://ruffle.rs/logo.svg" width="160" alt="Ruffle logo"/></a>
 <br>
 
-[![Ruffle releases](https://img.shields.io/github/v/release/ruffle-rs/ruffle?style=flat&color=FF6B35&label=Upstream%20Ruffle)](https://github.com/ruffle-rs/ruffle/releases)
+[![Ruffle releases](https://img.shields.io/github/v/release/ruffle-rs/ruffle?style=flat-square&color=FF6B35&label=Upstream%20Ruffle)](https://github.com/ruffle-rs/ruffle/releases)
 
 </div>
 
@@ -362,9 +369,9 @@ References: [Adobe Flash Player EOL](https://www.adobe.com/products/flashplayer/
 | ActionScript | Compatibility covers different generations of Flash content with remaining limitations |
 | Original plugin | No installation of the discontinued Adobe Flash Player is required |
 
-[![Rust](https://img.shields.io/badge/BUILT_WITH-RUST-CE422B?style=flat&logo=rust)](https://www.rust-lang.org/)
-[![WASM](https://img.shields.io/badge/WEB-WEBASSEMBLY-654FF0?style=flat&logo=webassembly)](https://webassembly.org/)
-[![Ruffle source](https://img.shields.io/badge/OPEN_SOURCE-RUFFLE-2E8B57?style=flat&logo=github)](https://github.com/ruffle-rs/ruffle)
+[![Rust](https://img.shields.io/badge/BUILT_WITH-RUST-CE422B?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![WASM](https://img.shields.io/badge/WEB-WEBASSEMBLY-654FF0?style=flat-square&logo=webassembly)](https://webassembly.org/)
+[![Ruffle source](https://img.shields.io/badge/OPEN_SOURCE-RUFFLE-2E8B57?style=flat-square&logo=github)](https://github.com/ruffle-rs/ruffle)
 
 ### Compatibility testing checklist
 
@@ -389,10 +396,10 @@ A test result applies to the particular file and emulator version that were test
 | :--- | :--- | :--- |
 | 01 | Original archive, metadata and manual Ruffle playback | Existing repository |
 | 02 | GitHub Releases download test | Planned |
-| 03 | Catalog schema and validation tools | Prepared; game testing pending |
-| 04 | First Windows launcher prototype | Planned |
-| 05 | Download manager, checksums and local library | Planned |
-| 06 | Automated Windows build and public launcher release | Planned |
+| 03 | Catalog schema and validation tools | Implemented; rights review remains open |
+| 04 | First Windows launcher | Implemented in Desktop Edition 0.1.0 |
+| 05 | Download manager, checksums and local library | Implemented; preview coverage in the test report |
+| 06 | Windows packaging and public launcher release | Local build script available; publication pending |
 | 07 | Expanded catalog and community contributions | Planned |
 
 The initial target is Windows. Support for other operating systems may be considered later. Ruffle itself already supports Windows, macOS and Linux.
@@ -419,7 +426,7 @@ Play-old-Flash-games/
 
 The last folder contains a placeholder, not a playable game. The diagram groups existing archive files for readability.
 
-### Proposed launcher source layout
+### Launcher source layout
 
 ```text
 Play-old-Flash-games/
@@ -430,20 +437,23 @@ Play-old-Flash-games/
 │   └── games.schema.json
 ├── launcher/
 │   ├── main.py
-│   ├── core/
-│   ├── ui/
-│   └── assets/
+│   ├── flasharchive/
+│   │   └── assets/
+│   ├── installer/
+│   ├── tools/
+│   ├── tests/
+│   └── build.ps1
 ├── docs/
 ├── tests/
 └── .github/
     └── workflows/
 ```
 
-This second tree is a proposed layout, not the current tracked structure. The migration will preserve relevant metadata, documentation and third party notices. Binary distribution and rights review will be handled separately.
+This tree shows the Desktop Edition sources alongside the original archive. The local build outputs stay under launcher/dist. The repository retains the game inventory, historical archive metadata, and third party notices for rights review.
 
 ### Preparation pack
 
-The preparation update adds the following documentation and validation files to the existing repository. The `launcher/` source directory is still a future milestone.
+The following documentation and validation files originated in the preparation pack. Desktop Edition builds on the existing catalog and validation workflow.
 
 ```text
 catalog/
@@ -593,21 +603,21 @@ Visual resources: [Capsule Render](https://github.com/kyechan99/capsule-render),
 
 **The golden age of browser gaming deserves to be remembered.**
 
-**Created and maintained by**
+**Created and published by Onlyrutsuu. Developed and maintained by RufusTheDwarf.**
 
 # [RufusTheDwarf](https://github.com/RufusTheDwarf)
 
-[![GitHub](https://img.shields.io/badge/GITHUB-RUFUSTHEDWARF-181717?style=flat&logo=github)](https://github.com/RufusTheDwarf)
-[![GPL-3.0](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat)](LICENSE)
-[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
+[![GitHub](https://img.shields.io/badge/GITHUB-RUFUSTHEDWARF-181717?style=flat-square&logo=github)](https://github.com/RufusTheDwarf)
+[![GPL-3.0](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat-square)](LICENSE)
+[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat-square)](https://ruffle.rs/)
 
-[![Star](https://img.shields.io/badge/STAR_THE_PROJECT-FFB703?style=flat&logo=github&logoColor=181717)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
-[![Issues](https://img.shields.io/badge/REPORT_AN_ISSUE-E63946?style=flat&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
+[![Star](https://img.shields.io/badge/STAR_THE_PROJECT-FFB703?style=flat-square&logo=github&logoColor=181717)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
+[![Issues](https://img.shields.io/badge/REPORT_AN_ISSUE-E63946?style=flat-square&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
 
 **INSERT COIN. PRESS START. PLAY AGAIN.**
 
 <img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&duration=3200&pause=1200&color=FFB703&center=true&vCenter=true&width=700&height=44&lines=GAME+OVER%3F+NOT+YET.;SEE+YOU+IN+THE+NEXT+LEVEL." alt="Animated arcade footer"/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,35:8D1010,70:E52D27,100:FF6B00&height=145&section=footer&animation=fadeIn" width="100%" alt="Flash Archive footer"/>
+<img src="docs/art/footer.svg" width="100%" alt="Flash Archive footer"/>
 
 </div>

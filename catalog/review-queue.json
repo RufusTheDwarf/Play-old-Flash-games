@@ -1,13 +1,20 @@
 {
-  "note": "Candidates only; no permission or compatibility verification implied.",
+  "note": "Review records only. These games are excluded from launcher downloads.",
   "games": [
     {
-  "id": "bloons-td-1",
-  "title": "Bloons Tower Defense",
-  "creator": "Ninja Kiwi",
-  "rights_status": "unverified",
-  "compatibility": "playable",
-  "download_enabled": false
-}
+      "id": "bloons-td-1",
+      "title": "Bloons Tower Defense",
+      "creator": "Ninja Kiwi",
+      "rights_status": "unverified",
+      "compatibility": "playable",
+      "download_enabled": false,
+      "year": 2007,
+      "filename": "bloons_td.swf",
+      "size_bytes": 530813,
+      "sha256": "49c80e71958818cdd9c9066c2ac137b59a3add090193d4829c36f0b86b99b26e",
+      "offline": "confirmed",
+      "validation": "Manual offline gameplay using Ruffle, reported by the maintainer.",
+      "historical_release": "https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.0"
+    }
   ]
 }

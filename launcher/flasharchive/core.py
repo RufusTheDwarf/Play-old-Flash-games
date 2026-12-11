@@ -1,0 +1,319 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Catalog, verified transfers, and per-user library storage."""
+
+import hashlib
+import http.client
+import json
+import logging
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from threading import Event
+from urllib.parse import unquote, urlsplit
+from uuid import uuid4
+
+from jsonschema import Draft202012Validator, ValidationError
+from packaging.version import Version
+
+from . import REPO, VERSION
+from .state import atomic_json, read_json
+
+ASSETS = Path(__file__).resolve().parent / 'assets'
+SOURCE_ROOT = ASSETS.parents[2]
+BASE = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else ASSETS.parents[1]
+DATA = Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local' / 'share')) / 'FlashArchive'
+RUFFLE = 'ruffle-rs/ruffle'
+HOSTS = {
+    'github.com', 'api.github.com', 'raw.githubusercontent.com',
+    'release-assets.githubusercontent.com', 'objects.githubusercontent.com',
+}
+MAX_GAME = 128 * 1024**2
+MAX_ENGINE = 256 * 1024**2
+MAX_IMAGE = 4 * 1024**2
+CATALOG_URL = f'https://raw.githubusercontent.com/{REPO}/main/catalog/games.json'
+EMPTY = {'schema_version': 1, 'catalog_version': '0.1.0', 'games': []}
+SHA = re.compile(r'[0-9a-f]{64}\Z')
+ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
+VERSION_TAG = r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
+TAG = re.compile(rf'v{VERSION_TAG}(?:-(?:alpha|beta|rc)\.?\d+)?\Z')
+RESERVED = re.compile(r'(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³]|CONIN\$|CONOUT\$)\Z', re.I)
+LOG = logging.getLogger(__name__)
+
+
+class Cancelled(Exception):
+    """The user cancelled a transfer before it was committed."""
+
+
+def check_cancel(cancel: Event | None) -> None:
+    if cancel and cancel.is_set():
+        raise Cancelled('Transfer cancelled')
+
+
+def safe_filename(name: str) -> bool:
+    return (
+        0 < len(name) <= 200 and name not in {'.', '..'}
+        and not name.endswith((' ', '.'))
+        and not RESERVED.fullmatch(name.split('.')[0].rstrip(' '))
+        and not any(ord(char) < 32 or char in '<>:"/\\|?*' for char in name)
+    )
+
+
+def checked_url(url: str, hosts: set[str] | None = HOSTS) -> str:
+    if not isinstance(url, str) or not url or not url.isascii() or any(
+        ord(char) <= 32 or char in '\\\x7f' for char in url
+    ):
+        raise ValueError('Invalid HTTPS URL')
+    parts = urlsplit(url)
+    if (parts.scheme != 'https' or not parts.hostname
+            or parts.username is not None or parts.password is not None
+            or parts.port not in (None, 443) or parts.fragment
+            or (hosts is not None and parts.hostname not in hosts)):
+        raise ValueError('Untrusted HTTPS URL')
+    return url
+
+
+class Redirects(urllib.request.HTTPRedirectHandler):
+    def __init__(self, hosts=HOSTS):
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        checked_url(newurl, self.hosts)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def request(url: str, hosts: set[str] = HOSTS):
+    host = urlsplit(checked_url(url, hosts)).hostname
+    headers = {'User-Agent': f'FlashArchive/{VERSION}'}
+    if host == 'api.github.com':
+        headers['Accept'] = 'application/vnd.github+json'
+    req = urllib.request.Request(url, headers=headers)
+    return urllib.request.build_opener(Redirects(hosts)).open(req, timeout=12)
+
+
+def get_json(url: str):
+    deadline = time.monotonic() + 30
+    data = bytearray()
+    with request(url) as response:
+        checked_url(response.geturl())
+        read_chunk = getattr(response, 'read1', response.read)
+        while chunk := read_chunk(64 * 1024):
+            if time.monotonic() > deadline:
+                raise TimeoutError('GitHub response timed out')
+            data.extend(chunk)
+            if len(data) > 4 * 1024**2:
+                raise ValueError('GitHub response too large')
+    return json.loads(data)
+
+
+def digest(path: Path) -> str:
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
+             cancel=None, hosts=HOSTS):
+    if not isinstance(sha, str) or not SHA.fullmatch(sha) or type(size) is not int or not 0 < size <= limit:
+        raise ValueError('Invalid expected size or SHA-256')
+    checked_url(url, hosts)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + 300
+    for attempt in range(3):
+        check_cancel(cancel)
+        fd, name = tempfile.mkstemp(dir=target.parent, suffix='.part')
+        temp = Path(name)
+        try:
+            with os.fdopen(fd, 'wb') as stream:
+                source = request(url) if hosts is HOSTS else request(url, hosts)
+                with source as response:
+                    checked_url(response.geturl(), hosts)
+                    received = 0
+                    progress(0, size)
+                    h = hashlib.sha256()
+                    read_chunk = getattr(response, 'read1', response.read)
+                    while chunk := read_chunk(64 * 1024):
+                        check_cancel(cancel)
+                        if time.monotonic() > deadline:
+                            raise TimeoutError('Transfer exceeded its five-minute limit')
+                        received += len(chunk)
+                        if received > size:
+                            raise ValueError('Unexpected download size')
+                        h.update(chunk)
+                        stream.write(chunk)
+                        progress(received, size)
+            check_cancel(cancel)
+            if received != size or h.hexdigest() != sha:
+                raise ValueError('Download integrity check failed')
+            os.replace(temp, target)
+            return
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+            check_cancel(cancel)
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
+                raise
+            if attempt == 2 or time.monotonic() >= deadline:
+                raise
+            if cancel:
+                cancel.wait(0.5 * (attempt + 1))
+            else:
+                time.sleep(0.5 * (attempt + 1))
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def catalog_assets():
+    return ASSETS if getattr(sys, 'frozen', False) else SOURCE_ROOT / 'catalog'
+
+
+def validate_catalog(data, schema=None):
+    from .catalog_rules import validate
+    schema = schema if schema is not None else json.loads((catalog_assets() / 'games.schema.json').read_text('utf-8'))
+    Draft202012Validator(schema).validate(data)
+    errors = validate(data, schema, structure=False)
+    if errors:
+        raise ValueError(errors[0])
+    return data
+
+
+def sync_catalog():
+    data = validate_catalog(get_json(CATALOG_URL))
+    previous = cached_catalog()
+    if Version(data['catalog_version']) < Version(previous['catalog_version']):
+        raise ValueError('Catalog version is older than the local catalog')
+    atomic_json(DATA / 'catalog' / 'games.json', data)
+    return data
+
+
+def cached_catalog():
+    for path in (DATA / 'catalog' / 'games.json', DATA / 'catalog.json', catalog_assets() / 'games.json'):
+        candidate = read_json(path, None)
+        if candidate is not None:
+            try:
+                return validate_catalog(candidate)
+            except (ValueError, ValidationError):
+                LOG.warning('Ignoring invalid catalog %s', path.name)
+    return {**EMPTY, 'games': []}
+
+
+def swf_check(path: Path) -> None:
+    size = path.stat().st_size
+    with path.open('rb') as stream:
+        header = stream.read(8)
+    expanded = int.from_bytes(header[4:8], 'little')
+    if (len(header) != 8 or header[:3] not in (b'FWS', b'CWS', b'ZWS')
+            or not 8 <= expanded <= 512*1024**2 or not 8 <= size <= MAX_GAME):
+        raise ValueError('Invalid or oversized SWF header')
+    if header[:3] == b'FWS' and expanded != size:
+        raise ValueError('Uncompressed SWF size mismatch')
+
+
+def game_path(game_id: str) -> Path:
+    if not ID.fullmatch(game_id) or len(game_id) > 100:
+        raise ValueError('Invalid game identifier')
+    folder = DATA / 'games' / game_id
+    metadata = read_json(folder / 'game.json', {})
+    movie = metadata.get('movie') if isinstance(metadata, dict) else None
+    if isinstance(movie, str) and re.fullmatch(r'[0-9a-f]{64}\.swf', movie):
+        return folder / movie
+    return folder / 'game.swf'
+
+
+def library() -> list[dict]:
+    result = []
+    for path in sorted((DATA / 'games').glob('*/game.json')):
+        game = read_json(path, {})
+        if (isinstance(game, dict) and ID.fullmatch(path.parent.name) and len(path.parent.name) <= 100
+                and game.get('id') == path.parent.name
+                and all(isinstance(game.get(key), str) for key in ('title', 'creator', 'origin'))
+                and SHA.fullmatch(str(game.get('sha256', ''))) and game_path(game['id']).is_file()):
+            result.append(game)
+    return result
+
+
+def save_movie(temp: Path, game: dict) -> None:
+    old = game_path(game['id'])
+    sha = game['sha256']
+    target = old if not old.exists() or digest(old) == sha else old.with_name(f'{sha}.swf')
+    if target.name != 'game.swf':
+        game['movie'] = target.name
+    os.replace(temp, target)
+    atomic_json(target.parent / 'game.json', game)
+
+
+def fetch_asset(asset: dict, target: Path, limit: int, progress, cancel=None) -> None:
+    url = asset['url']
+    host = urlsplit(url).hostname
+    hosts = HOSTS if host in HOSTS else {host}
+    download(url, target, asset['sha'], asset['size'], limit, progress, cancel=cancel, hosts=hosts)
+
+
+def install_game(game, progress=lambda n, t: None, cancel=None):
+    validate_catalog({**EMPTY, 'games': [game]})
+    downloads = DATA / 'downloads'
+    downloads.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=downloads) as path:
+        temp = Path(path) / 'game.swf'
+        asset = {'url': game['download_url'], 'sha': game['sha256'], 'size': game['size_bytes']}
+        fetch_asset(asset, temp, MAX_GAME, progress, cancel)
+        swf_check(temp)
+        check_cancel(cancel)
+        game_path(game['id']).parent.mkdir(parents=True, exist_ok=True)
+        save_movie(temp, {**game, 'origin': 'catalog'})
+
+
+def import_game(source: Path) -> str:
+    swf_check(source)
+    sha = digest(source)
+    game_id = 'local-' + sha
+    dest = game_path(game_id)
+    if dest.is_file() and digest(dest) == sha and (dest.parent / 'game.json').is_file():
+        return game_id
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as path:
+        temp = Path(path) / 'game.swf'
+        shutil.copyfile(source, temp)
+        if digest(temp) != sha:
+            raise ValueError('Source changed during import')
+        swf_check(temp)
+        game = {'id': game_id, 'title': source.stem, 'creator': 'Local import',
+                'sha256': sha, 'origin': 'local', 'size_bytes': temp.stat().st_size}
+        if sha == '49c80e71958818cdd9c9066c2ac137b59a3add090193d4829c36f0b86b99b26e':
+            game.update(title='Bloons Tower Defense', creator='Ninja Kiwi', year=2007,
+                        category='Tower Defense', offline='confirmed',
+                        compatibility={'status': 'playable', 'notes': 'Tested by the maintainer.'})
+        save_movie(temp, game)
+    return game_id
+
+
+def remove_game(game_id: str) -> None:
+    folder = game_path(game_id).parent
+    if folder.exists():
+        trash = DATA / 'downloads' / f'removed-{uuid4().hex}'
+        trash.parent.mkdir(parents=True, exist_ok=True)
+        folder.rename(trash)
+        try:
+            shutil.rmtree(trash)
+        except OSError:
+            LOG.warning('Could not clean up a removed game immediately')
+
+
+def asset_filename(url: str) -> str:
+    return unquote(urlsplit(url).path.rsplit('/', 1)[-1])
+
+
+def screenshot(game, progress=lambda n, t: None, cancel=None):
+    preview = game['screenshot']
+    sha = preview.get('sha256')
+    if not isinstance(sha, str) or not SHA.fullmatch(sha):
+        raise ValueError('Invalid screenshot metadata')
+    path = DATA / 'catalog' / 'images' / (preview['sha256'] + '.image')
+    if not path.is_file() or path.stat().st_size != preview['size_bytes'] or digest(path) != preview['sha256']:
+        asset = {'url': preview['url'], 'sha': preview['sha256'], 'size': preview['size_bytes']}
+        fetch_asset(asset, path, MAX_IMAGE, progress, cancel)
+    return path
+
+

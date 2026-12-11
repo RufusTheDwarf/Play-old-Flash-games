@@ -4,7 +4,7 @@ Flash Archive acknowledges the developers, communities and independent projects 
 
 ## Project License
 
-Copyright (C) 2026 RufusTheDwarf
+Copyright (C) 2026 Onlyrutsuu (RufusTheDwarf)
 
 Flash Archive's original software is licensed under GPL-3.0-or-later.
 
@@ -65,3 +65,9 @@ For copyright concerns or removal requests, consult [COPYRIGHT.md](COPYRIGHT.md)
 ## Acknowledgements
 
 Thank you to every developer, archivist and contributor who helped shape and preserve the golden age of browser gaming.
+
+## Windows Desktop Edition
+
+The Windows package ships an unmodified subset of the PySide6 Essentials and Shiboken wheels and the Qt libraries they wrap under the applicable Qt open-source licenses. Qt's components remain dynamically linked. See the package's licenses folder for Python's license and the metadata and license documents provided by the Python wheels. CPython's Windows distribution provides the Python DLL, OpenSSL and Microsoft Visual C++ runtime files. The packager is PyInstaller, whose bootloader exception applies to generated programs. Inno Setup builds the installer. Ruffle's exact revision and upstream ZIP checksum are recorded in runtime/engine.json, with its notices in runtime/LICENSE.md.
+
+Version-specific source locations and licensing information are available from [CPython 3.14.7](https://github.com/python/cpython/tree/v3.14.7), [Qt 6.12.1 source archives](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/), [PySide6 and Shiboken](https://code.qt.io/cgit/pyside/pyside-setup.git/), [Qt open-source licensing](https://www.qt.io/development/open-source-lgpl-obligations), [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller/tree/v6.22.3), [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/tree/is-6_7_4) and [Ruffle v0.8.0](https://github.com/ruffle-rs/ruffle/tree/v0.8.0). Before publishing the build, provide the corresponding launcher and dependency source and any attribution notices required by the exact redistributed binaries.

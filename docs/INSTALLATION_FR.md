@@ -1,4 +1,8 @@
-# Installation du pack // FR
+# Installation // FR
+
+Pour installer la Desktop Edition, lancer le setup créé par [le build Windows](../launcher/BUILD_FR.md). La licence GPL, le dossier d’installation et le raccourci Bureau sont accessibles dans l’assistant. Le dossier du menu Démarrer contient le lanceur et son raccourci de désinstallation.
+
+## Archive du pack de préparation
 
 Ce ZIP est un patch de préparation, pas un clone complet du dépôt. Il n'inclut ni les anciens jeux, ni Ruffle, ni un launcher compilé. Il doit être extrait à la racine du dépôt existant. La licence actuelle et les dossiers `Ruffle/` et `games/` sont à conserver pendant l'audit, sans republication automatique des fichiers tiers.
 

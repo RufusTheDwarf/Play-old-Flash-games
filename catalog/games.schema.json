@@ -36,19 +36,23 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 100
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 160
           },
           "creator": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 120
           },
           "source_url": {
             "type": "string",
-            "pattern": "^https://[^\\s]+$"
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
           },
           "distribution": {
             "enum": [
@@ -58,7 +62,8 @@
           },
           "download_url": {
             "type": "string",
-            "pattern": "^https://[^\\s]+$"
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
           },
           "sha256": {
             "type": "string",
@@ -113,9 +118,57 @@
                 "type": "string"
               }
             }
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1995,
+            "maximum": 2100
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "offline": {
+            "enum": [
+              "confirmed",
+              "partial",
+              "requires network",
+              "unknown"
+            ]
+          },
+          "screenshot": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "sha256",
+              "size_bytes"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4194304
+              }
+            }
           }
         }
-      }
+      },
+      "maxItems": 5000
     }
   }
 }

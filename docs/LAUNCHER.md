@@ -1,24 +1,20 @@
-# Launcher // Technical brief
+# Flash Archive Launcher / Technical guide
 
-Status: proposed architecture, implementation not started.
+Desktop Edition 0.1.0 runs on Windows x64. The compact library uses Qt Widgets with the palette in launcher/flasharchive/assets/dark.qss. The UI remembers favorites and uses workers for downloads, release checks and playback launch. It renders the cached catalog and local library immediately.
 
-## Target
+| Area | Source |
+| --- | --- |
+| Main window and commands | launcher/flasharchive/ui.py |
+| Settings and Transfers views | launcher/flasharchive/widgets.py |
+| HTTP, verification, catalog and installed SWFs | launcher/flasharchive/core.py |
+| Shared catalog validation | launcher/flasharchive/catalog_rules.py |
+| JSON storage and settings recovery | launcher/flasharchive/state.py |
+| Release selection and Authenticode | launcher/flasharchive/releases.py |
+| Ruffle archive verification, activation and process launch | launcher/flasharchive/runtime.py |
+| Windows metadata, installer and packaging | launcher/tools, launcher/installer and launcher/build.ps1 |
 
-Windows 10/11 x64 desktop application. Python + PySide6 and PyInstaller are proposed for the first implementation. Ruffle Desktop remains a separately versioned dependency from its official upstream source. Check distribution obligations for all dependencies before shipping.
+The catalog maintenance command and the launcher share the schema and URL rules. A cache is committed only after the schema, rights field, sizes, URLs and duplicates pass validation. The library uses staged files and atomic JSON commits. Content replacements receive a distinct file path so an interrupted metadata write leaves the old selection available.
 
-## Data flow
+One transfer can install at a time. A profile lock makes launcher writes single-instance. Runtime downloads go to a staging directory, with member names checked for Windows reserved names, collisions, traversal and symlinks before extraction. Version activation is a pointer update and retains previous files. Game processes receive an argument list and a stable local save path.
 
-1. Load the last known valid catalog, or an embedded empty fallback.
-2. Fetch the versioned JSON catalog over HTTPS and validate its schema.
-3. Show only approved downloadable entries; never treat the review queue as a download source.
-4. On an explicit install action, download to a temporary file under `%LOCALAPPDATA%\FlashArchive`, enforce a size limit, follow only allowed HTTPS redirects and verify the exact SHA-256 and size before atomic rename.
-5. Launch an approved local SWF using Ruffle with a subprocess argument array, never a shell command constructed from remote data.
-6. Preserve local game data and settings across updates. Uninstallation should distinguish game files from saves.
-
-Use an allowlist for GitHub release URLs and approved external sources, validate the final redirect host, reject path traversal and arbitrary executable downloads. Keep runtime network access restricted where feasible; emulation is not a guarantee of safety. Support cancellation, timeout, retry, partial-file cleanup and a clear offline state.
-
-A catalog fetched from the same hosting origin as the payload protects against accidental corruption when checksums are verified, but does not protect against a compromised maintainer account. Future releases should authenticate the catalog or use verified attestations and pin trusted release versions.
-
-## First milestone
-
-Catalog loading, search, one download at a time, progress, SHA-256 checks, local import and Ruffle launch. No account, no telemetry, no backend, no automatic execution of downloaded programs. Defer self-updates, batch scheduling and more complex multi-file games until after the basic flow is tested.
+Read [build and storage details](../launcher/BUILD_FR.md) and the [test report](../launcher/TEST_REPORT.md).

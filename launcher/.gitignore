@@ -1,0 +1,10 @@
+.venv/
+.build-cache/
+runtime/
+runtime.staging/
+build/
+dist/
+*.spec
+__pycache__/
+installer/version.txt
+logs/

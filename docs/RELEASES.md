@@ -62,3 +62,7 @@ Ne pas utiliser `git add .` pour les payloads de test. Le dossier de travail pos
 ## Documentation officielle
 
 [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Managing releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) · [gh release create](https://cli.github.com/manual/gh_release_create) · [gh release view](https://cli.github.com/manual/gh_release_view)
+
+## Desktop Edition
+
+Les tags vX.Y.Z du launcher sont indépendants des tags catalog-X.Y.Z. Après autorisation, joindre FlashArchive-Setup.exe, FlashArchive-Portable.zip et SHA256SUMS.txt ainsi que le code source correspondant et les notices. Générer les empreintes après l’éventuelle signature. La validation des tags et des signatures est décrite dans [Build Windows](../launcher/BUILD_FR.md). La collection historique catalog-0.1.0 n’autorise pas le téléchargement de Bloons depuis le launcher.

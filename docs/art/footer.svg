@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 80" role="img" aria-labelledby="title">
+  <title id="title">Flash Archive footer</title>
+  <path fill="#141414" d="M0 0h960v80H0z"/>
+  <path fill="#a22f21" d="M0 0h960v4H0z"/>
+  <path fill="none" stroke="#674938" d="M16 16h928v48H16z"/>
+  <path d="M42 33h22v14H42z" fill="#e87a35">
+    <animate attributeName="opacity" values="1;.3;1" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <text x="79" y="46" fill="#ffb453" font-family="Consolas,monospace" font-size="19">FLASH ARCHIVE</text>
+  <text x="919" y="45" fill="#eee" font-family="Tahoma,sans-serif" font-size="15" text-anchor="end">Created by Onlyrutsuu</text>
+</svg>
