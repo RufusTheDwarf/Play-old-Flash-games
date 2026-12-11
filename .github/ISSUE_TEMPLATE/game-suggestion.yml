@@ -1,0 +1,40 @@
+name: Game suggestion
+description: Suggest a Flash game for review without uploading binaries.
+title: "Game suggestion: "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+
+  - type: input
+    id: creator
+    attributes:
+      label: Original developer or studio
+
+  - type: input
+    id: source
+    attributes:
+      label: Original or authorized source page
+
+  - type: textarea
+    id: rights
+    attributes:
+      label: Redistribution permission or public license
+      description: Do not post confidential correspondence or personal data.
+
+  - type: textarea
+    id: test
+    attributes:
+      label: Compatibility test
+      description: Ruffle version, operating system, gameplay and known issues.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Submission
+      options:
+        - label: I have not attached unapproved game binaries.
+          required: true
