@@ -1,704 +1,614 @@
- <div align="center">
+<div align="center">
 
-<a id="top"></a>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,35:8D1010,70:E52D27,100:FF6B00&height=250&section=header&text=FLASH%20ARCHIVE&fontSize=58&fontColor=FFFFFF&fontAlignY=35&desc=THE%20GOLDEN%20AGE%20OF%20BROWSER%20GAMING&descSize=15&descAlignY=57&animation=fadeIn" width="100%" alt="Flash Archive"/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,20:410000,45:8D1010,72:E52D27,100:FF6B00&height=270&section=header&text=FLASH%20ARCHIVE&fontSize=57&fontColor=FFFFFF&fontAlignY=34&desc=THE%20GOLDEN%20AGE%20OF%20BROWSER%20GAMING&descSize=15&descAlignY=57&animation=fadeIn" width="100%" alt="Flash Archive retro gaming banner"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&duration=3000&pause=900&color=FF6B35&center=true&vCenter=true&width=800&height=45&lines=INSERT+COIN+TO+CONTINUE;LOADING+FLASH+MEMORIES...;WELCOME+BACK+TO+THE+2000s.;PRESS+START." alt="Animated retro arcade text"/>
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=12&duration=3000&pause=1200&color=FF6B35&center=true&vCenter=true&width=720&height=48&lines=INSERT+COIN+TO+CONTINUE;THE+GAMES+ARE+STILL+HERE.;PRESS+START." alt="Animated arcade welcome"/>
 
 <br>
 
-<img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="58" height="58" alt="Arcade joystick"/>
-<img src="https://api.iconify.design/game-icons/gamepad.svg?color=%23FFB703" width="58" height="58" alt="Game controller"/>
-<img src="https://api.iconify.design/mdi/flash.svg?color=%23FF6B35" width="58" height="58" alt="Flash symbol"/>
+**Flash Archive // Play Old Flash Games**
 
-<br><br>
+An independent digital preservation project for the games we grew up with.
 
-**Preserving the games, memories and experiences of the Flash era.**
+[![Status](https://img.shields.io/badge/LAUNCHER-PLANNED-FF6B35?style=flat)](#03--the-launcher)
+[![Platform](https://img.shields.io/badge/TARGET-WINDOWS-333333?style=flat&logo=windows)](#03--the-launcher)
+[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-E63946?style=flat)](https://ruffle.rs/)
+[![License](https://img.shields.io/badge/PROJECT_LICENSE-CC0_1.0-FFB703?style=flat)](LICENSE)
 
-Rediscover classic browser games through archived SWF files and the open-source Ruffle emulator.
-
-<br>
-
-[![Archive](https://img.shields.io/badge/PROJECT-FLASH_ARCHIVE-E63946?style=flat)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
-[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
-[![SWF](https://img.shields.io/badge/FORMAT-SWF-9D0208?style=flat)](https://en.wikipedia.org/wiki/SWF)
-[![Preservation](https://img.shields.io/badge/FOCUS-DIGITAL_PRESERVATION-7B2CBF?style=flat)](https://archive.org/)
-[![Retro Gaming](https://img.shields.io/badge/ERA-2000s_ARCADE-FFB703?style=flat)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
-[![Rust](https://img.shields.io/badge/RUFFLE-BUILT_WITH_RUST-CE422B?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Desktop](https://img.shields.io/badge/PLAYER-DESKTOP-333333?style=flat)](https://ruffle.rs/downloads/)
-[![Open Source](https://img.shields.io/badge/EMULATOR-OPEN_SOURCE-2E8B57?style=flat&logo=github&logoColor=white)](https://github.com/ruffle-rs/ruffle)
-[![License](https://img.shields.io/github/license/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](LICENSE)
-
-<br>
-
+[![Releases](https://img.shields.io/github/v/release/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946&label=Release)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
 [![Stars](https://img.shields.io/github/stars/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
-[![Forks](https://img.shields.io/github/forks/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946)](https://github.com/RufusTheDwarf/Play-old-Flash-games/forks)
-[![Watchers](https://img.shields.io/github/watchers/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/watchers)
+[![Last commit](https://img.shields.io/github/last-commit/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/commits/main)
+
+[![Forks](https://img.shields.io/github/forks/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FF6B35)](https://github.com/RufusTheDwarf/Play-old-Flash-games/forks)
+[![Watchers](https://img.shields.io/github/watchers/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/watchers)
 [![Issues](https://img.shields.io/github/issues/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/RufusTheDwarf/Play-old-Flash-games?style=flat&color=9D0208)](https://github.com/RufusTheDwarf/Play-old-Flash-games/commits/main)
-[![Repository Size](https://img.shields.io/github/repo-size/RufusTheDwarf/Play-old-Flash-games?style=flat&color=6A040F)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
+[![Repository size](https://img.shields.io/github/repo-size/RufusTheDwarf/Play-old-Flash-games?style=flat&color=8D1010)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
+[![Format](https://img.shields.io/badge/FORMAT-SWF-E63946?style=flat)](https://en.wikipedia.org/wiki/SWF)
+[![Preservation](https://img.shields.io/badge/MISSION-DIGITAL_PRESERVATION-7B2CBF?style=flat)](https://archive.org/)
 
 <br>
-
-[**Explore the archive**](#02--game-library) · [**Install Ruffle**](#04--ruffle-emulator) · [**Play a game**](#05--installation) · [**Credits**](#11--acknowledgements--credits)
-
-</div>
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=6&color=0:5C0000,35:E63946,70:FF6B35,100:FFB703" width="100%" alt="Red orange yellow arcade divider"/>
-</p>
-
-<div align="center">
-
-<img src="games/Road_Of_Fury/roadoffury1-menu.png" width="92%" alt="Original Road of Fury Flash game main menu"/>
-
+<img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="58" alt="Arcade joystick"/>
+<img src="https://api.iconify.design/game-icons/gamepad.svg?color=%23FFB703" width="58" alt="Gamepad"/>
+<img src="https://api.iconify.design/mdi/flash.svg?color=%23FF6B35" width="58" alt="Flash symbol"/>
 <br>
 
-<sub>ROAD OF FURY // Original Flash game preserved in the archive</sub>
-
-<br><br>
-
-**THE GAMES ARE STILL HERE. THE MEMORIES ARE STILL HERE.**
+[**Game library**](#02--game-library) · [**Launcher**](#03--the-launcher) · [**Downloads**](#04--downloads) · [**How to play**](#05--how-to-play-today) · [**Copyright**](#09--preservation-and-copyright)
 
 </div>
 
-## 01 / About Flash Archive
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
-Remember opening a browser and discovering hundreds of small games?
+## 01 / About the project
 
-Before modern gaming platforms, Flash games were everywhere. Racing games, platformers, shooters, strategy games, physics experiments and strange little animations were part of everyday Internet culture.
+Flash games were once a part of everyday life on the Internet. A browser was all you needed to discover a new adventure, play a tower defense game or spend an afternoon trying to beat a high score.
 
-**Flash Archive** is a personal digital preservation project dedicated to rediscovering that era.
+Flash Archive is a personal project created to preserve that experience and make classic browser games easier to access on modern computers, without installing Adobe Flash Player.
 
-The repository brings together:
+The next step is a free, open source Windows launcher with a curated game library. Instead of downloading an entire collection, users will be able to choose the games they want, download them individually and play them through [Ruffle](https://ruffle.rs/).
 
-- Preserved `.swf` game files.
-- A bundled Ruffle desktop emulator for Windows.
-- Screenshots and original game material.
-- Ruffle documentation and licensing information.
-- Internet Archive metadata and preservation files.
-- References to other digital preservation projects.
+This project has no commercial purpose. There are no plans for advertising, subscriptions, paid access or monetization of third party games. The original developers remain at the heart of the project.
 
-The goal is simple: keep old games accessible without relying on the discontinued Adobe Flash Player.
+> [!NOTE]
+> The launcher and its download infrastructure are planned features. The current repository still contains the original manual archive and bundled Ruffle files. This README describes both the existing project and its future direction.
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:FFB703,50:FF6B35,100:E63946" width="75%" alt="Gold orange red divider"/>
-</p>
+### The Flash era
 
-## 02 / Game Library
+Flash made it possible for independent creators to publish interactive experiences directly in a browser. Small games could spread across portals and communities without requiring a conventional installation. Racing, strategy, puzzle, platform and tower defense games were only a few examples of the variety of projects that emerged during this period.
 
-<badge color="success">SWF archive included</badge>
+| Year | Event |
+| :--- | :--- |
+| 1996 | FutureSplash technology evolves into Macromedia Flash |
+| 2000s | Browser games and animations become a major part of Internet culture |
+| 2005 | Adobe acquires Macromedia |
+| 2017 | Adobe announces the planned end of Flash Player |
+| December 31, 2020 | Adobe ends support for Flash Player |
+| January 12, 2021 | Adobe begins blocking Flash content in Flash Player |
+| Today | Emulation and digital preservation projects continue the work |
 
-The current collection focuses primarily on the **Road of Fury** series and its associated archived material.
+The loss of a browser plugin did not make the original games less valuable. Flash Archive aims to document their origins and help users play compatible games on modern systems.
 
-The repository contains four distinct SWF files by content, alongside two additional filename-based copies that are byte-for-byte identical to other files.
+Source: [Adobe Flash Player End of Life](https://www.adobe.com/products/flashplayer/end-of-life.html).
 
-### Available games
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 02 / Game library
 
 <div align="center">
-
-<img src="games/Road_Of_Fury/__ia_thumb.jpg" width="82%" alt="Internet Archive thumbnail for the Road of Fury Flash game collection"/>
-
-<sub>Road of Fury Flash Game Series // Archived collection thumbnail</sub>
-
+<img src="games/Road_Of_Fury/roadoffury1-menu.png" width="85%" alt="Original Road of Fury main menu"/>
+<br>
+<sub>ROAD OF FURY // Original Flash game menu</sub>
 </div>
 
-| Game file | Description | Size |
-|---|---|---:|
-| [Road of Fury](games/Road_Of_Fury/Road_of_Fury.swf) | Original game | 3.62 MB |
-| [Road of Fury 2](games/Road_Of_Fury/roadoffury2.swf) | Second game | 6.49 MB |
-| [Road of Fury 2 - December build](games/Road_Of_Fury/RoF2_23Dec.swf) | Additional December build | 6.52 MB |
-| [RoadZ](games/Road_Of_Fury/RoadZ.swf) | Additional archived SWF | 4.98 MB |
+### Current archive inventory
 
-<sub>Sizes are approximate decimal megabytes, calculated from the tracked file sizes. The exact game identity of RoadZ is not established by the metadata currently stored in the repository.</sub>
+| Title or archived build | Creator | File | Approx. size |
+| :--- | :--- | :--- | ---: |
+| Road of Fury | IriySoft | `Road_of_Fury.swf` | 3.62 MB |
+| Road of Fury 2 | IriySoft | `roadoffury2.swf` | 6.49 MB |
+| Road of Fury 2 (December build) | IriySoft | `RoF2_23Dec.swf` | 6.52 MB |
+| RoadZ | Unconfirmed | `RoadZ.swf` | 4.98 MB |
 
-### Archive copies and duplicate files
+The inventory records files already present in `games/Road_Of_Fury/`. Their inclusion here does not establish redistribution permission or confirmed Ruffle compatibility. Two additional files, `551cfce133e26222247814.swf` and `56f50cd631cef330693067.swf`, are duplicates of the first two games respectively, according to the existing archive documentation.
 
-The original archive also contains files with generated names.
+Source: [Road of Fury Flash Game Series on Internet Archive](https://archive.org/details/road-of-fury-flash-game-series). The original metadata identifies IriySoft as the creator of the collection.
 
-Two pairs have identical Git object hashes:
-
-| Archive filename | Matching named file | Result |
-|---|---|---|
-| `551cfce133e26222247814.swf` | `Road_of_Fury.swf` | Identical content |
-| `56f50cd631cef330693067.swf` | `roadoffury2.swf` | Identical content |
-
-These entries are retained to preserve the archive's original file structure.
-
-### Game screenshots
-
-The repository includes genuine screenshots stored alongside the SWF files.
+### Original game gallery
 
 <div align="center">
 
-### ROAD OF FURY
+<img src="games/Road_Of_Fury/__ia_thumb.jpg" width="82%" alt="Road of Fury archive collection thumbnail"/>
 
-<img src="games/Road_Of_Fury/roadoffury1-menu.png" width="92%" alt="Road of Fury first game menu screen"/>
+<sub>ROAD OF FURY // Archived collection thumbnail</sub>
 
-<sub>Original menu</sub>
+<h3>ROAD OF FURY</h3>
 
-<br><br>
+<img src="games/Road_Of_Fury/roadoffury1-menu.png" width="92%" alt="Original Road of Fury menu"/>
 
 <table>
 <tr>
-<td align="center" width="50%">
-<img src="games/Road_Of_Fury/roadoffury1-gameplay1.png" width="100%" alt="Road of Fury first gameplay screenshot"/>
-<strong>Gameplay 01</strong>
-</td>
-<td align="center" width="50%">
-<img src="games/Road_Of_Fury/roadoffury1-gameplay2.jpg" width="100%" alt="Road of Fury second gameplay screenshot"/>
-<strong>Gameplay 02</strong>
-</td>
+<td align="center" width="50%"><img src="games/Road_Of_Fury/roadoffury1-gameplay1.png" width="100%" alt="Road of Fury gameplay 01"/><br/><strong>Gameplay 01</strong></td>
+<td align="center" width="50%"><img src="games/Road_Of_Fury/roadoffury1-gameplay2.jpg" width="100%" alt="Road of Fury gameplay 02"/><br/><strong>Gameplay 02</strong></td>
 </tr>
 </table>
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:8D1010,50:FF6B35,100:FFB703" width="60%" alt="Game gallery divider"/>
-</p>
+<h3>ROAD OF FURY 2</h3>
 
-### ROAD OF FURY 2
+<img src="games/Road_Of_Fury/roadoffury2-menu.png" width="92%" alt="Original Road of Fury 2 menu"/>
 
-<img src="games/Road_Of_Fury/roadoffury2-menu.png" width="92%" alt="Road of Fury 2 original menu screenshot"/>
+<img src="games/Road_Of_Fury/roadoffury2-gameplay1.png" width="92%" alt="Road of Fury 2 gameplay"/>
 
-<sub>Original menu</sub>
+<img src="games/Road_Of_Fury/roadoffury2-z-Credits.png" width="80%" alt="Road of Fury 2 original credits"/>
 
-<br><br>
-
-<img src="games/Road_Of_Fury/roadoffury2-gameplay1.png" width="92%" alt="Road of Fury 2 gameplay screenshot"/>
-
-<sub>Gameplay</sub>
-
-<br><br>
-
-<img src="games/Road_Of_Fury/roadoffury2-z-Credits.png" width="80%" alt="Road of Fury 2 credits screen"/>
-
-<sub>Original game credits screen</sub>
+<sub>Original screenshots and credits already present in the repository. All third party images remain subject to the rights of their respective owners.</sub>
 
 </div>
 
-The screenshots are included in the repository itself. They are not mockups or illustrations generated for this README.
-
-### Archive metadata
-
-The repository also keeps the Internet Archive metadata associated with the Road of Fury collection.
+### Archive metadata and file identity
 
 | Field | Recorded information |
-|---|---|
+| :--- | :--- |
 | Collection title | Road of Fury - Flash Game Series |
 | Creator | IriySoft |
-| Original archive identifier | `road-of-fury-flash-game-series` |
-| Archive date | December 29, 2014 |
+| Internet Archive identifier | `road-of-fury-flash-game-series` |
+| Recorded archive date | December 29, 2014 |
 | Internet Archive public date | August 1, 2022 |
 | Media type | Software |
-| Main format | SWF |
+| File format | SWF |
 
-Original archive: [Internet Archive - Road of Fury Flash Game Series](https://archive.org/details/road-of-fury-flash-game-series).
+| Original archive filename | Corresponding file |
+| :--- | :--- |
+| `551cfce133e26222247814.swf` | `Road_of_Fury.swf` |
+| `56f50cd631cef330693067.swf` | `roadoffury2.swf` |
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=5&color=0:FFB703,40:FF6B35,100:8D1010" width="100%" alt="Gold orange red divider"/>
-</p>
+The earlier inventory identified each pair as byte-identical. Duplicate copies do not need to become separate downloadable entries. The identity of RoadZ remains unconfirmed. Keep original metadata and source references when reviewing the collection.
 
-## 03 / The Flash Era
+### Future catalog
 
-Adobe Flash Player powered a large part of the interactive web for many years.
+The collection will grow as games are identified, tested and reviewed. Titles such as Bloons TD, Jacksmith, Rogue Soul and Fireboy & Watergirl are candidates for investigation, not confirmed downloadable releases. Commercial titles and other third party games are subject to their respective rights and distribution conditions.
 
-It allowed websites to deliver animations, games and multimedia experiences through SWF files.
+Each catalog entry is intended to document the game title, developer, original source, version, file size, SHA-256 checksum, rights status and compatibility with a specific Ruffle build.
 
-Flash eventually became outdated as modern web standards developed.
+A game that opens successfully is not necessarily fully playable. Controls, sound, progression, saving and external dependencies also need to be checked.
 
-### Timeline
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 03 / The launcher
+
+<div align="center">
+<img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="56" alt="Arcade joystick"/>
+<br>
+<b>One application. Your own game library.</b>
+</div>
+
+The planned launcher, `FlashArchive.exe`, will provide a Windows desktop interface for browsing, installing and playing classic Flash games.
+
+| Feature | Planned behavior |
+| :--- | :--- |
+| Game library | Browse the catalog, search by name and filter by genre |
+| Downloads | Choose individual games or download several at once |
+| Local library | See installed games and manage local files |
+| Play | Launch compatible SWF files with Ruffle |
+| Offline mode | Play installed games that do not require external services |
+| Catalog synchronization | Discover new games without replacing the launcher |
+| File integrity | Validate downloads against recorded SHA-256 checksums |
+| Local import | Add SWF files already available on the user's computer |
+| Updates | Keep the launcher and catalog versioned separately |
+
+The launcher will not contain the entire game collection. Only the games selected by the user will be downloaded. No account is planned for browsing or playing local games.
+
+### Planned architecture
+
+```mermaid
+flowchart TD
+    A[GitHub repository] --> B[Versioned game catalog]
+    A --> C[GitHub Releases]
+    D[Authorized external sources] --> E[Download manager]
+    B --> F[Flash Archive launcher]
+    F --> E
+    C --> E
+    E --> G[File integrity verification]
+    G --> H[Local game library]
+    F --> I[Local SWF import]
+    I --> H
+    H --> J[Ruffle desktop player]
+    J --> K[Play]
+```
+
+GitHub will be the primary distribution infrastructure for the project's software and game files whose redistribution is permitted. Authorized external sources can complement the catalog. The catalog will not depend on the availability of a single archive for every game.
+
+On Windows, the proposed local storage location is `%LOCALAPPDATA%\FlashArchive\`. Downloaded files, settings and local library data will be stored outside the source repository.
+
+### User experience
+
+The planned interface takes inspiration from classic browser game menus and arcade libraries. Its focus is a quick path from discovery to play, rather than an account system or a storefront.
+
+| View | Purpose |
+| :--- | :--- |
+| Home | Browse the collection and recently added entries |
+| Game details | View original credits, source, size and compatibility notes |
+| Downloads | Track progress, cancel transfers and retry failures |
+| My library | Play, import and manage locally installed games |
+| Settings | Configure the local player, storage and display preferences |
+
+### Proposed technology stack
+
+| Component | Proposed implementation |
+| :--- | :--- |
+| Windows desktop interface | Python and PySide6 |
+| Executable build | PyInstaller |
+| Flash playback | Separately versioned Ruffle Desktop |
+| Catalog | JSON validated against a versioned schema |
+| Distribution | GitHub Releases and authorized external sources |
+| Integrity | SHA-256 and exact file size validation |
+| Local storage | Windows per-user application data directory |
+
+These choices are proposals and may change during implementation. The first version should prioritize a reliable download and playback flow before adding themes, automatic updates or more advanced queue management.
+
+See [Launcher technical brief](docs/LAUNCHER.md) for the planned implementation.
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 04 / Downloads
 
 <div align="center">
 
-<img src="https://api.iconify.design/mdi/calendar-star.svg?color=%23FFB703" width="45" alt="Timeline icon"/>
+[![Open GitHub Releases](https://img.shields.io/badge/GITHUB-RELEASES-E63946?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
 
 </div>
 
-| Date | Event |
-|---|---|
-| 1996 | FutureWave's FutureSplash technology evolves into Macromedia Flash |
-| 2000s | Flash games and animations become a major part of browser culture |
-| 2005 | Adobe acquires Macromedia |
-| 2017 | Adobe announces the planned end of Flash Player |
-| December 31, 2020 | Adobe ends Flash Player support |
-| January 12, 2021 | Adobe blocks Flash content from running in Flash Player |
-| Today | Emulation and digital preservation projects keep Flash content accessible |
+GitHub Releases will be used to publish versioned launcher builds and eligible game files separately from the Git history. This keeps the source repository easier to clone and lets the launcher download only what it needs.
 
-Adobe no longer provides security updates for Flash Player and recommends uninstalling it.
+### Proposed release organization
 
-Official reference: [Adobe Flash Player End of Life](https://www.adobe.com/support/flash/releasenotes/player/rn_6.html).
+| Tag example | Purpose | Planned assets |
+| :--- | :--- | :--- |
+| `v0.1.0` | First launcher version | `FlashArchive.exe`, `SHA256SUMS.txt` |
+| `catalog-0.1.0` | First game collection | Individually downloadable, authorized SWF files |
+| `test-0.0.1` | Infrastructure test | Non copyrighted test asset or an original test game |
 
-### Why not use the original Flash Player?
+These are naming examples, not announcements of published releases. Launcher releases and catalog releases will follow separate version sequences. The actual game catalog will point to specific release assets rather than assuming the newest release contains every file.
 
-The original Adobe Flash Player is no longer supported.
-
-It no longer receives security updates, and Adobe blocked Flash content from running in the player beginning January 12, 2021.
-
-Using unofficial old installers can expose your computer to security risks.
-
-This repository therefore recommends **Ruffle**, an independent open-source Flash emulator.
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:E63946,100:FFB703" width="75%" alt="Red gold divider"/>
-</p>
-
-## 04 / Ruffle Emulator
-
-<div align="center">
-
-<a href="https://ruffle.rs/">
-<img src="https://ruffle.rs/logo.svg" width="185" alt="Official Ruffle emulator logo"/>
-</a>
-
-<br>
-
-**A modern way to run old Flash content.**
-
-<br>
-
-[![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
-[![Rust](https://img.shields.io/badge/BUILT_WITH-RUST-CE422B?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![WebAssembly](https://img.shields.io/badge/WEB-WASM-654FF0?style=flat&logo=webassembly&logoColor=white)](https://webassembly.org/)
-[![Open Source](https://img.shields.io/badge/PROJECT-OPEN_SOURCE-2E8B57?style=flat&logo=github&logoColor=white)](https://github.com/ruffle-rs/ruffle)
-[![Releases](https://img.shields.io/github/v/release/ruffle-rs/ruffle?style=flat&color=E63946&label=Latest%20Ruffle%20release)](https://github.com/ruffle-rs/ruffle/releases)
-
-</div>
-
-[Ruffle](https://ruffle.rs/) is an open-source Adobe Flash Player emulator written in Rust.
-
-It targets desktop environments and modern browsers through WebAssembly.
-
-Instead of installing the discontinued Adobe Flash Player, Ruffle recreates the environment necessary to run SWF content.
-
-### Why Ruffle?
-
-| Feature | Description |
-|---|---|
-| Open source | Public source code and community development |
-| Desktop support | Windows, macOS and Linux builds |
-| Browser support | Runs Flash content in compatible modern browsers |
-| WebAssembly | Makes browser-based emulation possible |
-| No Adobe Flash Player | Uses its own emulation implementation |
-| Active development | Compatibility continues to improve |
-
-### ActionScript compatibility
-
-Flash games often rely on ActionScript, the programming language used to control game logic and interactive elements.
-
-Ruffle supports ActionScript 1, 2 and 3, but compatibility is not complete.
-
-Some games may experience:
-
-- Missing visual elements.
-- Audio problems.
-- Unsupported functions.
-- Gameplay glitches.
-- Performance differences.
-- Complete failure to load.
-
-Compatibility depends on the individual SWF and the features it uses.
-
-Check the official [Ruffle compatibility page](https://ruffle.rs/compatibility) when a game does not work correctly.
-
-### Bundled Ruffle version
-
-This repository includes two Windows Ruffle files:
-
-| File | Size | Purpose |
-|---|---:|---|
-| `Ruffle/ruffle.exe` | 25.97 MB | Desktop executable |
-| `Ruffle/setup.msi` | 9.89 MB | Windows installer |
-
-The exact Ruffle build version of these two bundled files is not identified in the tracked repository metadata.
-
-The badge above follows the upstream Ruffle release information. It does not identify the version bundled in this repository.
-
-For a recent version, use the official download page:
-
-[**Download Ruffle**](https://ruffle.rs/downloads/).
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=5&color=0:FFB703,50:FF6B35,100:E63946" width="100%" alt="Yellow orange red divider"/>
-</p>
-
-## 05 / Installation
-
-Ruffle is available for Windows, macOS and Linux.
-
-This repository includes a Windows desktop executable and an MSI installer.
-
-### Windows
-
-<badge color="success">Bundled player available</badge>
-
-**Option A: Use the included executable**
-
-1. Download or clone this repository.
-2. Open the `Ruffle/` directory.
-3. Run `ruffle.exe`.
-4. Select a SWF file from the game archive.
-5. Start playing.
-
-The included player is portable, so this method does not require running the MSI installer.
-
-**Option B: Install Ruffle**
-
-1. Open the `Ruffle/` directory.
-2. Launch `setup.msi`.
-3. Follow the Windows installation wizard.
-4. Start Ruffle from the installed application.
-5. Open the desired SWF file.
-
-**Option C: Download an updated build**
-
-1. Visit the [official Ruffle downloads page](https://ruffle.rs/downloads/).
-2. Select the Windows desktop build.
-3. Download and extract the archive if required.
-4. Launch the desktop application.
-5. Open your SWF file.
-
-The bundled files may not be the latest version. Check the official release page when troubleshooting compatibility problems.
-
-### macOS
-
-1. Visit the [official Ruffle downloads page](https://ruffle.rs/downloads/).
-2. Download the macOS desktop build.
-3. Follow the installation instructions.
-4. Open Ruffle.
-5. Load your SWF file.
-
-### Linux
-
-1. Visit the [official Ruffle downloads page](https://ruffle.rs/downloads/).
-2. Select the appropriate Linux build for your architecture.
-3. Download and extract it.
-4. Follow the included instructions.
-5. Launch Ruffle and load your SWF file.
-
-For additional details, consult the [Ruffle Wiki](https://github.com/ruffle-rs/ruffle/wiki).
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="75%" alt="Red orange gold divider"/>
-</p>
-
-## 06 / How to Play
-
-Once Ruffle is installed, you can open an archived game in several ways.
-
-### Method 1: Browse for a SWF file
-
-1. Start the Ruffle desktop application.
-2. Select the option to open or browse for a file.
-3. Navigate to the repository's `games/` folder.
-4. Open a `.swf` file.
-5. Wait for the emulator to load it.
-
-Example:
+### Future download workflow
 
 ```text
-games/
-└── Road_Of_Fury/
-    └── Road_of_Fury.swf
+Browse catalog
+    ↓
+Select game
+    ↓
+Download selected file
+    ↓
+Verify checksum
+    ↓
+Add to local library
+    ↓
+Launch with Ruffle
 ```
 
-### Method 2: Drag and drop
+Until the launcher is available, use Ruffle directly as explained below.
 
-1. Launch Ruffle.
-2. Open the folder containing the game.
-3. Drag the `.swf` file into the Ruffle window.
-4. Wait for the game to load.
+### Why Releases instead of Git commits?
 
-### Method 3: Command line
+The source repository should be easy to clone and review. Large binary files do not need to become part of its commit history simply because they are distributed with an application. Release assets give the launcher stable, versioned file references while allowing users to download games individually.
 
-On Windows, from the repository root:
+The catalog will reference specific published assets. New approved game entries can appear without a new application build. If the network is unavailable, the launcher should preserve the last valid catalog and continue to open compatible local games.
+
+### First distribution test
+
+Before publishing a game collection, the project will test the infrastructure using a generated test file. The preparation scripts generate a test asset, calculate its SHA-256 and compare it against the downloaded copy. This confirms the transport and integrity checks without depending on third party game files.
+
+Read [GitHub Releases preparation](docs/RELEASES.md) for the step-by-step instructions. No release is claimed to have been published by this preparation update.
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 05 / How to play today
+
+### Install or download Ruffle
+
+1. Visit the [official Ruffle downloads page](https://ruffle.rs/downloads/).
+2. Choose the desktop build for Windows, macOS or Linux.
+3. Extract the archive or follow the installation instructions for your platform.
+4. Open Ruffle and select a local SWF file you are entitled to use.
+5. Start playing.
+
+The repository currently contains two Windows Ruffle files:
+
+| File | Description |
+| :--- | :--- |
+| `Ruffle/ruffle.exe` | Portable desktop executable (25.97 MB) |
+| `Ruffle/setup.msi` | Windows installer (9.89 MB) |
+
+Their exact upstream build version is not identified in the existing documentation. Prefer an official current Ruffle build when testing compatibility. See [bundled Ruffle documentation](Ruffle/README-RUFFLE.md) and [license information](Ruffle/LICENSE.md).
+
+### Launch a game from PowerShell
+
+From the repository root, using the existing bundled player and an authorized local SWF:
 
 ```powershell
-.\Ruffle\ruffle.exe ".\games\Road_Of_Fury\Road_of_Fury.swf"
+.\Ruffle\ruffle.exe "C:\Path\To\Game.swf"
 ```
 
-This uses the bundled desktop executable. Command-line argument support can depend on the bundled build.
+Replace the example path with your own file location. Command line support can vary by Ruffle build. Alternatively, open the file from Ruffle's interface or try the [Ruffle web demo](https://ruffle.rs/demo/).
 
-### Method 4: Ruffle Web Demo
+### Existing Windows files
 
-Ruffle also provides an online demonstration that can load local SWF files.
+The original repository includes a portable Ruffle executable and an MSI installer. The preferred option for new tests is to obtain an official current Ruffle build rather than rely on an unidentified bundled version.
 
-1. Open the [Ruffle Web Demo](https://ruffle.rs/demo/).
-2. Select the file browser.
-3. Choose a SWF file from your computer.
-4. Let the emulator load the game.
+For a trusted portable build, open the application and select a local SWF. For the installer, follow the installation wizard after checking the source and version. No administrator privileges should be granted to an unverified file.
 
-No Adobe Flash Player installation is required.
+### macOS and Linux
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=5&color=0:FFB703,45:FF6B35,100:8D1010" width="100%" alt="Gold orange dark red divider"/>
-</p>
+Ruffle can also run independently of the planned Windows launcher. Visit the upstream download page, select the appropriate platform and architecture, and follow the upstream installation instructions. Then open a compatible SWF from local storage.
 
-## 07 / More Flash Preservation Projects
+### Drag and drop or browser playback
 
-Ruffle is an emulator, not a complete game collection. It allows you to run compatible SWF files, but it does not provide all the games itself.
+Depending on the desktop build, drag a local SWF into the Ruffle window or open it through the file picker. The [Ruffle web demo](https://ruffle.rs/demo/) is another way to test a compatible local SWF without installing the old Adobe plugin.
 
-The following projects help preserve old games and software.
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 06 / Why Ruffle?
 
 <div align="center">
+<a href="https://ruffle.rs/"><img src="https://ruffle.rs/logo.svg" width="160" alt="Ruffle logo"/></a>
+<br>
 
-<img src="https://api.iconify.design/mdi/archive-star.svg?color=%23FFB703" width="52" alt="Digital archive icon"/>
-<img src="https://api.iconify.design/mdi/database-search.svg?color=%23FF6B35" width="52" alt="Archive search icon"/>
-<img src="https://api.iconify.design/game-icons/retro-controller.svg?color=%23E63946" width="52" alt="Retro gaming controller"/>
+[![Ruffle releases](https://img.shields.io/github/v/release/ruffle-rs/ruffle?style=flat&color=FF6B35&label=Upstream%20Ruffle)](https://github.com/ruffle-rs/ruffle/releases)
 
 </div>
 
-| Project | Description | Link |
-|---|---|---|
-| Internet Archive | Digital preservation of software, games and media | [Flash collection](https://archive.org/details/softwarelibrary_flash) |
-| Flashpoint Archive | Preservation and playback platform for web games | [Official website](https://flashpointarchive.org/) |
-| Newgrounds | Original games, animations and creative community | [Newgrounds](https://www.newgrounds.com/) |
-| Ruffle | Open-source Flash emulator | [Ruffle](https://ruffle.rs/) |
+Adobe ended support for Flash Player on December 31, 2020, and began blocking Flash content on January 12, 2021. The original player no longer receives security updates.
 
-### Ruffle vs Flashpoint
+[Ruffle](https://github.com/ruffle-rs/ruffle) is an independent, open source Flash emulator written in Rust. It supports desktop platforms and the web through WebAssembly. Its ActionScript 1, 2 and 3 compatibility continues to improve, but some games may still have missing features or fail to run.
 
-These projects have different purposes.
+Some SWF files require additional assets, network services or specific game versions. A downloaded SWF alone may not be enough to reproduce the original experience. Emulation also does not guarantee that untrusted files are safe.
 
-| Ruffle | Flashpoint |
-|---|---|
-| Flash emulator | Game preservation platform |
-| Runs compatible SWF content | Organizes and launches preserved games |
-| Desktop and browser support | Dedicated desktop application |
-| Does not provide a complete game library | Provides a curated collection |
-| Focuses on emulation | Focuses on preserving web games |
+| Problem | Suggested action |
+| :--- | :--- |
+| Black screen or game not loading | Try an official recent Ruffle build and check compatibility |
+| Missing graphics or audio | Check whether required external files are missing |
+| Keyboard input not working | Focus the player window |
+| Saving not working | Test save behavior and retain local game data |
+| Multiplayer not working | Check whether the original game service still exists |
 
-Flashpoint also provides information about contributing to game preservation.
+References: [Adobe Flash Player EOL](https://www.adobe.com/products/flashplayer/end-of-life.html) · [Ruffle compatibility](https://ruffle.rs/compatibility) · [Ruffle issue tracker](https://github.com/ruffle-rs/ruffle/issues)
 
-[Flashpoint FAQ](https://flashpointarchive.org/faq).
+### Ruffle features and limitations
 
-### Copyright and redistribution
+| Feature | Explanation |
+| :--- | :--- |
+| Open source | The emulator source is available for review and contributions |
+| Rust | The desktop emulator is implemented in Rust |
+| Desktop support | Upstream builds support Windows, Linux and macOS |
+| WebAssembly | The web player runs in modern browser environments |
+| ActionScript | Compatibility covers different generations of Flash content with remaining limitations |
+| Original plugin | No installation of the discontinued Adobe Flash Player is required |
 
-An old Flash game is not automatically free to redistribute.
+[![Rust](https://img.shields.io/badge/BUILT_WITH-RUST-CE422B?style=flat&logo=rust)](https://www.rust-lang.org/)
+[![WASM](https://img.shields.io/badge/WEB-WEBASSEMBLY-654FF0?style=flat&logo=webassembly)](https://webassembly.org/)
+[![Ruffle source](https://img.shields.io/badge/OPEN_SOURCE-RUFFLE-2E8B57?style=flat&logo=github)](https://github.com/ruffle-rs/ruffle)
 
-Before downloading, uploading, modifying or sharing a game, check the rights and licensing conditions of the original creator.
+### Compatibility testing checklist
 
-Preservation and public availability do not automatically grant permission to redistribute copyrighted game files.
+| Check | What to record |
+| :--- | :--- |
+| Startup | Whether the menu and initial level load |
+| Controls | Keyboard and mouse input, focus and shortcuts |
+| Graphics | Missing assets, rendering problems and animation glitches |
+| Audio | Music, effects and volume controls |
+| Gameplay | Progression, level transitions and game completion where practical |
+| Saving | Whether progress can be restored after restarting the player |
+| Dependencies | External files, site restrictions or network requirements |
+| Environment | Operating system, game file hash and exact Ruffle version |
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:E63946,100:FFB703" width="75%" alt="Red yellow divider"/>
-</p>
+A test result applies to the particular file and emulator version that were tested. It must not be presented as a guarantee that every build of the game works.
 
-## 08 / Troubleshooting
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
-| Problem | Possible cause | Suggested solution |
-|---|---|---|
-| Black screen | Unsupported SWF feature | Check Ruffle compatibility |
-| Game does not start | Unsupported ActionScript feature | Try a recent Ruffle build |
-| Missing images | External game resources are missing | Preserve related files together |
-| No keyboard input | Player window is not focused | Click inside the game window |
-| No sound | Audio compatibility or system settings | Check audio settings |
-| Game freezes | Emulator limitation or corrupted SWF | Try another available build |
-| Multiplayer does not work | Original game server is unavailable | Search for an archived or community-hosted alternative |
-| Ruffle crashes | Old bundled build or system incompatibility | Try the latest official version |
+## 07 / Development roadmap
 
-Useful support resources:
+| Phase | Goal | Status |
+| :--- | :--- | :--- |
+| 01 | Original archive, metadata and manual Ruffle playback | Existing repository |
+| 02 | GitHub Releases download test | Planned |
+| 03 | Catalog schema and validation tools | Prepared; game testing pending |
+| 04 | First Windows launcher prototype | Planned |
+| 05 | Download manager, checksums and local library | Planned |
+| 06 | Automated Windows build and public launcher release | Planned |
+| 07 | Expanded catalog and community contributions | Planned |
 
-- [Ruffle compatibility](https://ruffle.rs/compatibility)
-- [Ruffle issue tracker](https://github.com/ruffle-rs/ruffle/issues)
-- [Ruffle Wiki](https://github.com/ruffle-rs/ruffle/wiki)
-- [Ruffle downloads](https://ruffle.rs/downloads/)
+The initial target is Windows. Support for other operating systems may be considered later. Ruffle itself already supports Windows, macOS and Linux.
 
-## 09 / Repository Structure
-
-The following is the actual tracked structure of the current `main` branch.
+### Repository structure today
 
 ```text
 Play-old-Flash-games/
-│
-├── LICENSE
 ├── README.md
-│
+├── LICENSE
 ├── Ruffle/
-│   ├── LICENSE.md
 │   ├── README-RUFFLE.md
+│   ├── LICENSE.md
 │   ├── ruffle.exe
 │   └── setup.msi
-│
 └── games/
-    │
     ├── Road_Of_Fury/
-    │   ├── Road_of_Fury.swf
-    │   ├── 551cfce133e26222247814.swf
-    │   ├── roadoffury2.swf
-    │   ├── 56f50cd631cef330693067.swf
-    │   ├── RoF2_23Dec.swf
-    │   ├── RoadZ.swf
-    │   │
-    │   ├── __ia_thumb.jpg
-    │   ├── road-of-fury-flash-game-series_archive.torrent
-    │   ├── road-of-fury-flash-game-series_files.xml
-    │   ├── road-of-fury-flash-game-series_meta.sqlite
-    │   ├── road-of-fury-flash-game-series_meta.xml
-    │   ├── road-of-fury-flash-game-series_reviews.xml
-    │   │
-    │   ├── roadoffury1-menu.png
-    │   ├── roadoffury1-gameplay1.png
-    │   ├── roadoffury1-gameplay2.jpg
-    │   ├── roadoffury2-menu.png
-    │   ├── roadoffury2-gameplay1.png
-    │   └── roadoffury2-z-Credits.png
-    │
+    │   ├── SWF files
+    │   ├── Screenshots
+    │   └── Internet Archive metadata
     └── Un autre jeu/
         └── jeu
 ```
 
-### Important files
+The last folder contains a placeholder, not a playable game. The diagram groups existing archive files for readability.
 
-| Path | Purpose |
-|---|---|
-| `Ruffle/ruffle.exe` | Bundled Windows desktop emulator |
-| `Ruffle/setup.msi` | Bundled Windows installer |
-| `Ruffle/README-RUFFLE.md` | Ruffle project documentation |
-| `Ruffle/LICENSE.md` | Ruffle license information |
-| `games/Road_Of_Fury/` | Archived SWF games, screenshots and metadata |
-| `LICENSE` | Main repository CC0 1.0 license |
-
-The file `games/Un autre jeu/jeu` is currently a one-byte file, not a usable game archive.
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=5&color=0:FFB703,40:FF6B35,100:E63946" width="100%" alt="Gold orange red divider"/>
-</p>
-
-## 10 / Adding a Game
-
-Have a classic Flash game worth preserving?
-
-Contributions and suggestions are welcome.
-
-When adding a game, include as much information as possible:
-
-- The original SWF file.
-- Its original filename.
-- The creator or original website.
-- A screenshot or preview.
-- The archive or source reference.
-- Version information.
-- Licensing and redistribution information.
-- Related assets required by the game.
-
-### Recommended folder organization
+### Proposed launcher source layout
 
 ```text
-games/
-└── Game_Name/
-    ├── Game_Name.swf
-    ├── screenshot-menu.png
-    ├── screenshot-gameplay.png
-    ├── metadata.xml
-    └── README.md
+Play-old-Flash-games/
+├── README.md
+├── LICENSE
+├── catalog/
+│   ├── games.json
+│   └── games.schema.json
+├── launcher/
+│   ├── main.py
+│   ├── core/
+│   ├── ui/
+│   └── assets/
+├── docs/
+├── tests/
+└── .github/
+    └── workflows/
 ```
 
-Keep each game in its own folder and preserve related files whenever possible.
+This second tree is a proposed layout, not the current tracked structure. The migration will preserve relevant metadata, documentation and third party notices. Binary distribution and rights review will be handled separately.
 
-Do not upload material that you do not have permission to redistribute.
+### Preparation pack
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="75%" alt="Red orange gold divider"/>
-</p>
+The preparation update adds the following documentation and validation files to the existing repository. The `launcher/` source directory is still a future milestone.
 
-## 11 / Acknowledgements & Credits
+```text
+catalog/
+├── README.md
+├── games.json
+├── games.schema.json
+└── review-queue.json
+docs/
+├── INSTALLATION_FR.md
+├── LAUNCHER.md
+└── RELEASES.md
+scripts/
+├── release_test.py
+└── validate_catalog.py
+tests/
+└── test_preparation.py
+.github/
+└── ISSUE_TEMPLATE/
+    └── game-suggestion.yml
+COPYRIGHT.md
+TAKEDOWN.md
+THIRD_PARTY_NOTICES.md
+CONTRIBUTING.md
+requirements-dev.txt
+.gitignore
+```
 
-This project exists because of the developers, archivists and communities that helped make Flash gaming part of Internet history.
+| File | Purpose |
+| :--- | :--- |
+| [Public catalog](catalog/games.json) | Approved downloadable entries; intentionally empty at preparation time |
+| [Review queue](catalog/review-queue.json) | Titles to investigate, not download instructions |
+| [Catalog schema](catalog/games.schema.json) | Structure of public entries |
+| [Installation guide](docs/INSTALLATION_FR.md) | French setup instructions |
+| [Release guide](docs/RELEASES.md) | Test release and validation workflow |
+| [Contribution guide](CONTRIBUTING.md) | How to propose games and improvements |
 
-### Original acknowledgements
+From the repository root, prepare the Python validation environment and run the checks:
 
-The original credits and references are preserved:
+```powershell
+python -m pip install -r requirements-dev.txt
+python scripts/validate_catalog.py
+python -m unittest discover -s tests
+```
 
-- **Ruffle Team:** for developing and maintaining an open-source Flash emulator.
-- **Flashpoint Archive:** for preserving browser games and interactive content.
-- **Internet Archive:** for digital preservation and access to historical software archives.
-- **Original game developers:** for creating the games and experiences that made the Flash era memorable.
+The validator checks the catalog format, not the actual availability, legal status or playability of every game.
 
-### Road of Fury
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
-The Internet Archive metadata included in this repository identifies **IriySoft** as the creator of the Road of Fury Flash Game Series.
+## 08 / Contributing
 
-- [IriySoft](https://www.riysoft.com/) - original game creator, as identified by the archive metadata.
-- [Internet Archive - Road of Fury Flash Game Series](https://archive.org/details/road-of-fury-flash-game-series) - source archive and metadata.
+Anyone interested in Flash games, software development or digital preservation is welcome to contribute.
 
-The original creators deserve recognition for their work. Archiving a game does not transfer its copyright.
+A game suggestion should include its original title, creator, original publication source, version, available rights or licensing information, and any known compatibility issues. If you have tested it, record the Ruffle version and what worked or failed. Screenshots may be included where appropriate and permitted.
 
-### Tools and technical references
+| Contribution | How to help |
+| :--- | :--- |
+| Suggest a game | Open an issue with the original source and rights information |
+| Report a problem | Include game version, Ruffle version and reproduction steps |
+| Improve documentation | Submit a pull request |
+| Help with the launcher | Discuss a feature or fix before implementing it |
+| Report a rights concern | Contact the maintainer privately where possible |
 
-- [**Ruffle**](https://github.com/ruffle-rs/ruffle) for the Flash emulator included in this repository.
-- [**Adobe Flash documentation**](https://www.adobe.com/support/flashplayer/) for historical information about Flash Player.
-- [**Flashpoint Archive**](https://flashpointarchive.org/) for game preservation references.
-- [**Internet Archive**](https://archive.org/) for archival metadata and historical software.
-- [**GitHub**](https://github.com/) for repository hosting and version control.
+Do not upload third party game binaries as attachments or pull requests unless their redistribution is authorized. A public download link, a free original release or a successful compatibility test does not establish permission to redistribute a game.
 
-### Visual resources
+[Open an issue](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues/new) · [View pull requests](https://github.com/RufusTheDwarf/Play-old-Flash-games/pulls)
 
-- [**Capsule Render**](https://github.com/kyechan99/capsule-render) for the header, section dividers and footer SVG banners.
-- [**Readme Typing SVG**](https://github.com/DenverCoder1/readme-typing-svg) for the animated retro text.
-- [**Iconify**](https://iconify.design/) for SVG icons.
-- [**Shields.io**](https://shields.io/) for badges.
+### From a game suggestion to an approved entry
 
-### Licensing note
+1. Identify the original developer, game title and publication source.
+2. Record the original filename and version information.
+3. Review the license and retain evidence of redistribution permission if applicable.
+4. Test a legitimate local copy using a recorded Ruffle version.
+5. Calculate its SHA-256 and size and record any required external resources.
+6. Publish an eligible asset or reference an authorized external source.
+7. Validate the catalog entry and submit it for review.
 
-The main repository contains a **CC0 1.0 Universal** license.
+The public catalog and review queue have separate purposes. A proposed game does not become publicly downloadable until the necessary checks are complete.
 
-That license applies only to original material that the repository owner has the right to dedicate to the public domain.
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
-It does not automatically change the copyright or licensing conditions of:
+## 09 / Preservation and copyright
 
-- Third-party SWF games.
-- Original game screenshots and artwork.
-- Ruffle binaries and installer.
-- Other archived media.
+Flash Archive is an independent, free and open source digital preservation project. Its purpose is to document the history of Flash gaming and make legitimate access to classic games easier, not to profit from the work of their creators.
 
-Ruffle is separately distributed under the MIT or Apache License 2.0, at the user's option. Its bundled license information is preserved in `Ruffle/LICENSE.md`.
+All third party games, characters, artwork, sounds and trademarks remain subject to their respective rights holders and applicable licenses. The project's CC0 dedication does not apply to third party content simply because it appears in the repository or catalog.
 
-Always check the relevant rights before redistributing archived content.
+### Distribution policy
 
-Thank you to everyone who helped preserve the history of browser games, animations and interactive Internet culture.
+The project aims to host game files only where redistribution is permitted. Games with unclear rights may be documented in the catalog, linked to legitimate sources or made available through local import without being hosted by Flash Archive. Existing archive files are subject to review; their current presence is not a claim of authorization.
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&height=6&color=0:FFB703,35:FF6B35,70:E63946,100:5C0000" width="100%" alt="Gold orange red dark red divider"/>
-</p>
+We respect the decisions of original developers, including developers who continue to distribute, sell or maintain their games. Flash Archive is not affiliated with Adobe, Ruffle, Flashpoint Archive, Internet Archive or the original game studios.
+
+### Rights holders and removal requests
+
+If you are a developer, publisher or authorized representative and believe material in Flash Archive infringes your rights, or wish to request its removal, please contact the maintainer through [the project owner's GitHub profile](https://github.com/RufusTheDwarf). If you cannot reach the maintainer privately, you can open an issue containing only a non-sensitive summary or use [GitHub's copyright reporting process](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy).
+
+Please identify the game or material, the relevant repository, catalog or release URL, and your relationship to the work. Please do not post private contact details or identity documents in public issues.
+
+We will review requests promptly and remove or disable access to the affected material when appropriate, including relevant release assets and catalog entries. Where necessary, we will also review repository history and other copies under our control. We cannot remotely remove files already downloaded by users or control independent forks and external archives.
+
+A removal procedure complements, but does not replace, the need for permission to distribute copyrighted material.
+
+### Licensing
+
+The existing [CC0 1.0 Universal license](LICENSE) is retained for original project material to which the maintainer has the necessary rights. Ruffle and other dependencies retain their own licenses. Ruffle is distributed under MIT or Apache 2.0 terms, with bundled notices available in `Ruffle/LICENSE.md`.
+
+Related documents: [Copyright policy](COPYRIGHT.md) · [Removal requests](TAKEDOWN.md) · [Third party notices](THIRD_PARTY_NOTICES.md).
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
+
+## 10 / Acknowledgements
+
+| Project or creator | Contribution |
+| :--- | :--- |
+| [Ruffle](https://ruffle.rs/) | Modern Flash emulation |
+| [Flashpoint Archive](https://flashpointarchive.org/) | Preservation of web games and animations |
+| [Internet Archive](https://archive.org/details/softwarelibrary_flash) | Historical software collections and archival metadata |
+| [Newgrounds](https://www.newgrounds.com/) | An enduring community of independent creators |
+| IriySoft | Original Road of Fury series, as credited in the archive metadata |
+| Original game developers | The games and memories that inspired this project |
+
+### Other preservation initiatives
+
+| Project | Role |
+| :--- | :--- |
+| [Internet Archive](https://archive.org/details/softwarelibrary_flash) | Historical software and Flash collections |
+| [Flashpoint Archive](https://flashpointarchive.org/) | Preservation and playback of web games and interactive content |
+| [Newgrounds](https://www.newgrounds.com/) | Original browser games, animations and creator communities |
+| [Ruffle](https://ruffle.rs/) | Independent Flash emulation |
+
+Ruffle and Flashpoint have complementary purposes. Ruffle recreates the Flash runtime, while Flashpoint organizes and preserves web content, including games that may need additional resources. Flash Archive is an independent project inspired by this wider preservation community, not a replacement for it.
+
+Original credits: [IriySoft](https://iriysoft.com/) and [Road of Fury archive metadata](https://archive.org/details/road-of-fury-flash-game-series). The rights and creative contributions of original game developers remain central to the collection.
+
+Technical references: [Ruffle Wiki](https://github.com/ruffle-rs/ruffle/wiki) · [Ruffle releases](https://github.com/ruffle-rs/ruffle/releases) · [GitHub Releases documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+
+Visual resources: [Capsule Render](https://github.com/kyechan99/capsule-render), [Readme Typing SVG](https://github.com/DenverCoder1/readme-typing-svg), [Iconify](https://iconify.design/) and [Shields.io](https://shields.io/).
 
 <div align="center">
 
-<img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="48" height="48" alt="Arcade joystick"/>
-<img src="https://api.iconify.design/game-icons/gamepad.svg?color=%23FFB703" width="48" height="48" alt="Gamepad"/>
-<img src="https://api.iconify.design/mdi/flash.svg?color=%23FF6B35" width="48" height="48" alt="Flash lightning"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:FFB703,50:FF6B35,100:E63946" width="100%" alt="Arcade divider"/>
 
-## THANK YOU FOR VISITING FLASH ARCHIVE
+## THANK YOU FOR PLAYING
+
+<img src="https://api.iconify.design/game-icons/joystick.svg?color=%23FF6B35" width="48" alt="Arcade joystick"/>
+<img src="https://api.iconify.design/game-icons/gamepad.svg?color=%23FFB703" width="48" alt="Gamepad"/>
+<img src="https://api.iconify.design/mdi/flash.svg?color=%23FF6B35" width="48" alt="Flash symbol"/>
 
 **The golden age of browser gaming deserves to be remembered.**
 
-<br>
-
-### Created and maintained by
+**Created and maintained by**
 
 # [RufusTheDwarf](https://github.com/RufusTheDwarf)
 
-[![GitHub](https://img.shields.io/badge/GITHUB-RUFUSTHEDWARF-181717?style=flat&logo=github&logoColor=white)](https://github.com/RufusTheDwarf)
-[![Project](https://img.shields.io/badge/PROJECT-FLASH_ARCHIVE-E63946?style=flat&logo=git&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games)
-[![CC0](https://img.shields.io/badge/LICENSE-CC0_1.0-FFB703?style=flat)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GITHUB-RUFUSTHEDWARF-181717?style=flat&logo=github)](https://github.com/RufusTheDwarf)
+[![CC0](https://img.shields.io/badge/PROJECT_LICENSE-CC0_1.0-FFB703?style=flat)](LICENSE)
 [![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
-[![Preservation](https://img.shields.io/badge/MISSION-DIGITAL_PRESERVATION-7B2CBF?style=flat)](https://archive.org/)
 
-<br>
-
-[![Star the Project](https://img.shields.io/badge/STAR_THIS_ARCHIVE-FFB703?style=flat&logo=github&logoColor=181717)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
-[![Open an Issue](https://img.shields.io/badge/REPORT_AN_ISSUE-E63946?style=flat&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
-[![Explore Ruffle](https://img.shields.io/badge/EXPLORE_RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
-
-<br>
+[![Star](https://img.shields.io/badge/STAR_THE_PROJECT-FFB703?style=flat&logo=github&logoColor=181717)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
+[![Issues](https://img.shields.io/badge/REPORT_AN_ISSUE-E63946?style=flat&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues)
 
 **INSERT COIN. PRESS START. PLAY AGAIN.**
 
-<sub>Digital nostalgia · Game preservation · © 2026 RufusTheDwarf</sub>
+<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&duration=3200&pause=1200&color=FFB703&center=true&vCenter=true&width=700&height=44&lines=GAME+OVER%3F+NOT+YET.;SEE+YOU+IN+THE+NEXT+LEVEL." alt="Animated arcade footer"/>
 
-<br>
-
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=10&duration=3200&pause=900&color=FFB703&center=true&vCenter=true&width=650&height=38&lines=THANKS+FOR+KEEPING+THE+MEMORIES+ALIVE.;GAME+OVER%3F+NOT+YET.;SEE+YOU+IN+THE+NEXT+LEVEL." alt="Animated arcade footer message"/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,20:410000,45:8D1010,72:E52D27,100:FF6B00&height=165&section=footer&animation=fadeIn" width="100%" alt="Centered Flash Archive retro red and orange footer"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:100000,35:8D1010,70:E52D27,100:FF6B00&height=145&section=footer&animation=fadeIn" width="100%" alt="Flash Archive footer"/>
 
 </div>

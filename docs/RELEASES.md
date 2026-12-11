@@ -1,0 +1,64 @@
+# Releases // Première publication
+
+## 01 // Test sans jeu tiers
+
+Prérequis : Python 3.10+, PowerShell, accès en écriture au dépôt GitHub. Le script crée un fichier aléatoire de 36 Mio et son SHA-256 dans `.flash-archive-work/`, sans accès réseau.
+
+```powershell
+python scripts/release_test.py generate
+```
+
+Ouvre [New release](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/new).
+
+| Champ | Valeur |
+| :--- | :--- |
+| Tag | `test-0.0.1` |
+| Target | `main` |
+| Title | `Flash Archive // Download Test` |
+| Pre-release | Oui |
+
+Crée le tag si nécessaire. Dépose `.flash-archive-work/download-test.bin` et `.flash-archive-work/SHA256SUMS.txt` dans Assets. Publie la pre-release après vérification. Aucun jeu ne doit être ajouté à ce test.
+
+## 02 // Vérifier le téléchargement
+
+```powershell
+$base = 'https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/download/test-0.0.1'
+$dest = '.flash-archive-work/downloaded-test.bin'
+curl.exe -fL --retry 2 --output $dest --write-out "`nTime: %{time_total}s | Speed: %{speed_download} bytes/s`n" "$base/download-test.bin"
+if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+python scripts/release_test.py verify --file $dest
+```
+
+La vérification utilise le checksum local généré avant l'upload, pas une empreinte récupérée depuis la même source. Le résultat mesure cette connexion à ce moment précis, pas le débit garanti de GitHub.
+
+## 03 // Variante GitHub CLI
+
+Si tu préfères le terminal :
+
+```powershell
+winget install --id GitHub.cli -e
+```
+
+Rouvre PowerShell après installation. Connecte-toi avec `gh auth login`, puis vérifie avec `gh auth status`.
+
+En alternative à la création via le navigateur (ne pas exécuter si le tag existe déjà) :
+
+```powershell
+gh release create test-0.0.1 .flash-archive-work/download-test.bin .flash-archive-work/SHA256SUMS.txt --repo RufusTheDwarf/Play-old-Flash-games --target main --title 'Flash Archive // Download Test' --notes 'Infrastructure test; generated data only.' --prerelease
+```
+
+Vérifie la publication :
+
+```powershell
+gh release view test-0.0.1 --repo RufusTheDwarf/Play-old-Flash-games
+```
+
+## 04 // Futures collections
+
+Utiliser des tags distincts pour le launcher (`v0.1.0`) et les collections (`catalog-0.1.0`). Ne pas remplacer silencieusement un asset déjà publié. Un changement de fichier doit avoir une nouvelle version et une nouvelle empreinte. Pour chaque jeu, conserver la preuve des droits, la source, le résultat des tests et le SHA-256. Préférer des liens de release figés à `latest` pour les jeux. GitHub documente une limite de 1 000 assets par release et une taille inférieure à 2 Gio par asset.
+
+Ne pas utiliser `git add .` pour les payloads de test. Le dossier de travail possède son propre `.gitignore`. Si les releases immuables sont activées, vérifier tous les assets avant publication.
+
+## Documentation officielle
+
+[About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Managing releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) · [gh release create](https://cli.github.com/manual/gh_release_create) · [gh release view](https://cli.github.com/manual/gh_release_view)

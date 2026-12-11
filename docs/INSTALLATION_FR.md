@@ -1,0 +1,33 @@
+# Installation du pack // FR
+
+Ce ZIP est un patch de préparation, pas un clone complet du dépôt. Il n'inclut ni les anciens jeux, ni Ruffle, ni un launcher compilé. Il doit être extrait à la racine du dépôt existant. La licence actuelle et les dossiers `Ruffle/` et `games/` sont à conserver pendant l'audit, sans republication automatique des fichiers tiers.
+
+1. Dans le dépôt local, exécute `git status --short` et sauvegarde tes modifications locales.
+2. Extrais les fichiers du ZIP dans la racine du dépôt. Remplace `README.md` après avoir conservé une copie si nécessaire. Ne remplace pas un fichier personnalisé sans comparer son contenu.
+3. Ouvre le README dans VS Code puis vérifie `git diff -- README.md`.
+4. Installe les dépendances de validation et exécute les tests :
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python scripts/validate_catalog.py
+python -m unittest discover -s tests -v
+```
+
+5. Ajoute uniquement les fichiers de ce pack, pas les jeux téléchargés localement :
+
+```powershell
+git add -- .gitignore README.md COPYRIGHT.md TAKEDOWN.md THIRD_PARTY_NOTICES.md CONTRIBUTING.md catalog docs scripts tests requirements-dev.txt .github/ISSUE_TEMPLATE/game-suggestion.yml
+git diff --cached --stat
+git diff --cached --name-only
+```
+
+Vérifie que rien d'autre n'est déjà dans l'index avant le commit. Si tout est correct :
+
+```powershell
+git commit -m "Prepare Flash Archive catalog and release documentation"
+git push
+```
+
+6. Suis [RELEASES.md](RELEASES.md) pour la première release de test.
+
+Le pack ne modifie pas le fichier LICENSE existant. Il ne retire pas les SWF déjà suivis dans Git. Le catalogue public commence vide car aucune autorisation de redistribution et aucun test de compatibilité complet n'ont été établis pour les jeux de la file d'attente.
