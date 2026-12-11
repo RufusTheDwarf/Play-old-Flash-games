@@ -1,0 +1,13 @@
+# Python development
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local work and packaging
+.flash-archive-work/
+build/
+dist/
+
+# Local game downloads
+*.swf
