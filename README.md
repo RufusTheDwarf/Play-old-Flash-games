@@ -528,8 +528,7 @@ The public catalog and review queue have separate purposes. A proposed game does
 
 Flash Archive is an independent, free and open source digital preservation project. Its purpose is to document the history of Flash gaming and make legitimate access to classic games easier, not to profit from the work of their creators.
 
-All third party games, characters, artwork, sounds and trademarks remain subject to their respective rights holders and applicable licenses. The project's CC0 dedication does not apply to third party content simply because it appears in the repository or catalog.
-
+All third party games, characters, artwork, sounds and trademarks remain subject to their respective rights holders and applicable licenses. The project's GPL-3.0-or-later license does not apply to third party content simply because it appears in the repository or catalog.
 ### Distribution policy
 
 The project aims to host game files only where redistribution is permitted. Games with unclear rights may be documented in the catalog, linked to legitimate sources or made available through local import without being hosted by Flash Archive. Existing archive files are subject to review; their current presence is not a claim of authorization.
@@ -548,7 +547,7 @@ A removal procedure complements, but does not replace, the need for permission t
 
 ### Licensing
 
-The existing [CC0 1.0 Universal license](LICENSE) is retained for original project material to which the maintainer has the necessary rights. Ruffle and other dependencies retain their own licenses. Ruffle is distributed under MIT or Apache 2.0 terms, with bundled notices available in `Ruffle/LICENSE.md`.
+The original Flash Archive software is licensed under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later). Previously published material under CC0 1.0 retains its original permissions. Ruffle and other dependencies retain their own licenses. Ruffle is distributed under MIT or Apache 2.0 terms, with bundled notices available in `Ruffle/LICENSE.md`.
 
 Related documents: [Copyright policy](COPYRIGHT.md) · [Removal requests](TAKEDOWN.md) · [Third party notices](THIRD_PARTY_NOTICES.md).
 
@@ -599,7 +598,7 @@ Visual resources: [Capsule Render](https://github.com/kyechan99/capsule-render),
 # [RufusTheDwarf](https://github.com/RufusTheDwarf)
 
 [![GitHub](https://img.shields.io/badge/GITHUB-RUFUSTHEDWARF-181717?style=flat&logo=github)](https://github.com/RufusTheDwarf)
-[![CC0](https://img.shields.io/badge/PROJECT_LICENSE-CC0_1.0-FFB703?style=flat)](LICENSE)
+[![GPL-3.0](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat)](LICENSE)
 [![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-FF6B35?style=flat)](https://ruffle.rs/)
 
 [![Star](https://img.shields.io/badge/STAR_THE_PROJECT-FFB703?style=flat&logo=github&logoColor=181717)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
