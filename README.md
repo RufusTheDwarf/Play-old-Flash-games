@@ -13,7 +13,7 @@ An independent digital preservation project for the games we grew up with.
 [![Status](https://img.shields.io/badge/LAUNCHER-PLANNED-FF6B35?style=flat)](#03--the-launcher)
 [![Platform](https://img.shields.io/badge/TARGET-WINDOWS-333333?style=flat&logo=windows)](#03--the-launcher)
 [![Ruffle](https://img.shields.io/badge/EMULATOR-RUFFLE-E63946?style=flat)](https://ruffle.rs/)
-[![License](https://img.shields.io/badge/PROJECT_LICENSE-CC0_1.0-FFB703?style=flat)](LICENSE)
+[![License](https://img.shields.io/badge/PROJECT_LICENSE-GPL_3.0-FFB703?style=flat)](LICENSE)
 
 [![Releases](https://img.shields.io/github/v/release/RufusTheDwarf/Play-old-Flash-games?style=flat&color=E63946&label=Release)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
 [![Stars](https://img.shields.io/github/stars/RufusTheDwarf/Play-old-Flash-games?style=flat&color=FFB703)](https://github.com/RufusTheDwarf/Play-old-Flash-games/stargazers)
