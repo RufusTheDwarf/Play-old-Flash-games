@@ -1,20 +1,50 @@
-# Copyright // Digital preservation
+# Copyright // Digital Preservation
 
-Flash Archive is an independent, free, non-commercial preservation project. Its original code and documentation are covered by the repository's existing CC0 1.0 license to the extent that the maintainer owns the relevant rights. Third-party material retains its own licensing and copyright status.
+Flash Archive is an independent, free and open-source project dedicated to preserving the history of Flash gaming.
 
-## Distribution policy
+The project has no commercial purpose, advertising, subscriptions or paid access.
+
+## Project License
+
+Copyright (C) 2026 RufusTheDwarf
+
+The original Flash Archive software is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+
+See [LICENSE](LICENSE) for the complete license.
+
+Previously published material under CC0 1.0 retains the permissions granted by that dedication.
+
+## Third-Party Content
+
+All third-party games, characters, artwork, sounds and trademarks remain subject to the rights of their respective owners.
+
+The GPL-3.0 license applies to the original Flash Archive software and does not automatically apply to third-party games or assets.
+
+## Distribution Policy
 
 | Status | Public distribution |
 | :--- | :--- |
 | Permission documented | Allowed within the documented conditions |
-| Rights unknown | No project-hosted download until reviewed |
-| Commercial / restricted | No project-hosted download unless expressly authorized |
-| Removed / disputed | Disabled pending resolution |
+| Rights unknown | Pending review |
+| Commercial or restricted | Requires authorization |
+| Removed or disputed | Disabled pending resolution |
 
-A freely playable game, an archive listing or a successful emulation test does not establish permission. An external download must also be an authorized source; a link is not a blanket exception to copyright law. Do not bypass access restrictions or DRM.
+Public availability, free access and successful emulation do not automatically establish redistribution permission.
 
-Preserve evidence of permission and attribution for each approved release. Review existing tracked SWF files separately before further distribution. Do not assume this policy cures any existing rights issue.
+## Rights Holders
 
-## Rights holders
+We respect the work and intellectual property of original developers and publishers.
 
-We welcome direct requests from original creators. Follow [TAKEDOWN.md](TAKEDOWN.md). The maintainer will review verified requests promptly and remove or disable project-hosted material as appropriate. The policy does not waive any rights or replace GitHub's own [DMCA procedure](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy).
+Rights holders may request the removal of their content from Flash Archive.
+
+Verified requests will be reviewed promptly. Relevant files, release assets and catalog entries will be removed or disabled when appropriate.
+
+See [TAKEDOWN.md](TAKEDOWN.md) for the complete removal procedure.
+
+This policy does not replace applicable copyright law or GitHub's [DMCA policy](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy).
+
+## Independence
+
+Flash Archive is not affiliated with Adobe, Ruffle, Internet Archive, Flashpoint Archive or the original game studios.
+
+Our purpose is to preserve digital culture and keep the history of browser gaming accessible.
