@@ -115,3 +115,12 @@ powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
 Artefacts sous launcher/dist. FlashArchive-Setup.exe, FlashArchive/FlashArchive.exe et son dossier complet, SHA256SUMS.txt et BUILD_REPORT.txt. Le ZIP portable antérieur n’a pas été régénéré pour cette phase. La liste Authenticode reste vide. Aucune release, publication ou mise à jour distante n’a été effectuée.
 
 Windows 10 et le rendu natif à 150 % et 200 % restent à vérifier. La distribution finale n’a pas été appliquée à l’installation de développement. L’installation authentique complète s’appuie ici sur la recette isolée, de même payload. Les téléchargements de jeux testés utilisaient des fixtures originales. La recette d’un téléchargement public autorisé attend un premier asset approuvé.
+
+
+## Recette finale 0.1.0 / Miniatures et wizard
+
+- **47 tests automatisés réussis**. 37 côté launcher et 10 côté dépôt. Les nouvelles vérifications couvrent le champ thumbnail, la saisie des droits dans le CLI, la réutilisation hors ligne, le rejet d’un cache corrompu, l’artwork privé et le chargement limité à la zone visible sur une liste de 120 jeux.
+- L’exécutable compilé a affiché la capture 640 × 480 du menu de Bloons Tower Defense en miniature et en aperçu complet, depuis un profil de test hors ligne. La capture a été faite dans Ruffle à partir du SWF local au SHA-256 attendu. Elle est associée en privé au profil utilisateur. Le statut Rights unverified a été vérifié dans Discoveries.
+- Les accueils anglais et français du setup final et les pages de fin équivalentes dans le wizard de recette ont été contrôlés sous Windows 11 à 96 DPI. La comparaison des BMP situe toutes les différences de pixels dans la zone du crédit supprimé. La bannière et le petit bitmap du wizard correspondent aux originaux.
+- FlashArchive.exe et FlashArchive-Setup.exe ont conservé le numéro de version 0.1.0, l’éditeur Onlyrutsuu et le copyright. Le test About couvre Onlyrutsuu et RufusTheDwarf.
+- Build relancé avec -BuildOnly -NoPause. Les empreintes des deux exécutables correspondent au nouveau SHA256SUMS.txt. Le BUILD_REPORT.txt documente l’environnement et la sonde de démarrage. Les nouvelles captures sans artwork tiers sont sous docs/screenshots. Le rendu privé de Bloons et les captures du wizard sont sous .flash-archive-work/final-captures.

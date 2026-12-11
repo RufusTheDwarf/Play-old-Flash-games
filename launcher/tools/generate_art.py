@@ -77,8 +77,6 @@ def wizard_art(icon):
     artwork.paste(cart, (91, 143), cart)
     for i in range(5):
         draw.rectangle((40+i*19, 201, 44+i*19, 204), fill=ORANGE if i < 3 else '#594336')
-    draw.text((82, 245), 'Created by', fill='#ded1bb', anchor='mt', font_size=12)
-    draw.text((82, 263), 'ONLYRUTSUU', fill=AMBER, anchor='mt', font_size=15)
     pixel_scale(artwork, (328, 628)).save(INSTALLER / 'wizard.bmp')
 
     # The finish panel shows the archive disk completing its write operation.

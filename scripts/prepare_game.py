@@ -38,21 +38,32 @@ def add_optional(target, values):
     target.update({key: value for key, value in values.items() if value not in ('', [], {})})
 
 
+def image_metadata(path, tag):
+    if not core.safe_filename(path.name) or path.suffix.lower() not in {'.png', '.jpg', '.jpeg'}:
+        raise ValueError('Choose a safe PNG or JPEG filename')
+    evidence = ask('Image redistribution evidence')
+    url = ask('Image HTTPS URL', asset_url(tag, path.name) if tag else '')
+    if not evidence or not url:
+        raise ValueError('Each published image needs an HTTPS URL and its own rights evidence')
+    core.checked_url(url, None)
+    size = path.stat().st_size
+    with path.open('rb') as stream:
+        signature = stream.read(8)
+    if not 0 < size <= core.MAX_IMAGE or not (signature == b'\x89PNG\r\n\x1a\n' or signature.startswith(b'\xff\xd8\xff')):
+        raise ValueError('Choose a PNG or JPEG image no larger than 4 MiB')
+    return {'url': url, 'rights_evidence': evidence,
+            'size_bytes': size, 'sha256': core.digest(path)}
+
+
 def prompt_media(tag):
     result = []
-    while (filename := ask('Authorized image path (Enter to finish)')):
-        path = Path(filename)
-        kind = ask('Image role (logo / thumbnail / menu / gameplay)', 'menu')
-        evidence = ask('Image redistribution evidence')
-        url = ask('Image HTTPS URL', asset_url(tag, path.name) if tag else '')
-        if not evidence or not url:
-            raise ValueError('Each published image needs an HTTPS URL and its own rights evidence')
-        result.append({'kind': kind, 'url': url, 'rights_evidence': evidence,
-                       'size_bytes': path.stat().st_size, 'sha256': core.digest(path)})
+    while (filename := ask('Authorized screenshot or illustration (Enter to finish)')):
+        kind = ask('Image role (logo / menu / gameplay)', 'gameplay')
+        result.append({'kind': kind, **image_metadata(Path(filename.strip('"')), tag)})
     return result
 
 
-def prepare(filename, schema):
+def prepare(filename, schema, *, thumbnail=None):
     core.swf_check(filename)
     technical = inspect_swf(filename)
     if not core.safe_filename(filename.name) or filename.suffix.lower() != '.swf':
@@ -115,6 +126,9 @@ def prepare(filename, schema):
         raise ValueError('Collection tags use catalog-X.Y.Z')
     plan = {'tag': tag, 'filename': filename.name, 'size_bytes': game['size_bytes'],
             'sha256': game['sha256'], 'upload_allowed': rights == 'authorized'}
+    thumbnail = thumbnail or ask('Authorized thumbnail path (Enter to skip)')
+    if thumbnail:
+        game['thumbnail'] = image_metadata(Path(str(thumbnail).strip('"')), tag)
     add_optional(game, {'media': prompt_media(tag)})
     if rights != 'authorized':
         properties = schema['properties']['games']['items']['properties']
@@ -179,13 +193,14 @@ def apply_entry(prepared, schema, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('swf', nargs='?', type=Path)
+    parser.add_argument('--thumbnail', type=Path, help='Local PNG or JPEG for the library thumbnail')
     parser.add_argument('--output', type=Path, help='Write the prepared metadata and release information as JSON')
     parser.add_argument('--apply', action='store_true', help='Update the local catalog or review queue')
     args = parser.parse_args()
     schema = json.loads((ROOT / 'catalog/games.schema.json').read_text('utf-8'))
     try:
         filename = args.swf or Path(ask('Local SWF path').strip('"'))
-        prepared = prepare(filename, schema)
+        prepared = prepare(filename, schema, thumbnail=args.thumbnail)
         if args.output:
             core.atomic_json(args.output, prepared)
         else:

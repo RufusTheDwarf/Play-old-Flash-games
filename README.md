@@ -231,6 +231,8 @@ See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and f
 
 At startup and on **Refresh catalog**, the launcher loads the approved catalog and paginates the releases and assets of this repository. Stable collections use tags such as catalog-0.2.0. A GitHub SWF appears as installable only when the approved catalog and release asset agree on its URL, SHA-256 and size, and on its asset ID when recorded. The Discoveries view lists files that need attention. Bloons Tower Defense appears there with unverified redistribution rights.
 
+The compact library shows thumbnails beside titles and a larger view for the selected game. Artwork is fetched on demand, verified and cached for offline browsing. Private captures can be attached through Library → Set local artwork.
+
 An unsuccessful refresh leaves the previous library available. A confirmed asset removal disables fresh installations. Installed files and metadata remain usable offline. Multiple authorized builds share a stable game ID. A change to the selected catalog build offers an explicit update and keeps the existing file and saves.
 
 Maintainers can prepare structured metadata and a release checklist with scripts/prepare_game.py. See the [catalog format](catalog/README.md) and [release workflow](docs/RELEASES.md).

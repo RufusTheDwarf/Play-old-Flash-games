@@ -20,6 +20,7 @@ The same canonical schema validates version 1 and version 2. A version 1 file co
 | source_url, preservation | Original and archive sources, date added and preservation contributors |
 | technical, compatibility, offline | SWF version, stage size, FPS, dependencies and test results |
 | asset_id | Published GitHub asset ID when known |
+| thumbnail | Primary library thumbnail in PNG or JPEG, with its own HTTPS URL, SHA-256, size and rights evidence |
 | media | HTTPS logo, thumbnail, menu or gameplay image with its own size, SHA-256 and permission evidence |
 | accent | Optional six-digit color for uses that preserve text contrast |
 | revisions | Previous approved file descriptors for the same game |
@@ -35,3 +36,9 @@ From the repository root, use the maintainer CLI to inspect a real local SWF and
 ~~~
 
 Add **--apply** to write the local review queue or approved manifest. The default rights status is unverified. Approved records require documented redistribution evidence and a compatibility test. The CLI prepares metadata only. Review rights and asset URLs before committing a manifest change.
+
+## Artwork
+
+Use thumbnail for the compact library list, screenshot for a featured screenshot, and media for additional gameplay captures. The launcher also recognizes the older media thumbnail kind. It fetches only the thumbnails visible in the library and the artwork of the selected game, then reuses the verified image cache offline.
+
+The maintainer CLI prompts for an optional thumbnail. You can also pass --thumbnail with the path to an authorized PNG or JPEG. The CLI records the image’s own redistribution evidence separately from the game’s rights. In the launcher, Library → Set local artwork attaches a private capture to the game’s checksum and keeps it in the user profile.

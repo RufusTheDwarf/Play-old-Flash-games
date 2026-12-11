@@ -123,13 +123,13 @@ def digest(path: Path) -> str:
 
 
 def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
-             cancel=None, hosts=HOSTS):
+             cancel=None, hosts=HOSTS, attempts=3):
     if not isinstance(sha, str) or not SHA.fullmatch(sha) or type(size) is not int or not 0 < size <= limit:
         raise ValueError('Invalid expected size or SHA-256')
     checked_url(url, hosts)
     target.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + 300
-    for attempt in range(3):
+    for attempt in range(attempts):
         check_cancel(cancel)
         fd, name = tempfile.mkstemp(dir=target.parent, suffix='.part')
         temp = Path(name)
@@ -161,7 +161,7 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
             check_cancel(cancel)
             if isinstance(exc, urllib.error.HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
                 raise
-            if attempt == 2 or time.monotonic() >= deadline:
+            if attempt == attempts - 1 or time.monotonic() >= deadline:
                 raise
             if cancel:
                 cancel.wait(0.5 * (attempt + 1))
@@ -250,11 +250,12 @@ def save_movie(temp: Path, game: dict) -> None:
     atomic_json(target.parent / 'game.json', game)
 
 
-def fetch_asset(asset: dict, target: Path, limit: int, progress, cancel=None) -> None:
+def fetch_asset(asset: dict, target: Path, limit: int, progress, cancel=None, *, attempts=3) -> None:
     url = asset['url']
     host = urlsplit(url).hostname
     hosts = HOSTS if host in HOSTS else {host}
-    download(url, target, asset['sha'], asset['size'], limit, progress, cancel=cancel, hosts=hosts)
+    download(url, target, asset['sha'], asset['size'], limit, progress,
+             cancel=cancel, hosts=hosts, attempts=attempts)
 
 
 def install_game(game, progress=lambda n, t: None, cancel=None, *, collection_asset=None):
@@ -331,15 +332,60 @@ def asset_filename(url: str) -> str:
     return unquote(urlsplit(url).path.rsplit('/', 1)[-1])
 
 
-def screenshot(game, progress=lambda n, t: None, cancel=None):
-    preview = game['screenshot']
-    sha = preview.get('sha256')
-    if not isinstance(sha, str) or not SHA.fullmatch(sha):
-        raise ValueError('Invalid screenshot metadata')
-    path = DATA / 'catalog' / 'images' / (preview['sha256'] + '.image')
-    if not path.is_file() or path.stat().st_size != preview['size_bytes'] or digest(path) != preview['sha256']:
-        asset = {'url': preview['url'], 'sha': preview['sha256'], 'size': preview['size_bytes']}
-        fetch_asset(asset, path, MAX_IMAGE, progress, cancel)
+def artwork_key(image: dict) -> tuple[str, int]:
+    sha = image.get('sha256')
+    size = image.get('size_bytes')
+    if not isinstance(sha, str) or not SHA.fullmatch(sha) or type(size) is not int or not 0 < size <= MAX_IMAGE:
+        raise ValueError('Invalid artwork checksum or size')
+    return sha, size
+
+
+def local_artwork_path() -> Path:
+    return DATA / 'catalog' / 'local-artwork'
+
+
+def local_artworks() -> dict:
+    records = read_json(local_artwork_path() / 'games.json', {})
+    return records if isinstance(records, dict) else {}
+
+
+def save_local_artwork(game_sha: str, content: bytes) -> dict:
+    """Store a local image under the movie digest without editing catalog metadata."""
+    if not SHA.fullmatch(game_sha) or not 0 < len(content) <= MAX_IMAGE:
+        raise ValueError('Invalid game identifier or artwork size')
+    sha = hashlib.sha256(content).hexdigest()
+    directory = local_artwork_path()
+    directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=directory, delete=False) as temp:
+        source = Path(temp.name)
+        try:
+            temp.write(content)
+        except OSError:
+            temp.close()
+            source.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(source, directory / f'{sha}.image')
+    finally:
+        source.unlink(missing_ok=True)
+    image = {'sha256': sha, 'size_bytes': len(content), 'local': True}
+    records = local_artworks()
+    records[game_sha] = image
+    atomic_json(directory / 'games.json', records)
+    return image
+
+
+def artwork_file(image: dict, progress=lambda n, t: None, cancel=None, *, allow_download=True) -> Path | None:
+    sha, size = artwork_key(image)
+    local = image.get('local') is True
+    if not local:
+        url = checked_url(image.get('url'), None)
+    folder = local_artwork_path() if local else DATA / 'catalog' / 'images'
+    path = folder / f'{sha}.image'
+    check_cancel(cancel)
+    if path.is_file() and path.stat().st_size == size and digest(path) == sha:
+        return path
+    if local or not allow_download:
+        return None
+    fetch_asset({'url': url, 'sha': sha, 'size': size}, path, MAX_IMAGE, progress, cancel, attempts=1)
     return path
-
-

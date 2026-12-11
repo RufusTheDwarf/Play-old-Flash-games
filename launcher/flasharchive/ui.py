@@ -5,13 +5,14 @@ import logging
 import subprocess
 import sys
 import time
+from collections import OrderedDict
 from functools import partial
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from threading import Event
 
-from PySide6.QtCore import Qt, QObject, Signal, QRunnable, QThreadPool, QTimer, QUrl, QLockFile, Slot
-from PySide6.QtGui import QDesktopServices, QFont, QIcon, QImageReader, QPixmap, QTextOption
+from PySide6.QtCore import Qt, QEvent, QObject, Signal, QRunnable, QThreadPool, QTimer, QUrl, QLockFile, Slot
+from PySide6.QtGui import QDesktopServices, QFont, QIcon, QPixmap, QTextOption
 from PySide6.QtWidgets import (
     QApplication, QAbstractItemView, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QHeaderView, QLineEdit, QListWidget, QListWidgetItem,
@@ -21,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import collections, core, library_view, releases, runtime
+from . import artwork, collections, core, library_view, releases, runtime
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
@@ -80,6 +81,16 @@ class Window(QMainWindow):
         self.pool.setMaxThreadCount(4)
         self.jobs = {}
         self.closing = False
+        self.artwork_cache = OrderedDict()
+        self.artwork_misses = set()
+        self.artwork_retry = None
+        self.artwork_online = False
+        self.placeholder = QPixmap(str(core.ASSETS / 'logo.png'))
+        self.placeholder_icon = artwork.icon(self.placeholder)
+        self.artwork_timer = QTimer(self)
+        self.artwork_timer.setSingleShot(True)
+        self.artwork_timer.setInterval(100)
+        self.artwork_timer.timeout.connect(self.update_artwork)
         self.rows = []
         self.selected = None
         self.remote = collections.cached_snapshot()
@@ -200,7 +211,10 @@ class Window(QMainWindow):
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setAlternatingRowColors(True)
         self.table.verticalHeader().hide()
-        self.table.verticalHeader().setDefaultSectionSize(24)
+        self.table.verticalHeader().setDefaultSectionSize(44)
+        self.table.setIconSize(artwork.THUMBNAIL_SIZE)
+        self.table.verticalScrollBar().valueChanged.connect(self.schedule_artwork)
+        self.table.viewport().installEventFilter(self)
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         for column, width in ((1, 100), (2, 46), (3, 96), (4, 120)):
             self.table.setColumnWidth(column, width)
@@ -238,8 +252,9 @@ class Window(QMainWindow):
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview.setMinimumHeight(70)
         self.preview.setMaximumHeight(210)
+        self.preview.installEventFilter(self)
         content.addWidget(self.preview)
-        self.preview_button = button('Load screenshot', self.load_screenshot)
+        self.preview_button = button('Load artwork', self.load_screenshot)
         preview_controls = QHBoxLayout()
         self.preview_choice = QComboBox()
         self.preview_choice.setAccessibleName('Game artwork')
@@ -298,6 +313,7 @@ class Window(QMainWindow):
         library = self.menuBar().addMenu('&Library')
         library.addAction('Play / Install', self.play_or_install, 'Ctrl+Return')
         library.addAction('Toggle favorite', self.toggle_favorite)
+        self.local_artwork_action = library.addAction('Set local artwork...', self.set_local_artwork)
         library.addAction('Uninstall game...', self.remove_game)
         library.addSeparator()
         library.addAction('Refresh catalog', self.sync, 'F5')
@@ -381,8 +397,11 @@ class Window(QMainWindow):
             self.statusBar().showMessage(f'Transfer {status.lower()}', 8000)
         if status == 'Complete':
             job.done(result)
+        elif key == 'artwork':
+            job.done(None)
         else:
             if key == 'catalog':
+                self.artwork_online = False
                 self.network.setText('Catalog offline · cached')
             self.statusBar().showMessage(error or status, 15000)
             if status == 'Failed' and not job.quiet and not self.closing:
@@ -399,6 +418,8 @@ class Window(QMainWindow):
     def sync(self, checked=False, *, quiet=False):
         def done(data):
             self.remote = data
+            self.artwork_online = True
+            self.artwork_misses.clear()
             self.network.setText(f'Catalog · {data.catalog["catalog_version"]}')
             self.load_library()
             self.statusBar().showMessage(
@@ -412,6 +433,11 @@ class Window(QMainWindow):
         self.local = {game['id']: game for game in core.library()}
         self.library_entries = library_view.library_rows(self.remote, self.local.values())
         self.discoveries = library_view.discovery_rows(self.remote, self.review)
+        locally_saved = core.local_artworks()
+        for game in (*self.library_entries, *self.discoveries):
+            image = locally_saved.get(game['sha256'])
+            if isinstance(image, dict) and image.get('local') is True and self.artwork_reference(image):
+                game['_local_artwork'] = image
         self.update_categories()
         self.refresh()
 
@@ -447,8 +473,10 @@ class Window(QMainWindow):
             for column, value in enumerate((game['title'], game['creator'], game.get('year', ''), category_text, status)):
                 item = QTableWidgetItem(str(value))
                 item.setToolTip(str(value))
-                if column == 0 and library_view.is_favorite(game, self.values['favorites']):
-                    item.setIcon(QIcon(str(core.ASSETS / 'star.png')))
+                if column == 0:
+                    if library_view.is_favorite(game, self.values['favorites']):
+                        item.setText(f'★ {value}')
+                    item.setIcon(self.game_icon(game))
                 self.table.setItem(row, column, item)
         if rows:
             self.table.selectRow(select)
@@ -486,10 +514,11 @@ class Window(QMainWindow):
         self.preview_choice.blockSignals(False)
         self.preview_choice.setVisible(len(media) > 1)
         self.preview_button.setVisible(bool(media))
-        if not same_game or old_media != self.preview_choice.currentData():
-            self.preview_changed()
         self.preview.setVisible(bool(game))
         self.details_button.setVisible(bool(game))
+        if not same_game or old_media != self.preview_choice.currentData():
+            self.preview_changed()
+        self.schedule_artwork()
 
         fields = {}
         if game:
@@ -517,35 +546,128 @@ class Window(QMainWindow):
             self.game_form.setRowVisible(widget, bool(text))
         self.update_controls()
 
+    def eventFilter(self, watched, event):
+        if event.type() in (QEvent.Type.Show, QEvent.Type.Resize):
+            self.schedule_artwork()
+        return super().eventFilter(watched, event)
+
+    def schedule_artwork(self, *_):
+        if not self.closing:
+            self.artwork_timer.start()
+
+    @staticmethod
+    def artwork_reference(image):
+        if not isinstance(image, dict):
+            return None
+        try:
+            key = core.artwork_key(image)
+        except ValueError:
+            return None
+        origin = 'local' if image.get('local') is True else image.get('url')
+        return (key, origin) if isinstance(origin, str) else None
+
+    def cached_artwork(self, image):
+        reference = self.artwork_reference(image)
+        if reference is not None and reference[0] in self.artwork_cache:
+            key = reference[0]
+            self.artwork_cache.move_to_end(key)
+            return self.artwork_cache[key]
+        return None
+
+    def game_icon(self, game):
+        cached = self.cached_artwork(library_view.thumbnail(game))
+        return cached[1] if cached else self.placeholder_icon
+
+    def visible_games(self):
+        first = self.table.rowAt(0)
+        if first < 0:
+            return range(0)
+        last = self.table.rowAt(self.table.viewport().height() - 1)
+        if last < 0:
+            last = len(self.rows) - 1
+        return range(first, min(last + 1, len(self.rows)))
+
+    def update_artwork(self):
+        if self.closing or not self.table.isVisible():
+            return
+        selected_image = self.preview_choice.currentData()
+        requests = [selected_image]
+        self.paint_preview()
+        for row in self.visible_games():
+            game = self.rows[row]
+            image = library_view.thumbnail(game)
+            requests.append(image)
+            item = self.table.item(row, 0)
+            icon = self.game_icon(game)
+            if item is not None and item.icon().cacheKey() != icon.cacheKey():
+                item.setIcon(icon)
+
+        if 'artwork' in self.jobs:
+            return
+        for image in requests:
+            reference = self.artwork_reference(image)
+            if reference is None or self.cached_artwork(image):
+                continue
+            manual = reference == self.artwork_retry
+            if not manual and reference in self.artwork_misses:
+                continue
+            if manual:
+                self.artwork_retry = None
+            self.fetch_artwork(image, reference, allow_download=manual or self.artwork_online)
+            break
+
+    def fetch_artwork(self, image, reference, *, allow_download):
+        def result(picture):
+            if picture is None:
+                if allow_download or not self.artwork_online or image.get('local') is True:
+                    self.artwork_misses.add(reference)
+            else:
+                pixmap = QPixmap.fromImage(picture)
+                key = reference[0]
+                self.artwork_cache[key] = (pixmap, artwork.icon(pixmap))
+                self.artwork_cache.move_to_end(key)
+                if len(self.artwork_cache) > 64:
+                    self.artwork_cache.popitem(last=False)
+            self.schedule_artwork()
+
+        self.run_job('artwork', lambda progress, cancel: artwork.load(
+            image, progress, cancel, allow_download=allow_download,
+        ), result, quiet=True)
+
     def preview_changed(self):
-        logo = QPixmap(str(core.ASSETS / 'logo.png')).scaled(65, 65, Qt.AspectRatioMode.KeepAspectRatio)
-        self.preview.setPixmap(logo)
-        self.preview.setToolTip('Flash Archive placeholder')
+        self.paint_preview()
+        self.schedule_artwork()
+
+    def paint_preview(self):
+        image = self.preview_choice.currentData()
+        exact = self.cached_artwork(image)
+        backup = self.cached_artwork(library_view.thumbnail(self.selected)) if self.selected else None
+        cached = exact or backup
+        if cached:
+            picture = cached[0].scaled(
+                max(1, self.preview.width() - 8), 196,
+                Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
+            )
+            self.preview.setToolTip(self.preview_choice.currentText() if exact else 'Thumbnail')
+        else:
+            picture = self.placeholder.scaled(65, 65, Qt.AspectRatioMode.KeepAspectRatio)
+            self.preview.setToolTip('Flash Archive placeholder')
+        self.preview.setFixedHeight(max(70, picture.height() + 2))
+        self.preview.setPixmap(picture)
+        self.preview_button.setVisible(bool(image) and not exact)
 
     def load_screenshot(self):
-        image = self.preview_choice.currentData()
-        if not image:
-            return
+        self.artwork_retry = self.artwork_reference(self.preview_choice.currentData())
+        self.schedule_artwork()
 
-        def done(path):
-            if self.preview_choice.currentData() != image:
-                return
-            reader = QImageReader(str(path))
-            reader.setDecideFormatFromContent(True)
-            size = reader.size()
-            if bytes(reader.format()) not in {b'png', b'jpeg'} or not size.isValid() or size.width() * size.height() > 12_000_000:
-                self.preview.setText('Unsupported artwork')
-                return
-            pixmap = QPixmap.fromImage(reader.read())
-            if pixmap.isNull():
-                self.preview.setText('Could not display the artwork')
-                return
-            self.preview.setPixmap(pixmap.scaled(
-                max(1, self.preview.width() - 6), 184, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
-            ))
-            self.preview.setToolTip(self.preview_choice.currentText())
-        if self.run_job('preview', lambda progress, cancel: core.screenshot({'screenshot': image}, progress, cancel), done):
-            self.preview.setText('Loading artwork...')
+    def set_local_artwork(self):
+        game = self.selected
+        if not game or not self.local_artwork_action.isEnabled():
+            return
+        source, _ = QFileDialog.getOpenFileName(self, 'Choose a local game image', '', 'Images (*.png *.jpg *.jpeg)')
+        if source:
+            self.run_job('attach-artwork', lambda *_: artwork.attach(game['sha256'], Path(source)),
+                         lambda _: self.load_library())
 
     def show_game_details(self):
         if not self.selected:
@@ -591,7 +713,9 @@ class Window(QMainWindow):
         self.play_button.setEnabled(runnable and not self.closing)
         self.game_update.setVisible(bool(game and game['_update']))
         self.game_update.setEnabled(bool(game and game['_update']) and not mutating and not playing and not launching)
-        self.preview_button.setEnabled('preview' not in self.jobs and not self.closing)
+        self.preview_button.setEnabled('artwork' not in self.jobs and not self.closing)
+        self.local_artwork_action.setEnabled(bool(game and core.SHA.fullmatch(game['sha256']))
+                                             and 'attach-artwork' not in self.jobs and not self.closing)
         checking = 'updates' in self.jobs
         self.settings.check.setEnabled(not checking and not self.closing)
         self.settings.update.setEnabled(bool(self.app_offer) and not mutating and not self.closing)

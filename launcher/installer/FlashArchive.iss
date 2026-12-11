@@ -68,11 +68,11 @@ french.Repo=Voir le projet Flash Archive sur GitHub
 
 [Messages]
 english.WelcomeLabel1=Welcome to Flash Archive
-english.WelcomeLabel2=Desktop Edition {#AppVersion}, created by Onlyrutsuu.%n%nSet up your personal Flash game library and play compatible SWF files with the included Ruffle player.%n%nThe golden age of browser gaming.
-english.FinishedLabel=Flash Archive is ready. Open the launcher to import a local SWF or browse the approved catalog.%n%nThank you for installing Flash Archive.%nOnlyrutsuu
+english.WelcomeLabel2=Desktop Edition {#AppVersion}.%n%nSet up your personal Flash game library and play compatible SWF files with the included Ruffle player.%n%nThe golden age of browser gaming.
+english.FinishedLabel=Flash Archive is ready. Open the launcher to import a local SWF or browse the approved catalog.%n%nThank you for installing Flash Archive.
 french.WelcomeLabel1=Bienvenue dans Flash Archive
-french.WelcomeLabel2=Desktop Edition {#AppVersion}, créée par Onlyrutsuu.%n%nCréez votre bibliothèque de jeux Flash et lancez vos fichiers SWF compatibles avec le lecteur Ruffle inclus.%n%nThe golden age of browser gaming.
-french.FinishedLabel=Flash Archive est prêt. Ouvrez le launcher pour importer un SWF local ou consulter le catalogue approuvé.%n%nMerci d'avoir installé Flash Archive.%nOnlyrutsuu
+french.WelcomeLabel2=Desktop Edition {#AppVersion}.%n%nCréez votre bibliothèque de jeux Flash et lancez vos fichiers SWF compatibles avec le lecteur Ruffle inclus.%n%nThe golden age of browser gaming.
+french.FinishedLabel=Flash Archive est prêt. Ouvrez le launcher pour importer un SWF local ou consulter le catalogue approuvé.%n%nMerci d'avoir installé Flash Archive.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

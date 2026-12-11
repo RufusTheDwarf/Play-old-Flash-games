@@ -140,13 +140,29 @@ def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *, installed=
     return sorted(visible, key=order)
 
 
+def thumbnail(game):
+    for key in ('_local_artwork', 'thumbnail'):
+        if isinstance(game.get(key), dict):
+            return game[key]
+    return next((image for image in game.get('media', []) if image.get('kind') == 'thumbnail'), None)
+
+
 def artwork(game):
     media = []
+    if isinstance(game.get('_local_artwork'), dict):
+        media.append(('Local artwork', game['_local_artwork']))
     if isinstance(game.get('screenshot'), dict):
         media.append(('Screenshot', game['screenshot']))
     for image in game.get('media', []):
         media.append((image['kind'].capitalize(), image))
-    return media
+    if isinstance(game.get('thumbnail'), dict):
+        media.append(('Thumbnail', game['thumbnail']))
+    # A descriptor can be reused deliberately by more than one field.
+    unique = {}
+    for label, image in media:
+        key = (image.get('sha256'), image.get('size_bytes'), image.get('url'), image.get('local'))
+        unique.setdefault(key, (label, image))
+    return list(unique.values())
 
 
 def detail_sections(game):

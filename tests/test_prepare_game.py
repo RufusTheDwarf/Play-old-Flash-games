@@ -51,3 +51,36 @@ class PreparationWorkflowTests(unittest.TestCase):
             self.assertEqual(issued['catalog_version'], '0.1.1')
             self.assertEqual(issued['games'][0]['sha256'], core.digest(swf))
             self.assertEqual(issued['games'][0]['rights']['status'], 'authorized')
+
+
+    def test_thumbnail_evidence_and_manifest_output(self):
+        import base64
+
+        schema = json.loads((tool.ROOT / 'catalog/games.schema.json').read_text('utf-8'))
+        with tempfile.TemporaryDirectory() as temp:
+            profile = Path(temp)
+            swf = profile / 'original.swf'
+            swf.write_bytes(ORIGINAL)
+            cover = profile / 'cover.png'
+            cover.write_bytes(base64.b64decode(
+                'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/6V0AAAAASUVORK5CYII='
+            ))
+            supplied = {
+                'Original developer': 'Flash Archive test fixture',
+                'Collection tag (catalog-X.Y.Z)': 'catalog-0.1.0',
+            }
+
+            def prompts(label, default=''):
+                return supplied.get(label, default)
+
+            with patch.object(tool, 'ask', side_effect=prompts):
+                with self.assertRaisesRegex(ValueError, 'rights evidence'):
+                    tool.prepare(swf, schema, thumbnail=cover)
+                supplied['Image redistribution evidence'] = 'Open test fixture'
+                reviewed = tool.prepare(swf, schema, thumbnail=cover)
+
+            item = reviewed['review_entry']
+            self.assertFalse(item['download_enabled'])
+            self.assertEqual(item['thumbnail']['url'], tool.asset_url('catalog-0.1.0', 'cover.png'))
+            self.assertEqual(item['thumbnail']['sha256'], core.digest(cover))
+            self.assertEqual(item['thumbnail']['rights_evidence'], 'Open test fixture')

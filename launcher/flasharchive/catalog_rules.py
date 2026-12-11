@@ -63,7 +63,8 @@ def validate(data, schema, *, structure=True) -> list[str]:
             checked_url(game['source_url'], None)
             if archive := game.get('preservation', {}).get('archive_url'):
                 checked_url(archive, None)
-            for image in ([game['screenshot']] if 'screenshot' in game else []) + game.get('media', []):
+            images = [game[key] for key in ('thumbnail', 'screenshot') if key in game] + game.get('media', [])
+            for image in images:
                 image_url = checked_url(image['url'], None)
                 if not urlsplit(image_url).path.lower().endswith(('.png', '.jpg', '.jpeg')):
                     raise ValueError('Invalid image URL')

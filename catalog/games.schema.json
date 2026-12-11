@@ -527,6 +527,36 @@
           "accent": {
             "type": "string",
             "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "thumbnail": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "sha256",
+              "size_bytes",
+              "rights_evidence"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4194304
+              },
+              "rights_evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
           }
         }
       },
@@ -631,6 +661,11 @@
                   {
                     "required": [
                       "accent"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "thumbnail"
                     ]
                   }
                 ]
