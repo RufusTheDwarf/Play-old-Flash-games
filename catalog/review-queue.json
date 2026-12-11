@@ -2,60 +2,12 @@
   "note": "Candidates only; no permission or compatibility verification implied.",
   "games": [
     {
-      "id": "road-of-fury",
-      "title": "Road of Fury",
-      "creator": "IriySoft",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "road-of-fury-2",
-      "title": "Road of Fury 2",
-      "creator": "IriySoft",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "bloons-td",
-      "title": "Bloons TD",
-      "creator": "Ninja Kiwi",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "jacksmith",
-      "title": "Jacksmith",
-      "creator": "Flipline Studios",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "rogue-soul",
-      "title": "Rogue Soul",
-      "creator": "SoulGame Studio",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "fireboy-watergirl",
-      "title": "Fireboy & Watergirl",
-      "creator": "Oslo Albet",
-      "rights_status": "unverified",
-      "compatibility": "untested",
-      "download_enabled": false
-    },
-    {
-      "id": "isaac-wrath-of-the-lamb",
-      "title": "The Binding of Isaac: Wrath of the Lamb",
-      "creator": "Edmund McMillen / collaborators",
-      "rights_status": "commercial_restricted",
-      "compatibility": "untested",
-      "download_enabled": false
-    }
+  "id": "bloons-td-1",
+  "title": "Bloons Tower Defense",
+  "creator": "Ninja Kiwi",
+  "rights_status": "unverified",
+  "compatibility": "playable",
+  "download_enabled": false
+}
   ]
 }
