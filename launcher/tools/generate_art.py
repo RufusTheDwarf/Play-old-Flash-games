@@ -81,6 +81,23 @@ def wizard_art(icon):
     draw.text((82, 263), 'ONLYRUTSUU', fill=AMBER, anchor='mt', font_size=15)
     pixel_scale(artwork, (328, 628)).save(INSTALLER / 'wizard.bmp')
 
+    # The finish panel shows the archive disk completing its write operation.
+    finish = artwork.copy()
+    final = ImageDraw.Draw(finish)
+    final.rectangle((17, 83, 146, 184), fill='#1b1917')
+    final.rectangle((25, 109, 138, 165), fill='#342923', outline='#97735a')
+    final.line((27, 111, 136, 111), fill='#bd9773')
+    final.rectangle((30, 118, 132, 149), fill='#151311', outline='#554236')
+    final.rectangle((35, 121, 127, 144), fill='#2c221b', outline='#635041')
+    final.rectangle((48, 154, 89, 158), fill='#191512')
+    for x in (111, 117, 123):
+        final.rectangle((x, 154, x + 2, 156), fill=AMBER)
+    final.line((73, 133, 80, 140, 94, 125), fill=AMBER, width=3)
+    for x in range(40, 118, 19):
+        final.rectangle((x, 201, x + 4, 204), fill=AMBER)
+    pixel_scale(finish, (328, 628)).save(INSTALLER / 'wizard-finish.bmp')
+
+
     banner = Image.new('RGB', (164, 44), INK)
     ink = ImageDraw.Draw(banner)
     ink.rectangle((0, 0, 163, 43), outline='#6c5140')

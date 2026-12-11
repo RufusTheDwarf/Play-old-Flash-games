@@ -75,3 +75,43 @@ Le build sans argument de l’ancien script a reproduit l’échec « Install In
 Le script corrigé a téléchargé et installé Inno Setup 6.7.4 dans le profil utilisateur, réutilisé CPython 3.14.7 x64, exécuté les 32 tests et compilé le setup. Les vérifications de l’EXE dans dist et de l’EXE installé ont confirmé Python, Qt pour Windows, le catalogue embarqué et Ruffle 0.8.0. Le setup a enregistré Flash Archive 0.1.0 sous %LOCALAPPDATA%\Programs\FlashArchive avec son raccourci dans le menu Démarrer. La cible du raccourci a ouvert la fenêtre principale et quitté normalement. Le build courant produit l’installateur et le dossier assemblé. La version portable complète reste disponible via le mode -SkipInstaller.
 
 Une erreur de chemin du compilateur a été injectée pour tester la trace, le code de sortie 1 et la pause du fichier de lancement interactif. Les traces détaillées sont sous launcher/logs. Le téléchargement de secours CPython 3.14.11 a été contrôlé par SHA-256 et signature. Aucun amorçage Python n’a été nécessaire sur cette machine.
+
+
+## Phase 02 / Distribution et bibliothèque
+
+Le travail a commencé sur main au commit 90b50ad, avec le remote RufusTheDwarf/Play-old-Flash-games et une copie de travail propre. Les 32 tests de départ ont réussi. La version inscrite dans les artefacts reste 0.1.0.
+
+| Vérification de phase 02 | Résultat |
+| --- | --- |
+| Suites automatisées | 33 tests du launcher et 9 tests du dépôt réussis. |
+| Releases et assets | Plusieurs collections et plusieurs SWF, pagination sur les deux endpoints, rejet des doublons de pagination, brouillons, préversions de collection, tags logiciels, extension et digest, vérifiés avec des réponses de test. |
+| Synchronisation | Réponse 304, panne, HTTP 403 et 429, relance après 503, catalogue invalide, et retrait confirmé d’un asset. Le dernier instantané valide et les jeux locaux sont préservés. |
+| API officielle | catalog-0.1.0 contient l’asset 864746205, bloons_td.swf, de 530813 octets. SHA-256 identique à la copie locale. Le catalogue distant lu est encore au schéma 1 et contient zéro jeu approuvé. La fiche Discoveries indique Rights unverified. |
+| Bibliothèque et téléchargements | Recherche, tri et catégories, favoris, rapprochement par SHA-256, révisions, crédits multiples, installation d’une fixture SWF originale et blocage sans rapprochement. Tests de taille, empreinte, URL, redirection, annulation et nettoyage. |
+| Outil mainteneur | Révision par défaut, rejet d’une autorisation sans preuve, validation puis écriture locale d’une entrée approuvée sur fixture originale. |
+| Qt natif | Vue compacte, en-tête sans le crédit permanent et About avec les crédits. Collection réelle dans Discoveries, bibliothèque locale et lancement Ruffle après une panne réseau simulée. |
+| Bloons local | Lecture de l’en-tête SWF 8, 640 × 480 et 40 FPS, puis lancement dans Ruffle. Le test de la phase 01 avait confirmé le menu. Une partie complète reste à vérifier. |
+| Paquet de distribution | BuildOnly sous Windows 11 x64, exécutable onedir et setup autonome. La sonde a chargé Python, Qt Windows, le catalogue embarqué et Ruffle. L’accueil du setup de distribution a été vérifié dans les deux langues. |
+| Wizard complet | Pages anglaises et françaises sous Windows à 96 DPI, avec GPL intégrale, emplacement, choix du raccourci, résumé, progression réelle et illustration de fin. |
+| Cycle d’installation | Une identité de recette isolée a permis l’installation propre, la mise à niveau d’un setup de référence 0.0.9 vers 0.1.0, une réinstallation et une désinstallation sans agir sur l’installation existante. Les fichiers du programme mis à niveau correspondaient au paquet. |
+| Indépendance du clone | Le raccourci Démarrer de recette ciblait le programme installé et son exécution depuis un dossier hors clone a ouvert la fenêtre principale. Le profil de test a conservé les empreintes du SWF, des réglages, des métadonnées et d’une fixture de sauvegarde après désinstallation. |
+
+Le package de recette utilise le même payload et les mêmes pages. Son identité Inno et son groupe Démarrer sont isolés pour protéger l’installation de développement. Le setup de distribution conserve l’AppId 3DD94C25-AD7E-44FA-8B13-EF0B615D1B5D. L’upgrade de recette vérifie le remplacement des fichiers du programme et la version Inno avec une version de référence de test.
+
+Les captures [bibliothèque](../docs/screenshots/launcher.png), [découvertes](../docs/screenshots/discoveries.png) et [assistant de distribution](../docs/screenshots/setup.png) proviennent du launcher et du setup exécutés. Les captures de toutes les pages et les journaux détaillés sont conservés localement sous .flash-archive-work/phase2-captures et .flash-archive-work/phase2-wizard-qa.
+
+### Changements
+
+- Créés. collections.py, library_view.py, swf.py, scripts/prepare_game.py, wizard-finish.bmp, les tests de découverte, les tests Qt et les tests du parcours mainteneur.
+- Modifiés. Fenêtre Qt, validation et manifeste du catalogue, file de révision, client GitHub, stockage et installation des SWF, détection des préversions du launcher, génération du wizard, script de build et documentation. Le launcher de phase 02 accepte les manifestes de versions 1 et 2. Le build synchronise la copie embarquée du schéma canonique.
+- Décisions. Le catalogue approuvé définit le build que l’utilisateur peut installer. La découverte vérifie le fichier publié et garde les autres assets visibles en lecture seule. La synchronisation écrit un seul instantané complet. Les préversions de collection sont exclues, indépendamment des préférences de mises à jour logicielles. L’illustration de fin reprend l’identité de l’accueil avec un dessin différent.
+
+### Reproduire et limites
+
+~~~powershell
+powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
+~~~
+
+Artefacts sous launcher/dist. FlashArchive-Setup.exe, FlashArchive/FlashArchive.exe et son dossier complet, SHA256SUMS.txt et BUILD_REPORT.txt. Le ZIP portable antérieur n’a pas été régénéré pour cette phase. La liste Authenticode reste vide. Aucune release, publication ou mise à jour distante n’a été effectuée.
+
+Windows 10 et le rendu natif à 150 % et 200 % restent à vérifier. La distribution finale n’a pas été appliquée à l’installation de développement. L’installation authentique complète s’appuie ici sur la recette isolée, de même payload. Les téléchargements de jeux testés utilisaient des fixtures originales. La recette d’un téléchargement public autorisé attend un premier asset approuvé.

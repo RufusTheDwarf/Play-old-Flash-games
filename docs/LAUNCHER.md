@@ -18,3 +18,13 @@ The catalog maintenance command and the launcher share the schema and URL rules.
 One transfer can install at a time. A profile lock makes launcher writes single-instance. Runtime downloads go to a staging directory, with member names checked for Windows reserved names, collisions, traversal and symlinks before extraction. Version activation is a pointer update and retains previous files. Game processes receive an argument list and a stable local save path.
 
 Read [build and storage details](../launcher/BUILD_FR.md) and the [test report](../launcher/TEST_REPORT.md).
+
+## Dynamic collections
+
+collections.py fetches games.json and indexes stable catalog-X.Y.Z releases. It paginates the separate assets endpoint for every collection. Only uploaded SWFs with signed-off metadata matching the exact HTTPS asset URL, SHA-256, size and optional asset ID are eligible through GitHub. Draft and prerelease collections are skipped. Existing authorized external HTTPS entries retain their prior download path.
+
+A successful refresh writes one atomic snapshot in the user catalog directory. Conditional ETag requests reuse validated bodies. Rate limits, partial pagination and invalid responses leave the previous snapshot intact. Runtime and launcher update checks use their own conventions and continue to enforce trusted Authenticode for executable launcher updates.
+
+library_view.py groups installed files and approved entries under stable IDs, including imports with matching hashes. Discovery rows identify unknown releases, copies and mismatches. The UI keeps its compact layout, adds sorting and puts secondary metadata in the More details dialog. An update changes the selected SWF only after confirmation and verification. The previous SWF and save files stay on disk. The content may derive its own save key from the SWF path.
+
+Official behavior for conditional requests and asset fields is documented by [GitHub REST API guidance](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) and [Release assets](https://docs.github.com/en/rest/releases/assets).

@@ -69,7 +69,9 @@ class DesktopCoreTests(unittest.TestCase):
             'compatibility': {'status': 'playable', 'ruffle_version': 'test', 'platform': 'test', 'notes': ''},
         }
         with patch.object(core, 'request', return_value=Reply(swf)):
-            core.install_game(game)
+            core.install_game(game, collection_asset={
+                'id': 1, 'url': game['download_url'], 'sha256': game['sha256'], 'size': len(swf),
+            })
         self.assertEqual(core.game_path(game['id']).read_bytes(), swf)
         self.assertEqual(core.library()[0]['title'], game['title'])
         core.remove_game(game['id'])

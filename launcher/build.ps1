@@ -85,7 +85,7 @@ try {
 
     Write-BuildStep 'Générer les ressources Windows et préparer Ruffle'
     Invoke-BuildCommand -File $python -Arguments @('tools/generate_art.py')
-    $checkArt = "from PIL import Image; from pathlib import Path; r=Path('flasharchive/assets'); sizes=Image.open(r/'flasharchive.ico').ico.sizes(); assert {(16,16),(32,32),(48,48),(256,256)} <= sizes; assert Image.open('installer/wizard.bmp').size == (328,628); assert Image.open('installer/wizard-banner.bmp').size == (328,88); [Image.open(p).verify() for p in r.glob('*.png')]"
+    $checkArt = "from PIL import Image; from pathlib import Path; r=Path('flasharchive/assets'); sizes=Image.open(r/'flasharchive.ico').ico.sizes(); assert {(16,16),(32,32),(48,48),(256,256)} <= sizes; assert all(Image.open('installer/'+name).size == (328,628) for name in ('wizard.bmp','wizard-finish.bmp')); assert Image.open('installer/wizard-banner.bmp').size == (328,88); [Image.open(p).verify() for p in r.glob('*.png')]"
     Invoke-BuildCommand -File $python -Arguments @('-c', $checkArt)
     Copy-Item ../catalog/games.schema.json flasharchive/assets/games.schema.json
     $runtimeArgs = @('tools/prepare_runtime.py')
@@ -103,6 +103,7 @@ try {
         '--version-file', (Join-Path $PSScriptRoot 'installer\version.txt'),
         '--add-data', ((Join-Path $PSScriptRoot 'flasharchive\assets') + ':flasharchive/assets'),
         '--add-data', ((Join-Path (Split-Path -Parent $PSScriptRoot) 'catalog\games.json') + ':flasharchive/assets'),
+        '--add-data', ((Join-Path (Split-Path -Parent $PSScriptRoot) 'catalog\review-queue.json') + ':flasharchive/assets'),
         (Join-Path $PSScriptRoot 'main.py')
     )
     $appDir = Join-Path $dist 'FlashArchive'

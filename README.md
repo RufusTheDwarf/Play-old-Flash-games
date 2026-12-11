@@ -209,6 +209,7 @@ The desktop interface takes inspiration from classic browser game menus and arca
 | Downloads | Track size, progress, speed, errors and cancellations |
 | Installed Games and Favorites | Play, import and organize games |
 | Settings | Configure the local player, storage and display preferences |
+| Discoveries | Inspect GitHub SWFs that are unreviewed, unlisted duplicates or inconsistent with the catalog |
 
 ### Desktop technology stack
 
@@ -225,6 +226,15 @@ The desktop interface takes inspiration from classic browser game menus and arca
 The first edition uses a compact game list and details panel, a dark Qt stylesheet and a classic Inno Setup wizard. Launcher and emulator update checks have separate startup controls. Launcher installers require a trusted publisher and explicit confirmation to run.
 
 See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and file handling.
+
+### GitHub collection discovery
+
+At startup and on **Refresh catalog**, the launcher loads the approved catalog and paginates the releases and assets of this repository. Stable collections use tags such as catalog-0.2.0. A GitHub SWF appears as installable only when the approved catalog and release asset agree on its URL, SHA-256 and size, and on its asset ID when recorded. The Discoveries view lists files that need attention. Bloons Tower Defense appears there with unverified redistribution rights.
+
+An unsuccessful refresh leaves the previous library available. A confirmed asset removal disables fresh installations. Installed files and metadata remain usable offline. Multiple authorized builds share a stable game ID. A change to the selected catalog build offers an explicit update and keeps the existing file and saves.
+
+Maintainers can prepare structured metadata and a release checklist with scripts/prepare_game.py. See the [catalog format](catalog/README.md) and [release workflow](docs/RELEASES.md).
+
 
 ### Windows 11 captures
 

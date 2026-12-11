@@ -7,3 +7,7 @@ Le projet est publié par Onlyrutsuu et développé sous le nom RufusTheDwarf. L
 Le dossier Ruffle historique reste dans le clone. Le build utilise le ZIP officiel Ruffle v0.8.0 épinglé et en conserve la licence. Le catalogue approuvé est vide. Le fichier review-queue.json décrit Bloons Tower Defense, dont les droits de redistribution sont encore à vérifier. Les tests utilisent la copie locale du mainteneur ou une fixture originale.
 
 Les binaires actuels sont non signés. Avant une publication autorisée, faire la recette Windows 10 et multi-DPI, vérifier les notices et sources des composants livrés et préparer la première version signée. Inscrire la vraie empreinte éditeur pour déverrouiller la chaîne de téléchargement et de lancement des mises à jour du launcher. Recalculer les empreintes après signature.
+
+## Phase 02
+
+Le catalogue local utilise le schéma 2 et la synchronisation accepte le schéma 1 distant. collections.py indexe les assets des releases stables. library_view.py rapproche catalogue, bibliothèque locale et découvertes. Ne pas accorder les droits d’installation à partir de la liste des assets. Le CLI de maintenance est scripts/prepare_game.py. L’installateur de distribution se prépare via **-BuildOnly -NoPause** et le même AppId.

@@ -66,3 +66,11 @@ Ne pas utiliser `git add .` pour les payloads de test. Le dossier de travail pos
 ## Desktop Edition
 
 Les tags vX.Y.Z du launcher sont indépendants des tags catalog-X.Y.Z. Après autorisation, joindre FlashArchive-Setup.exe, FlashArchive-Portable.zip et SHA256SUMS.txt ainsi que le code source correspondant et les notices. Générer les empreintes après l’éventuelle signature. La validation des tags et des signatures est décrite dans [Build Windows](../launcher/BUILD_FR.md). La collection historique catalog-0.1.0 n’autorise pas le téléchargement de Bloons depuis le launcher.
+
+## Préparer une collection pour la bibliothèque
+
+Exécuter scripts/prepare_game.py sur le SWF local. L’outil calcule nom, taille, empreinte et en-tête, puis recueille les crédits, la compatibilité, la provenance, les contributions et les autorisations. Le mode par défaut prépare une fiche de révision. Le mode **--apply** peut mettre à jour les métadonnées locales, avec preuve écrite obligatoire pour une entrée approuvée.
+
+Pour une publication autorisée, utiliser un tag stable catalog-X.Y.Z et vérifier browser_download_url, ID, digest et taille dans les métadonnées de GitHub après l’envoi. Reporter ces valeurs dans games.json. Un nouveau build du jeu garde le même ID et reçoit son propre emplacement de release. Le tag de collection reste indépendant des tags du launcher.
+
+Le catalogue local de cette phase utilise le schéma 2. Le launcher accepte aussi le schéma 1 actuellement servi par GitHub. Le mainteneur peut publier un nouveau catalogue approuvé après vérification en suivant la même procédure. La collection historique Bloons reste une découverte sans accès Install.

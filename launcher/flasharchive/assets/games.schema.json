@@ -10,7 +10,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "catalog_version": {
       "type": "string",
@@ -165,10 +168,477 @@
                 "maximum": 4194304
               }
             }
+          },
+          "original_title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "alternative_titles": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "languages": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          },
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "categories": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "series": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "studio": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "credits": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "role"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                }
+              }
+            }
+          },
+          "preservation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "archive_url": {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$",
+                "maxLength": 2048
+              },
+              "added_on": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "proposed_by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "tested_by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "documented_by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              }
+            }
+          },
+          "technical": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "swf_version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 255
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              },
+              "frame_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 256
+              },
+              "external_resources": {
+                "type": "array",
+                "maxItems": 24,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              }
+            }
+          },
+          "game_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "asset_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revisions": {
+            "type": "array",
+            "maxItems": 30,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "distribution",
+                "download_url",
+                "sha256",
+                "size_bytes",
+                "rights",
+                "compatibility"
+              ],
+              "properties": {
+                "distribution": {
+                  "enum": [
+                    "github_release",
+                    "authorized_external"
+                  ]
+                },
+                "download_url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$",
+                  "maxLength": 2048
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rights": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "authorized"
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "compatibility": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "ruffle_version",
+                    "platform",
+                    "notes"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "playable",
+                        "partial"
+                      ]
+                    },
+                    "ruffle_version": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "platform": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "offline": {
+                  "enum": [
+                    "confirmed",
+                    "partial",
+                    "requires network",
+                    "unknown"
+                  ]
+                },
+                "asset_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "game_version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "technical": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [],
+                  "properties": {
+                    "swf_version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 255
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000
+                    },
+                    "frame_rate": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 256
+                    },
+                    "external_resources": {
+                      "type": "array",
+                      "maxItems": 24,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 250
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "media": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "url",
+                "sha256",
+                "size_bytes",
+                "rights_evidence"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "logo",
+                    "thumbnail",
+                    "menu",
+                    "gameplay"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$",
+                  "maxLength": 2048
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4194304
+                },
+                "rights_evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
           }
         }
       },
       "maxItems": 5000
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "games": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "original_title"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "alternative_titles"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "languages"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "genre"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "categories"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tags"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "series"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "studio"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "publisher"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "credits"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "preservation"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "technical"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "game_version"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "asset_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "revisions"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "media"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "accent"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

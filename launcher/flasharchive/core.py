@@ -23,6 +23,7 @@ from packaging.version import Version
 
 from . import REPO, VERSION
 from .state import atomic_json, read_json
+from .swf import inspect_swf
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 SOURCE_ROOT = ASSETS.parents[2]
@@ -87,28 +88,33 @@ class Redirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def request(url: str, hosts: set[str] = HOSTS):
+def request(url: str, hosts: set[str] = HOSTS, *, extra_headers=None):
     host = urlsplit(checked_url(url, hosts)).hostname
     headers = {'User-Agent': f'FlashArchive/{VERSION}'}
     if host == 'api.github.com':
         headers['Accept'] = 'application/vnd.github+json'
+    headers.update(extra_headers or {})
     req = urllib.request.Request(url, headers=headers)
     return urllib.request.build_opener(Redirects(hosts)).open(req, timeout=12)
 
 
-def get_json(url: str):
+def read_json_response(response):
     deadline = time.monotonic() + 30
     data = bytearray()
-    with request(url) as response:
-        checked_url(response.geturl())
-        read_chunk = getattr(response, 'read1', response.read)
-        while chunk := read_chunk(64 * 1024):
-            if time.monotonic() > deadline:
-                raise TimeoutError('GitHub response timed out')
-            data.extend(chunk)
-            if len(data) > 4 * 1024**2:
-                raise ValueError('GitHub response too large')
+    checked_url(response.geturl())
+    read_chunk = getattr(response, 'read1', response.read)
+    while chunk := read_chunk(64 * 1024):
+        if time.monotonic() > deadline:
+            raise TimeoutError('GitHub response timed out')
+        data.extend(chunk)
+        if len(data) > 4 * 1024**2:
+            raise ValueError('GitHub response too large')
     return json.loads(data)
+
+
+def get_json(url: str):
+    with request(url) as response:
+        return read_json_response(response)
 
 
 def digest(path: Path) -> str:
@@ -251,8 +257,18 @@ def fetch_asset(asset: dict, target: Path, limit: int, progress, cancel=None) ->
     download(url, target, asset['sha'], asset['size'], limit, progress, cancel=cancel, hosts=hosts)
 
 
-def install_game(game, progress=lambda n, t: None, cancel=None):
-    validate_catalog({**EMPTY, 'games': [game]})
+def install_game(game, progress=lambda n, t: None, cancel=None, *, collection_asset=None):
+    validate_catalog({**EMPTY, 'schema_version': 2, 'games': [game]})
+    if game['distribution'] == 'github_release':
+        from .collections import cached_snapshot, download_state
+        if collection_asset is None:
+            snapshot = cached_snapshot()
+            by_url = {asset.get('url'): asset for asset in snapshot.assets}
+            state, collection_asset = download_state(game, by_url, snapshot.complete)
+        else:
+            state, _ = download_state(game, {collection_asset.get('url'): collection_asset}, True)
+        if state != 'Available':
+            raise ValueError('The published asset could not be matched to the approved game')
     downloads = DATA / 'downloads'
     downloads.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=downloads) as path:
@@ -260,9 +276,14 @@ def install_game(game, progress=lambda n, t: None, cancel=None):
         asset = {'url': game['download_url'], 'sha': game['sha256'], 'size': game['size_bytes']}
         fetch_asset(asset, temp, MAX_GAME, progress, cancel)
         swf_check(temp)
+        technical = inspect_swf(temp)
         check_cancel(cancel)
         game_path(game['id']).parent.mkdir(parents=True, exist_ok=True)
-        save_movie(temp, {**game, 'origin': 'catalog'})
+        installed_game = {**game, 'origin': 'catalog',
+                          'technical': {**game.get('technical', {}), **technical}}
+        if collection_asset:
+            installed_game['collection_asset'] = collection_asset
+        save_movie(temp, installed_game)
 
 
 def import_game(source: Path) -> str:
@@ -281,6 +302,11 @@ def import_game(source: Path) -> str:
         swf_check(temp)
         game = {'id': game_id, 'title': source.stem, 'creator': 'Local import',
                 'sha256': sha, 'origin': 'local', 'size_bytes': temp.stat().st_size}
+        try:
+            game['technical'] = inspect_swf(temp)
+        except ValueError:
+            # Legacy local imports can still use Ruffle's tolerant parser.
+            pass
         if sha == '49c80e71958818cdd9c9066c2ac137b59a3add090193d4829c36f0b86b99b26e':
             game.update(title='Bloons Tower Defense', creator='Ninja Kiwi', year=2007,
                         category='Tower Defense', offline='confirmed',

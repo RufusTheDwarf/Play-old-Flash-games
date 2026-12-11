@@ -16,18 +16,20 @@ from PySide6.QtWidgets import (
     QApplication, QAbstractItemView, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QHeaderView, QLineEdit, QListWidget, QListWidgetItem,
     QMainWindow, QMessageBox, QPlainTextEdit, QScrollArea, QSplitter, QStackedWidget,
-    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
+    QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
 )
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import core, releases, runtime
+from . import collections, core, library_view, releases, runtime
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
 LOG = logging.getLogger(__name__)
-SECTIONS = ('All Games', 'Installed Games', 'Favorites', 'Downloads', 'Settings')
-ICONS = ('library', 'disk', 'star', 'download', 'tools')
+ALL, INSTALLED, FAVORITES, DOWNLOADS, SETTINGS, DISCOVERIES = range(6)
+SECTIONS = ('All Games', 'Installed Games', 'Favorites', 'Downloads', 'Settings', 'Discoveries')
+LIBRARY_SECTIONS = {ALL, INSTALLED, FAVORITES, DISCOVERIES}
+ICONS = ('library', 'disk', 'star', 'download', 'tools', 'library')
 OPERATION_ERRORS = (OSError, ValueError, ValidationError, subprocess.SubprocessError)
 
 
@@ -80,7 +82,10 @@ class Window(QMainWindow):
         self.closing = False
         self.rows = []
         self.selected = None
-        self.remote = core.cached_catalog()
+        self.remote = collections.cached_snapshot()
+        self.review = collections.review_records()
+        self.library_entries = []
+        self.discoveries = []
         self.local = {}
         self.processes = {}
         self.engine_offers = []
@@ -119,7 +124,7 @@ class Window(QMainWindow):
         self.pages.addWidget(self.settings)
         self.nav.currentRowChanged.connect(self.navigate)
         self.make_menus()
-        self.network = label('Catalog · cached', 'statusText')
+        self.network = label('Catalog offline · cached', 'statusText')
         self.count = label('', 'statusText')
         for widget in (self.count, self.network, label(f'v{VERSION}', 'statusText')):
             self.statusBar().addPermanentWidget(widget)
@@ -148,10 +153,7 @@ class Window(QMainWindow):
         titles.addWidget(label('FLASH ARCHIVE', 'brand'))
         titles.addWidget(label(SLOGAN, 'slogan'))
         layout.addLayout(titles, 1)
-        credit = QVBoxLayout()
-        credit.addWidget(label(EDITION, 'edition'), alignment=Qt.AlignmentFlag.AlignRight)
-        credit.addWidget(label(f'Created by {AUTHOR}', 'slogan'), alignment=Qt.AlignmentFlag.AlignRight)
-        layout.addLayout(credit)
+        layout.addWidget(label(EDITION, 'edition'), alignment=Qt.AlignmentFlag.AlignVCenter)
         return header
 
     def make_library(self):
@@ -159,7 +161,7 @@ class Window(QMainWindow):
         layout = QVBoxLayout(page)
         toolbar = QHBoxLayout()
         self.search = QLineEdit()
-        self.search.setPlaceholderText('Search by title or developer')
+        self.search.setPlaceholderText('Search games, years or status')
         self.search.setAccessibleName('Search games')
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(self.refresh)
@@ -169,6 +171,12 @@ class Window(QMainWindow):
         self.category.setAccessibleName('Category')
         self.category.currentTextChanged.connect(self.refresh)
         toolbar.addWidget(self.category)
+        self.sort_by = QComboBox()
+        self.sort_by.addItems(['Title', 'Developer', 'Year', 'Category', 'Status'])
+        self.sort_by.setAccessibleName('Sort games by')
+        self.sort_by.currentIndexChanged.connect(self.refresh)
+        toolbar.addWidget(label('Sort by'))
+        toolbar.addWidget(self.sort_by)
         self.import_button = button('Import SWF...', self.import_local)
         self.sync_button = button('Refresh catalog', self.sync)
         toolbar.addWidget(self.import_button)
@@ -184,9 +192,9 @@ class Window(QMainWindow):
         list_layout.setSpacing(0)
         self.list_title = label('All Games', 'paneTitle')
         list_layout.addWidget(self.list_title)
-        self.table = QTableWidget(0, 4)
+        self.table = QTableWidget(0, 5)
         self.table.setAccessibleName('Games')
-        self.table.setHorizontalHeaderLabels(['Title', 'Developer', 'Category', 'Status'])
+        self.table.setHorizontalHeaderLabels(['Title', 'Developer', 'Year', 'Category', 'Status'])
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
@@ -194,7 +202,7 @@ class Window(QMainWindow):
         self.table.verticalHeader().hide()
         self.table.verticalHeader().setDefaultSectionSize(24)
         self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        for column, width in ((1, 98), (2, 96), (3, 78)):
+        for column, width in ((1, 100), (2, 46), (3, 96), (4, 120)):
             self.table.setColumnWidth(column, width)
         self.table.itemSelectionChanged.connect(self.selection)
         self.table.cellDoubleClicked.connect(lambda *_: self.play_or_install())
@@ -228,14 +236,22 @@ class Window(QMainWindow):
         content.addWidget(self.description)
         self.preview = label('', 'preview')
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.preview.setMinimumHeight(126)
+        self.preview.setMinimumHeight(70)
+        self.preview.setMaximumHeight(210)
         content.addWidget(self.preview)
         self.preview_button = button('Load screenshot', self.load_screenshot)
-        content.addWidget(self.preview_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        preview_controls = QHBoxLayout()
+        self.preview_choice = QComboBox()
+        self.preview_choice.setAccessibleName('Game artwork')
+        self.preview_choice.currentIndexChanged.connect(self.preview_changed)
+        preview_controls.addWidget(self.preview_choice)
+        preview_controls.addWidget(self.preview_button)
+        preview_controls.addStretch()
+        content.addLayout(preview_controls)
         self.game_form = QFormLayout()
         self.game_form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
         self.game_fields = {}
-        for field in ('Developer', 'Release year', 'Category', 'Status', 'Ruffle', 'Offline', 'Size', 'Source', 'SHA-256'):
+        for field in ('Developer', 'Release year', 'Category', 'Status', 'Ruffle', 'Offline', 'Size', 'Collection', 'Source', 'SHA-256'):
             if field in ('SHA-256', 'Source'):
                 value = QPlainTextEdit()
                 value.setReadOnly(True)
@@ -251,9 +267,13 @@ class Window(QMainWindow):
             self.game_fields[field] = value
             self.game_form.addRow(label(field, 'fieldName'), value)
         content.addLayout(self.game_form)
+        self.details_button = button('More details...', self.show_game_details)
+        content.addWidget(self.details_button, alignment=Qt.AlignmentFlag.AlignLeft)
         content.addStretch()
         scroll.setWidget(details)
         side.addWidget(scroll, 1)
+        self.game_update = button('Install updated build...', self.update_game)
+        side.addWidget(self.game_update, alignment=Qt.AlignmentFlag.AlignHCenter)
         buttons = QHBoxLayout()
         buttons.setContentsMargins(8, 0, 8, 8)
         self.play_button = button('Play', self.play_or_install, 'primary')
@@ -283,7 +303,7 @@ class Window(QMainWindow):
         library.addAction('Refresh catalog', self.sync, 'F5')
         tools = self.menuBar().addMenu('&Tools')
         tools.addAction('Check for Updates', partial(self.check_updates, manual=True))
-        tools.addAction('Manage Ruffle', partial(self.nav.setCurrentRow, 4))
+        tools.addAction('Manage Ruffle', partial(self.nav.setCurrentRow, SETTINGS))
         self.cancel_action = tools.addAction('Cancel transfer', self.cancel_transfer)
         help_menu = self.menuBar().addMenu('&Help')
         help_menu.addAction('Project on GitHub', partial(self.open_link, f'https://github.com/{REPO}'))
@@ -296,15 +316,18 @@ class Window(QMainWindow):
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(core.DATA)))
 
     def focus_search(self):
-        if self.nav.currentRow() >= 3:
-            self.nav.setCurrentRow(0)
+        if self.nav.currentRow() not in LIBRARY_SECTIONS:
+            self.nav.setCurrentRow(ALL)
         self.search.setFocus()
         self.search.selectAll()
 
     def navigate(self, index):
-        self.pages.setCurrentIndex(0 if index < 3 else index - 2)
-        if 0 <= index < 3:
+        if index < 0:
+            return
+        self.pages.setCurrentIndex({DOWNLOADS: 1, SETTINGS: 2}.get(index, 0))
+        if index in LIBRARY_SECTIONS:
             self.list_title.setText(SECTIONS[index])
+            self.update_categories()
             self.refresh()
 
     def save_setting(self, key, value):
@@ -360,7 +383,7 @@ class Window(QMainWindow):
             job.done(result)
         else:
             if key == 'catalog':
-                self.network.setText('Catalog · cached')
+                self.network.setText('Catalog offline · cached')
             self.statusBar().showMessage(error or status, 15000)
             if status == 'Failed' and not job.quiet and not self.closing:
                 self.warn(error)
@@ -376,43 +399,41 @@ class Window(QMainWindow):
     def sync(self, checked=False, *, quiet=False):
         def done(data):
             self.remote = data
-            self.network.setText(f'Catalog · {data["catalog_version"]}')
+            self.network.setText(f'Catalog · {data.catalog["catalog_version"]}')
             self.load_library()
-            self.statusBar().showMessage(f'Catalog refreshed · {len(data["games"])} approved games', 5000)
+            self.statusBar().showMessage(
+                f'{len(data.catalog["games"])} approved games · {len(data.assets)} published SWF files', 8000,
+            )
 
-        if self.run_job('catalog', lambda *_: core.sync_catalog(), done, quiet):
+        if self.run_job('catalog', lambda _, cancel: collections.synchronize(cancel), done, quiet):
             self.network.setText('Catalog · connecting')
 
     def load_library(self):
         self.local = {game['id']: game for game in core.library()}
+        self.library_entries = library_view.library_rows(self.remote, self.local.values())
+        self.discoveries = library_view.discovery_rows(self.remote, self.review)
+        self.update_categories()
+        self.refresh()
+
+    def update_categories(self):
         current = self.category.currentText()
-        categories = {game.get('category') for game in (*self.local.values(), *self.remote['games'])}
+        entries = self.discoveries if self.nav.currentRow() == DISCOVERIES else self.library_entries
+        values = {value for game in entries for value in library_view.categories(game)}
         self.category.blockSignals(True)
         self.category.clear()
-        self.category.addItems(['All categories', *sorted(value for value in categories if isinstance(value, str) and value)])
+        self.category.addItems(['All categories', *sorted(values, key=str.casefold)])
         self.category.setCurrentIndex(max(0, self.category.findText(current)))
         self.category.blockSignals(False)
-        self.refresh()
 
     def refresh(self, *_):
         previous = self.selected['id'] if self.selected else None
-        remote = {game['id']: game for game in self.remote['games']}
-        query = self.search.text().casefold().strip()
+        category = self.category.currentText() if self.category.currentIndex() > 0 else ''
         section = self.nav.currentRow()
-        category = self.category.currentText()
-        rows = []
-        for game_id in self.local.keys() | remote.keys():
-            local = self.local.get(game_id)
-            online = remote.get(game_id)
-            game = {**(online or {}), **(local or {}), '_installed': bool(local), '_remote': online}
-            if (section == 1 and not local) or (section == 2 and game_id not in self.values['favorites']):
-                continue
-            if query and query not in f'{game["title"]} {game["creator"]}'.casefold():
-                continue
-            if self.category.currentIndex() > 0 and category != game.get('category'):
-                continue
-            rows.append(game)
-        rows.sort(key=lambda game: (game['title'].casefold(), game['id']))
+        entries = self.discoveries if section == DISCOVERIES else self.library_entries
+        rows = library_view.filtered_rows(
+            entries, self.search.text(), category, self.sort_by.currentText(), self.values['favorites'],
+            installed=section == INSTALLED, favorites=section == FAVORITES,
+        )
         self.rows = rows
         self.table.blockSignals(True)
         self.table.clearContents()
@@ -421,11 +442,12 @@ class Window(QMainWindow):
         for row, game in enumerate(rows):
             if game['id'] == previous:
                 select = row
-            status = 'Playing' if game['id'] in self.processes else 'Installed' if game['_installed'] else 'Available'
-            for column, text in enumerate((game['title'], game['creator'], game.get('category', ''), status)):
-                item = QTableWidgetItem(str(text))
-                item.setToolTip(str(text))
-                if column == 0 and game['id'] in self.values['favorites']:
+            status = 'Playing' if game['id'] in self.processes else game['_status']
+            category_text = ', '.join(library_view.categories(game))
+            for column, value in enumerate((game['title'], game['creator'], game.get('year', ''), category_text, status)):
+                item = QTableWidgetItem(str(value))
+                item.setToolTip(str(value))
+                if column == 0 and library_view.is_favorite(game, self.values['favorites']):
                     item.setIcon(QIcon(str(core.ASSETS / 'star.png')))
                 self.table.setItem(row, column, item)
         if rows:
@@ -435,37 +457,54 @@ class Window(QMainWindow):
         self.selection()
 
     def selection(self):
+        old_game = self.selected
+        old_media = self.preview_choice.currentData()
         row = self.table.currentRow()
         self.selected = self.rows[row] if 0 <= row < len(self.rows) else None
         game = self.selected
         self.game_title.setText(game['title'] if game else 'No games in this view')
-        self.description.setText(
-            str(game.get('description', '')) if game else
-            ('Try a different search or category.' if self.search.text() or self.category.currentIndex() > 0
-             else 'Import a Flash game you have on this computer to start your library.')
-        )
-        self.description.setVisible(bool(self.description.text()))
-        self.preview.clear()
-        has_screenshot = bool(game and isinstance(game.get('screenshot'), dict))
-        self.preview.setVisible(has_screenshot)
-        self.preview_button.setVisible(has_screenshot)
+        if game:
+            description = game.get('description', '')
+        elif self.search.text() or self.category.currentIndex() > 0:
+            description = 'Try a different search or category.'
+        elif self.nav.currentRow() == DISCOVERIES:
+            description = 'Published files pending review or requiring a metadata check appear here.'
+        else:
+            description = 'Import a Flash game you have on this computer to start your library.'
+        self.description.setText(description)
+        self.description.setVisible(bool(description))
+        media = library_view.artwork(game) if game else []
+        self.preview_choice.blockSignals(True)
+        self.preview_choice.clear()
+        for name, image in media:
+            self.preview_choice.addItem(name, image)
+        same_game = bool(game and old_game and old_game['id'] == game['id'])
+        if same_game and old_media:
+            index = self.preview_choice.findData(old_media)
+            if index >= 0:
+                self.preview_choice.setCurrentIndex(index)
+        self.preview_choice.blockSignals(False)
+        self.preview_choice.setVisible(len(media) > 1)
+        self.preview_button.setVisible(bool(media))
+        if not same_game or old_media != self.preview_choice.currentData():
+            self.preview_changed()
+        self.preview.setVisible(bool(game))
+        self.details_button.setVisible(bool(game))
+
         fields = {}
         if game:
-            info = game.get('compatibility')
-            info = info if isinstance(info, dict) else {}
+            info = game.get('compatibility') or {}
             compatibility = str(info.get('status', 'Unknown')).capitalize()
             if info.get('ruffle_version'):
                 compatibility += f' ({info["ruffle_version"]})'
-            if info.get('notes'):
-                compatibility += f' · {info["notes"]}'
             size = game.get('size_bytes')
             fields = {
                 'Developer': game['creator'], 'Release year': game.get('year', ''),
-                'Category': game.get('category', ''),
-                'Status': 'Running in Ruffle' if game['id'] in self.processes else
-                          'Installed' if game['_installed'] else 'Available',
+                'Category': ', '.join(library_view.categories(game)),
+                'Status': 'Running in Ruffle' if game['id'] in self.processes else game['_status'],
                 'Ruffle': compatibility, 'Offline': str(game.get('offline', 'Unknown')).capitalize(),
                 'Size': format_size(size) if type(size) is int else '',
+                'Collection': (game.get('_asset') or {}).get('tag', ''),
                 'Source': game.get('source_url', 'Local SWF' if game['_installed'] else ''),
                 'SHA-256': game['sha256'],
             }
@@ -478,29 +517,55 @@ class Window(QMainWindow):
             self.game_form.setRowVisible(widget, bool(text))
         self.update_controls()
 
+    def preview_changed(self):
+        logo = QPixmap(str(core.ASSETS / 'logo.png')).scaled(65, 65, Qt.AspectRatioMode.KeepAspectRatio)
+        self.preview.setPixmap(logo)
+        self.preview.setToolTip('Flash Archive placeholder')
+
     def load_screenshot(self):
-        game = self.selected
-        if not game or 'screenshot' not in game:
+        image = self.preview_choice.currentData()
+        if not image:
             return
 
         def done(path):
-            if not self.selected or self.selected.get('screenshot') != game['screenshot']:
+            if self.preview_choice.currentData() != image:
                 return
             reader = QImageReader(str(path))
             reader.setDecideFormatFromContent(True)
             size = reader.size()
             if bytes(reader.format()) not in {b'png', b'jpeg'} or not size.isValid() or size.width() * size.height() > 12_000_000:
-                self.preview.setText('Unsupported screenshot')
+                self.preview.setText('Unsupported artwork')
                 return
             pixmap = QPixmap.fromImage(reader.read())
             if pixmap.isNull():
-                self.preview.setText('Could not display the screenshot')
+                self.preview.setText('Could not display the artwork')
                 return
             self.preview.setPixmap(pixmap.scaled(
-                self.preview.width(), 180, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
+                max(1, self.preview.width() - 6), 184, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
             ))
-        if self.run_job('preview', lambda progress, cancel: core.screenshot(game, progress, cancel), done):
-            self.preview.setText('Loading screenshot...')
+            self.preview.setToolTip(self.preview_choice.currentText())
+        if self.run_job('preview', lambda progress, cancel: core.screenshot({'screenshot': image}, progress, cancel), done):
+            self.preview.setText('Loading artwork...')
+
+    def show_game_details(self):
+        if not self.selected:
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.selected['title'])
+        layout = QVBoxLayout(dialog)
+        tabs = QTabWidget()
+        for name, items in library_view.detail_sections(self.selected).items():
+            pane = QPlainTextEdit()
+            pane.setReadOnly(True)
+            rows = [f'{key}  {value}' for key, value in items if value is not None and value != '']
+            pane.setPlainText('\n\n'.join(rows) or 'No information recorded.')
+            tabs.addTab(pane, name)
+        layout.addWidget(tabs, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        dialog.resize(570, 405)
+        dialog.exec()
 
     def mutation_busy(self):
         return any(key in self.jobs for key in ('library', 'transfer', 'activate'))
@@ -512,12 +577,21 @@ class Window(QMainWindow):
         launching = 'launch' in self.jobs
         self.import_button.setEnabled(not mutating and not self.closing)
         self.sync_button.setEnabled('catalog' not in self.jobs and not self.closing)
-        self.favorite_button.setEnabled(bool(game) and not self.closing)
-        self.favorite_button.setText('Unfavorite' if game and game['id'] in self.values['favorites'] else 'Favorite')
+        self.favorite_button.setEnabled(bool(game and game['_aliases']) and not self.closing)
+        favorite = game and library_view.is_favorite(game, self.values['favorites'])
+        self.favorite_button.setText('Unfavorite' if favorite else 'Favorite')
         self.remove_button.setEnabled(bool(game and game['_installed']) and not mutating and not playing and not launching)
-        self.play_button.setText('Running' if playing else 'Play' if game and game['_installed'] else 'Install')
-        self.play_button.setEnabled(bool(game) and not playing and not self.closing and
-                                    (not launching if game and game['_installed'] else not mutating))
+        if game and game['_installed']:
+            play_text = 'Running' if playing else 'Play'
+            runnable = not launching and not playing
+        else:
+            play_text = 'Install' if game and game['_remote'] else 'Unavailable'
+            runnable = bool(game and game['_remote']) and not mutating
+        self.play_button.setText(play_text)
+        self.play_button.setEnabled(runnable and not self.closing)
+        self.game_update.setVisible(bool(game and game['_update']))
+        self.game_update.setEnabled(bool(game and game['_update']) and not mutating and not playing and not launching)
+        self.preview_button.setEnabled('preview' not in self.jobs and not self.closing)
         checking = 'updates' in self.jobs
         self.settings.check.setEnabled(not checking and not self.closing)
         self.settings.update.setEnabled(bool(self.app_offer) and not mutating and not self.closing)
@@ -526,9 +600,12 @@ class Window(QMainWindow):
         self.cancel_action.setEnabled(self.downloads.active)
 
     def toggle_favorite(self):
-        if self.selected and not self.closing:
+        if self.selected and self.favorite_button.isEnabled():
             favorites = set(self.values['favorites'])
-            favorites.symmetric_difference_update({self.selected['id']})
+            if library_view.is_favorite(self.selected, favorites):
+                favorites.difference_update(self.selected['_aliases'])
+            else:
+                favorites.add(self.selected['id'])
             self.save_setting('favorites', sorted(favorites))
 
     def import_local(self):
@@ -541,9 +618,9 @@ class Window(QMainWindow):
     def import_path(self, filename):
         def done(game_id):
             self.load_library()
-            self.nav.setCurrentRow(1)
+            self.nav.setCurrentRow(INSTALLED)
             for row, game in enumerate(self.rows):
-                if game['id'] == game_id:
+                if game_id in game['_aliases']:
                     self.table.selectRow(row)
                     break
             self.statusBar().showMessage('Local game imported', 5000)
@@ -555,7 +632,7 @@ class Window(QMainWindow):
         self.downloads.begin(name, size)
         self.update_controls()
         if show:
-            self.nav.setCurrentRow(3)
+            self.nav.setCurrentRow(DOWNLOADS)
 
     def cancel_transfer(self):
         if job := self.jobs.get('transfer'):
@@ -573,21 +650,40 @@ class Window(QMainWindow):
                 self.refresh()
                 self.statusBar().showMessage(f'Playing {game["title"]}', 5000)
 
-            self.run_job('launch', lambda *_: runtime.play(game), started)
+            self.run_job('launch', lambda *_: runtime.play(game['_local']), started)
         elif game['_remote']:
-            entry = game['_remote']
-            self.transfer(
-                core.asset_filename(entry['download_url']), entry['size_bytes'],
-                lambda progress, cancel: core.install_game(entry, progress, cancel),
-                lambda _: self.load_library(),
-            )
+            self.install_entry(game)
+
+    def install_entry(self, game):
+        current = next((item for item in self.library_entries if item['id'] == game['id']), None)
+        if not current or current['_remote'] != game['_remote']:
+            self.statusBar().showMessage('The catalog changed. Select the game again.', 5000)
+            return
+        entry = current['_remote']
+        self.transfer(
+            core.asset_filename(entry['download_url']), entry['size_bytes'],
+            lambda progress, cancel: core.install_game(
+                entry, progress, cancel, collection_asset=current['_offer_asset'],
+            ),
+            lambda _: self.load_library(),
+        )
+
+    def update_game(self):
+        game = self.selected
+        if not game or not self.game_update.isEnabled():
+            return
+        version = game['_remote'].get('game_version', 'version unknown')
+        prompt = (f'Install the catalog build of {game["title"]} ({version})?\n\n'
+                  'The existing SWF and saves are kept. Save compatibility depends on the game.')
+        if QMessageBox.question(self, 'Install updated game', prompt) == QMessageBox.StandardButton.Yes:
+            self.install_entry(game)
 
     def remove_game(self):
         game = self.selected
         if not game or not self.remove_button.isEnabled():
             return
         if QMessageBox.question(self, 'Uninstall game', f'Remove the installed SWF for {game["title"]}?\nGame saves are kept.') == QMessageBox.StandardButton.Yes:
-            self.run_job('library', lambda *_: core.remove_game(game['id']), lambda _: self.load_library())
+            self.run_job('library', lambda *_: core.remove_game(game['_local']['id']), lambda _: self.load_library())
 
     def poll_games(self):
         for game_id, process in tuple(self.processes.items()):
@@ -658,7 +754,7 @@ class Window(QMainWindow):
 
         if (check_engine or check_app) and self.run_job('updates', task, done, quiet=True):
             if manual or engine_only:
-                self.nav.setCurrentRow(4)
+                self.nav.setCurrentRow(SETTINGS)
             if check_app:
                 self.settings.latest_launcher.setText('Checking...')
             if check_engine:

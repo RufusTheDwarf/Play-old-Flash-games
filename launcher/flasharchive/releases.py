@@ -2,7 +2,6 @@
 """Read the upstream release manifests and enforce executable update trust."""
 
 import hashlib
-import json
 import os
 import re
 import subprocess
@@ -16,13 +15,15 @@ from . import core
 
 # Populate with SHA-256 fingerprints of real publisher leaf certificates at release time.
 UPDATE_SIGNERS: frozenset[str] = frozenset()
+LAUNCHER_TAG = re.compile(rf'v{core.VERSION_TAG}(?:-(?:alpha|beta|rc)(?:\.?[0-9]+)?)?\Z')
 
 
 def release_asset(repo, release, predicate, include_pre=False):
     if not isinstance(release, dict) or release.get('draft') is not False:
         return None
     tag = release.get('tag_name')
-    if not isinstance(tag, str) or not core.TAG.fullmatch(tag):
+    pattern = LAUNCHER_TAG if repo == REPO else core.TAG
+    if not isinstance(tag, str) or not pattern.fullmatch(tag):
         return None
     if not include_pre and (release.get('prerelease') is not False or Version(tag).is_prerelease):
         return None
@@ -57,14 +58,25 @@ def newest(releases, repo, predicate, include_pre=False):
                key=lambda asset: Version(asset['tag']), default=None)
 
 
-def release_pages(repo: str, limit=10):
-    for page in range(1, limit + 1):
-        response = core.get_json(f'https://api.github.com/repos/{repo}/releases?per_page=100&page={page}')
-        if not isinstance(response, list) or any(not isinstance(item, dict) for item in response):
-            raise ValueError('Invalid GitHub releases response')
+def paged_json(endpoint: str, limit=10, *, fetch=None, complete=False):
+    """Read sequential pages. A complete snapshot needs a confirmed final page."""
+    fetch = fetch or core.get_json
+    for page in range(1, limit + 1 + int(complete)):
+        response = fetch(f'{endpoint}?per_page=100&page={page}')
+        if not isinstance(response, list) or len(response) > 100 or any(not isinstance(item, dict) for item in response):
+            raise ValueError('Invalid paginated GitHub response')
+        if page > limit:
+            if response:
+                raise ValueError('GitHub pagination limit reached; cached library kept')
+            return
         yield response
         if len(response) < 100:
             return
+
+
+def release_pages(repo: str, limit=10, *, fetch=None, complete=False):
+    return paged_json(f'https://api.github.com/repos/{repo}/releases',
+                      limit, fetch=fetch, complete=complete)
 
 
 def launcher_release(include_pre=False):

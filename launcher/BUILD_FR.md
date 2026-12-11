@@ -67,3 +67,15 @@ Ruffle utilise le dossier saves pour ses objets partagés locaux sur disque. La 
 Consulter le [rapport de tests](TEST_REPORT.md) et les [notices tierces](../THIRD_PARTY_NOTICES.md). Avant distribution publique, joindre le code source correspondant et les informations de reconstruction, et vérifier les notices et sources des dépendances effectivement livrées selon leurs licences. Les binaires historiques du dossier Ruffle et les jeux tiers restent en dehors du paquet.
 
 Références officielles [compatibilité Windows de Qt](https://doc.qt.io/qt-6/windows.html), [Inno Setup 6.7.4](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_4), [Ruffle v0.8.0](https://github.com/ruffle-rs/ruffle/releases/tag/v0.8.0), [assets GitHub](https://docs.github.com/en/rest/releases/assets) et [PyInstaller](https://pyinstaller.org/en/stable/usage.html).
+
+## Fabriquer l’installateur autonome
+
+Depuis la racine du clone, lancer un build de distribution pour conserver l’installation existante.
+
+~~~powershell
+powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
+~~~
+
+Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le catalogue de secours et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
+
+À l’ouverture, le launcher actualise les métadonnées de GitHub. Une panne de réseau conserve la bibliothèque et sa dernière image de synchronisation. Les nouveaux jeux approuvés apparaissent sans recompilation dès que le catalogue et les assets correspondants sont publiés.

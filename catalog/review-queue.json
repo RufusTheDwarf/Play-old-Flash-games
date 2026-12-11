@@ -14,7 +14,16 @@
       "sha256": "49c80e71958818cdd9c9066c2ac137b59a3add090193d4829c36f0b86b99b26e",
       "offline": "confirmed",
       "validation": "Manual offline gameplay using Ruffle, reported by the maintainer.",
-      "historical_release": "https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.0"
+      "historical_release": "https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.0",
+      "category": "Tower Defense",
+      "collection": "catalog-0.1.0",
+      "asset_id": 864746205,
+      "technical": {
+        "swf_version": 8,
+        "width": 640,
+        "height": 480,
+        "frame_rate": 40
+      }
     }
   ]
 }

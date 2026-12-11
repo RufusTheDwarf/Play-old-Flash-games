@@ -55,6 +55,7 @@ english.Runtime=Installing Ruffle runtime...
 english.Shortcuts=Registering shortcuts...
 english.Finalizing=Finalizing installation...
 english.Payload=Installed components%n    Flash Archive Launcher and Ruffle Desktop%n%nStart menu%n    Flash Archive
+english.NoDesktop=Desktop shortcut: none
 english.Repo=Visit the Flash Archive project on GitHub
 french.Preparing=Préparation de l’installation...
 french.Copying=Copie des fichiers du programme...
@@ -62,6 +63,7 @@ french.Runtime=Installation du moteur Ruffle...
 french.Shortcuts=Création des raccourcis...
 french.Finalizing=Finalisation de l’installation...
 french.Payload=Composants installés%n    Flash Archive Launcher et Ruffle Desktop%n%nMenu Démarrer%n    Flash Archive
+french.NoDesktop=Raccourci Bureau : aucun
 french.Repo=Voir le projet Flash Archive sur GitHub
 
 [Messages]
@@ -77,6 +79,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "wizard-banner.bmp"; Flags: dontcopy
+Source: "wizard-finish.bmp"; Flags: dontcopy
 Source: "{#Payload}\*"; Excludes: "runtime\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; BeforeInstall: SetPhase('Copying')
 Source: "{#Payload}\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs; BeforeInstall: SetPhase('Runtime')
 
@@ -107,6 +110,9 @@ end;
 procedure InitializeWizard;
 begin
   ExtractTemporaryFile('wizard-banner.bmp');
+  ExtractTemporaryFile('wizard-finish.bmp');
+  WizardForm.WizardBitmapImage2.Bitmap.LoadFromFile(ExpandConstant('{tmp}\wizard-finish.bmp'));
+  WizardForm.WizardBitmapImage2.Stretch := True;
   Banner := TBitmapImage.Create(WizardForm);
   Banner.Parent := WizardForm.MainPanel;
   Banner.Bitmap.LoadFromFile(ExpandConstant('{tmp}\wizard-banner.bmp'));
@@ -140,5 +146,7 @@ begin
   StringChangeEx(Result, '%n', NewLine, True);
   Result := MemoDirInfo + NewLine + NewLine + Result;
   if MemoTasksInfo <> '' then
-    Result := Result + NewLine + NewLine + MemoTasksInfo;
+    Result := Result + NewLine + NewLine + MemoTasksInfo
+  else
+    Result := Result + NewLine + NewLine + CustomMessage('NoDesktop');
 end;

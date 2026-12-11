@@ -45,7 +45,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(runtime.extract_engine(z,self.root/'out'),self.root/'out')
     def test_catalog_empty(self):self.assertEqual(core.validate_catalog(core.EMPTY),core.EMPTY)
     def test_catalog_bad(self):
-        with self.assertRaises(Exception):core.validate_catalog({'schema_version':2,'catalog_version':'0.1.0','games':[]})
+        with self.assertRaises(Exception):core.validate_catalog({'schema_version':3,'catalog_version':'0.1.0','games':[]})
     def test_catalog_entry(self):
         g={'id':'original-test','title':'Fixture','creator':'Test','source_url':'https://example.com','distribution':'github_release','download_url':f'https://github.com/{core.REPO}/releases/download/catalog-0.1.0/test.swf','sha256':'a'*64,'size_bytes':42,'rights':{'status':'authorized','evidence':'fixture only'},'compatibility':{'status':'playable','ruffle_version':'test','platform':'test','notes':''}}
         self.assertEqual(core.validate_catalog({**core.EMPTY,'games':[g]})['games'][0],g)
