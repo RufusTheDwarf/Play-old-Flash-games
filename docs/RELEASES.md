@@ -1,5 +1,63 @@
 # Releases // Première publication
 
+## Collection publique et publication par lots
+
+La [collection 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) contient Orbit Scout et Summit Sums, quatre PNG, leur générateur et le texte de la licence. Les jeux et leurs images résident dans les assets. Le fichier Git `catalog/games.json` contient uniquement les métadonnées approuvées. Le tag de collection désigne le commit préparatoire. Le [commit de catalogue](https://github.com/RufusTheDwarf/Play-old-Flash-games/commit/4d6e028fe34859b3aa5f0a9b09ee037a2ccd2dc1) vient après le contrôle des assets publics.
+
+### Préparer une nouvelle collection
+
+Les commandes suivantes utilisent le Python du build, depuis la racine du dépôt. Le tag 0.1.2 sert d'exemple. Vérifier qu'il est libre et que le catalogue local concorde avec main.
+
+```powershell
+$py = '.\launcher\.venv\Scripts\python.exe'
+$work = '.flash-archive-work\collection-0.1.2'
+New-Item -ItemType Directory -Path $work
+& $py scripts\prepare_collection.py worksheet "$work\review.csv"
+```
+
+1. Conserver les fichiers sources sous ce dossier privé. Utiliser `scripts/prepare_game.py` pour préparer une contribution individuelle et `scripts/prepare_artwork.py` pour vérifier un pack. La commande batch réutilise les mêmes contrôles d'image, la construction des URL et la conservation des révisions. Le ZIP privé ne donne aucune autorisation de diffusion.
+2. Compléter le CSV UTF-8, séparateur point-virgule, une ligne par jeu. Indiquer un ID stable, les chemins relatifs du SWF et des deux images sous le dossier du CSV, les trois SHA-256 en minuscules, le titre, le développeur, la provenance HTTPS et les autres champs connus. Mesurer les empreintes sur les fichiers effectivement examinés avec `(Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()`. Ne pas déduire l'identité d'une version de son nom.
+3. Après essai dans Ruffle, renseigner `compatibility` avec `playable` ou `partial`, `ruffle_version`, `platform`, `notes`, les contributeurs et `offline` avec `confirmed`, `partial`, `requires network` ou `unknown`. Pour des contenus tiers, vérifier séparément les droits du SWF, des deux images et des textes. Indiquer `authorized` pour `swf_status` et `image_status` seulement après accord documenté. Renseigner `swf_evidence`, `thumbnail_evidence` et `gameplay_evidence` avec des références publiables. Conserver les échanges et données personnelles en privé.
+4. Générer le lot dans un dossier neuf. Les lignes non approuvées vont dans `pending.json`. Toute incohérence de fichier approuvé interrompt le lot. Contrôler le contenu de `assets`, le plan, les licences et les nouvelles révisions. Seuls les fichiers de `assets` sont destinés à la release. Le CSV, les rapports et `preview.json` restent privés.
+
+```powershell
+& $py scripts\prepare_collection.py stage "$work\review.csv" catalog-0.1.2 "$work\ready"
+& $py scripts\validate_catalog.py --catalog "$work\ready\preview.json"
+Get-ChildItem "$work\ready\assets" -File
+```
+
+Le générateur des deux démos s'exécute avec `& $py scripts\build_demo.py "$work\demo"`. Il produit une fiche batch JSON unique et des SWF et PNG originaux. La compatibilité initiale est inconnue. Documenter les essais, le lien de provenance et les contributeurs avant d'utiliser le batch avec `stage` et `--demo`. Cette option inclut le générateur et la licence. Un rendu de police différent peut changer les empreintes. Ne jamais remplacer les octets d'une collection existante.
+
+### Publier la collection après autorisation explicite
+
+1. Obtenir l'accord sur le tag, les fichiers et la mise à jour de main. Vérifier l'archive automatique du commit choisi, y compris les exclusions historiques de `.gitattributes`. Sur [GitHub Releases](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/new), créer un brouillon sur ce commit, tag `catalog-0.1.2`. Ajouter exactement le contenu de `ready/assets`, avec ses noms d'origine. Une licence qui impose des sources ou des notices supplémentaires doit être satisfaite avant publication. Adapter le plan pour ces fichiers si nécessaire.
+2. Contrôler les empreintes du brouillon. Publier une collection stable, sans préversion ni désignation comme dernière version du logiciel. Attendre la disponibilité publique des assets. Le script suivant consulte les pages GitHub, vérifie les URL, tailles et digests de tous les assets, les retélécharge, puis ajoute les identifiants des SWF à un candidat local. Une erreur doit être résolue avant de poursuivre.
+
+```powershell
+& $py scripts\prepare_collection.py verify "$work\ready"
+if ($LASTEXITCODE -ne 0) { throw 'Vérification interrompue' }
+& $py scripts\validate_catalog.py --catalog "$work\ready\games.json"
+if ($LASTEXITCODE -ne 0) { throw 'Catalogue invalide' }
+git diff --no-index -- catalog/games.json "$work/ready/games.json"
+```
+
+3. Après relecture du diff, vérifier que `catalog/games.json` ne contient pas de changements locaux non intégrés. Copier le candidat, exécuter les tests et examiner le résultat avant tout commit. Utiliser le chemin unique du manifeste et vérifier que la branche ne contient aucun autre commit à pousser.
+
+```powershell
+Copy-Item -LiteralPath "$work\ready\games.json" -Destination catalog/games.json
+& $py scripts\validate_catalog.py
+& $py -m unittest discover -s tests
+Push-Location launcher
+try { & .\.venv\Scripts\python.exe -m unittest discover -s tests } finally { Pop-Location }
+git diff -- catalog/games.json
+git status --short --branch
+```
+
+4. Si les tests passent et que la publication est autorisée, exécuter `git commit --only -m "Catalog 0.1.2" -- catalog/games.json`, contrôler `git log --stat origin/main..HEAD` puis `git push origin HEAD:main`. Ouvrir un profil de test vierge, vérifier **Available**, les deux images, **Download**, **Play**, le redémarrage et le jeu hors ligne. Contrôler également **Refresh catalog** sur un client déjà distribué. Aucune recompilation du launcher n'est requise.
+5. En cas de retrait, publier un nouveau manifeste de version supérieure, conserver l'historique et suivre la procédure de retrait du dépôt. Un fichier retiré ne supprime pas la copie de l'utilisateur.
+
+Les anciennes étapes de test binaire ci-dessous restent disponibles pour un essai d'infrastructure séparé. Elles ne sont pas nécessaires pour la publication par lots.
+
 ## 01 // Test sans jeu tiers
 
 Prérequis : Python 3.10+, PowerShell, accès en écriture au dépôt GitHub. Le script crée un fichier aléatoire de 36 Mio et son SHA-256 dans `.flash-archive-work/`, sans accès réseau.
@@ -73,7 +131,7 @@ Exécuter scripts/prepare_game.py sur le SWF local. L’outil calcule nom, taill
 
 Pour une publication autorisée, utiliser un tag stable catalog-X.Y.Z et vérifier browser_download_url, ID, digest et taille dans les métadonnées de GitHub après l’envoi. Reporter ces valeurs dans games.json. Un nouveau build du jeu garde le même ID et reçoit son propre emplacement de release. Le tag de collection reste indépendant des tags du launcher.
 
-Le catalogue local de cette phase utilise le schéma 2. Le launcher accepte aussi le schéma 1 actuellement servi par GitHub. Le mainteneur peut publier un nouveau catalogue approuvé après vérification en suivant la même procédure. La collection historique Bloons reste une découverte sans accès Install.
+Le catalogue local de cette phase utilise le schéma 2. Le launcher accepte aussi les anciens catalogues de schéma 1. Le mainteneur peut publier un nouveau catalogue approuvé après vérification en suivant la même procédure. La collection historique Bloons reste une découverte sans accès Install.
 
 ## Packs privés
 

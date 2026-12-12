@@ -161,11 +161,7 @@ def prepare(filename, schema, *, thumbnail=None):
     return {'catalog_entry': game, 'release': plan}
 
 
-def apply_entry(prepared, schema, root=ROOT):
-    approved = 'catalog_entry' in prepared
-    entry = prepared['catalog_entry' if approved else 'review_entry']
-    path = root / 'catalog' / ('games.json' if approved else 'review-queue.json')
-    manifest = json.loads(path.read_text('utf-8'))
+def merge_entry(manifest, entry, approved=True):
     games = manifest['games']
     index = next((i for i, item in enumerate(games) if item['id'] == entry['id']), None)
     if index is None:
@@ -180,12 +176,24 @@ def apply_entry(prepared, schema, root=ROOT):
                 raise ValueError('Publish changed bytes under a new collection asset URL')
             entry = {**entry, 'revisions': [build for build in history if build['download_url'] != entry['download_url']]}
         games[index] = entry
+
+
+def finish_manifest(manifest, schema):
+    manifest['schema_version'] = 2
+    major, minor, patch = map(int, manifest['catalog_version'].split('.'))
+    manifest['catalog_version'] = f'{major}.{minor}.{patch + 1}'
+    if errors := validate(manifest, schema):
+        raise ValueError('\n'.join(errors))
+
+
+def apply_entry(prepared, schema, root=ROOT):
+    approved = 'catalog_entry' in prepared
+    entry = prepared['catalog_entry' if approved else 'review_entry']
+    path = root / 'catalog' / ('games.json' if approved else 'review-queue.json')
+    manifest = json.loads(path.read_text('utf-8'))
+    merge_entry(manifest, entry, approved)
     if approved:
-        manifest['schema_version'] = 2
-        major, minor, patch = map(int, manifest['catalog_version'].split('.'))
-        manifest['catalog_version'] = f'{major}.{minor}.{patch + 1}'
-        if errors := validate(manifest, schema):
-            raise ValueError('\n'.join(errors))
+        finish_manifest(manifest, schema)
     core.atomic_json(path, manifest)
     return path
 

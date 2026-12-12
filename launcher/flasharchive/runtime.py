@@ -5,7 +5,6 @@ import os
 import re
 import stat
 import subprocess
-import tempfile
 import zipfile
 from pathlib import Path
 from uuid import uuid4
@@ -13,6 +12,7 @@ from uuid import uuid4
 from packaging.version import Version
 
 from . import core
+from .storage import staging_directory
 from .releases import engine_zip
 
 ENGINE_DIR = re.compile(rf'(v{core.VERSION_TAG}(?:-(?:alpha|beta|rc)\.?\d+)?)-[0-9a-f]{{12,64}}(?:-[0-9a-f]{{8}})?\Z')
@@ -150,8 +150,7 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
             if activate:
                 activate_engine(folder, root)
             return folder
-    with tempfile.TemporaryDirectory(dir=root) as work:
-        temp = Path(work)
+    with staging_directory(root) as temp:
         archive = temp / 'engine.zip'
         core.fetch_asset(asset, archive, core.MAX_ENGINE, progress, cancel)
         unpacked = temp / 'unpacked'

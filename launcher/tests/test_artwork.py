@@ -12,6 +12,7 @@ from unittest.mock import patch
 from PySide6.QtGui import QColor, QImage
 from PySide6.QtWidgets import QApplication
 
+from flasharchive.storage import staging_directory
 from flasharchive import artwork, collections, core, library_view, ui
 from test_collections import HTTPReply, TAG, approved, asset, release
 
@@ -34,9 +35,8 @@ class ArtworkTests(unittest.TestCase):
             cls.app = QApplication.instance() or QApplication([])
 
     def setUp(self):
-        directory = tempfile.TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        data = patch.object(core, 'DATA', Path(directory.name))
+        directory = self.enterContext(staging_directory(Path(tempfile.gettempdir())))
+        data = patch.object(core, 'DATA', directory)
         data.start()
         self.addCleanup(data.stop)
         self.png = fixture_png()

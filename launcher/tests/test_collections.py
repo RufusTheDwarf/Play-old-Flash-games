@@ -9,8 +9,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
+from flasharchive.storage import staging_directory
 from flasharchive import collections, core, library_view, releases
-from flasharchive.swf import inspect_swf
+from flasharchive.swf import inspect_swf, validate_movie
 
 ORIGINAL_SWF = bytes.fromhex('465753061200000008000001010040000000')
 SHA = hashlib.sha256(ORIGINAL_SWF).hexdigest()
@@ -48,11 +49,12 @@ class HTTPReply(io.BytesIO):
 
 class CollectionTests(unittest.TestCase):
     def setUp(self):
-        profile = tempfile.TemporaryDirectory()
-        self.addCleanup(profile.cleanup)
-        patch_data = patch.object(core, 'DATA', Path(profile.name))
+        profile = self.enterContext(staging_directory(Path(tempfile.gettempdir())))
+        patch_data = patch.object(core, 'DATA', profile)
         patch_data.start()
         self.addCleanup(patch_data.stop)
+        # Keep fixture versions independent of the latest bundled fallback.
+        core.atomic_json(profile / 'catalog/games.json', core.EMPTY)
 
     def catalog(self, *games):
         return {'schema_version': 2, 'catalog_version': '0.1.0', 'games': list(games)}
@@ -209,6 +211,10 @@ class CollectionTests(unittest.TestCase):
             file.write_bytes(data)
             core.swf_check(file)
             self.assertEqual(inspect_swf(file)['frame_rate'], 1.0)
+            self.assertEqual(validate_movie(file)['frame_rate'], 1.0)
+            file.write_bytes(data[:-3])
+            with self.assertRaises(ValueError):
+                validate_movie(file)
 
 
     def test_transient_github_failure_retries_and_no_asset_blocks_install(self):

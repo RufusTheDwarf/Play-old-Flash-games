@@ -2,6 +2,7 @@
 import io, json, tempfile, unittest, zipfile
 from pathlib import Path
 from unittest.mock import patch
+from flasharchive.storage import staging_directory
 from flasharchive import core, releases, runtime
 
 class Response(io.BytesIO):
@@ -9,8 +10,7 @@ class Response(io.BytesIO):
 
 class Tests(unittest.TestCase):
     def setUp(self):
-        self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
-    def tearDown(self):self.temp.cleanup()
+        self.root = self.enterContext(staging_directory(Path(tempfile.gettempdir())))
     def release(self,tag='v0.2.0',name='FlashArchive-Setup.exe',repo=core.REPO,pre=False):
         return {'tag_name':tag,'draft':False,'prerelease':pre,'assets':[{'name':name,'browser_download_url':f'https://github.com/{repo}/releases/download/{tag}/{name}','digest':'sha256:'+'a'*64,'size':42,'state':'uploaded'}]}
     def test_version(self):self.assertTrue(releases.is_newer('v0.10.0','0.9.0'));self.assertFalse(releases.is_newer('v0.9.0','0.10.0'))

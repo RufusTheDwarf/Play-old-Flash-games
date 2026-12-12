@@ -7,6 +7,7 @@ Desktop Edition 0.1.0 runs on Windows x64. The compact library uses Qt Widgets w
 | Main window and commands | launcher/flasharchive/ui.py |
 | Settings and Transfers views | launcher/flasharchive/widgets.py |
 | HTTP, verification, catalog and installed SWFs | launcher/flasharchive/core.py |
+| Temporary storage and Windows read-back | launcher/flasharchive/storage.py |
 | Shared catalog validation | launcher/flasharchive/catalog_rules.py |
 | JSON storage and settings recovery | launcher/flasharchive/state.py |
 | Release selection and Authenticode | launcher/flasharchive/releases.py |
@@ -21,7 +22,7 @@ Read [build and storage details](../launcher/BUILD_FR.md) and the [test report](
 
 ## Dynamic collections
 
-collections.py fetches games.json and indexes stable catalog-X.Y.Z releases. It paginates the separate assets endpoint for every collection. Only uploaded SWFs with signed-off metadata matching the exact HTTPS asset URL, SHA-256, size and optional asset ID are eligible through GitHub. Draft and prerelease collections are skipped. Existing authorized external HTTPS entries retain their prior download path.
+collections.py reads catalog/games.json from the GitHub Contents API on main and indexes stable catalog-X.Y.Z releases. It paginates the separate assets endpoint for every collection. Only uploaded SWFs with signed-off metadata matching the exact HTTPS asset URL, SHA-256, size and optional asset ID are eligible through GitHub. Draft and prerelease collections are skipped. Existing authorized external HTTPS entries retain their prior download path.
 
 A successful refresh writes one atomic snapshot in the user catalog directory. Conditional ETag requests reuse validated bodies. Rate limits, partial pagination and invalid responses leave the previous snapshot intact. Runtime and launcher update checks use their own conventions and continue to enforce trusted Authenticode for executable launcher updates.
 

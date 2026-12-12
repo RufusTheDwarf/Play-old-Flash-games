@@ -10,6 +10,7 @@ from pathlib import Path
 from threading import Event
 from unittest.mock import patch
 
+from flasharchive.storage import staging_directory
 from flasharchive import core, releases, runtime, state
 
 
@@ -20,9 +21,7 @@ class Reply(io.BytesIO):
 
 class DesktopCoreTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        self.root = self.enterContext(staging_directory(Path(tempfile.gettempdir())))
         data = patch.object(core, 'DATA', self.root)
         data.start()
         self.addCleanup(data.stop)
@@ -70,7 +69,8 @@ class DesktopCoreTests(unittest.TestCase):
         }
         with patch.object(core, 'request', return_value=Reply(swf)):
             core.install_game(game, collection_asset={
-                'id': 1, 'url': game['download_url'], 'sha256': game['sha256'], 'size': len(swf),
+                'id': 1, 'name': 'fixture.swf', 'tag': 'catalog-0.1.0',
+                'url': game['download_url'], 'sha256': game['sha256'], 'size': len(swf),
             })
         self.assertEqual(core.game_path(game['id']).read_bytes(), swf)
         self.assertEqual(core.library()[0]['title'], game['title'])

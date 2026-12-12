@@ -52,7 +52,7 @@ def validate(data, schema, *, structure=True) -> list[str]:
     urls = set()
     for game in data['games']:
         game_id = game['id']
-        if not ID.fullmatch(game_id):
+        if not ID.fullmatch(game_id) or not safe_filename(game_id):
             errors.append(f'Invalid game ID: {game_id!r}')
         if game_id in seen:
             errors.append(f'Duplicate game ID: {game_id}')

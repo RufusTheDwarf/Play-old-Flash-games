@@ -201,7 +201,11 @@ def download_state(payload, by_url, complete):
         return 'Awaiting verification', None
     if not asset:
         return 'Unavailable', None
-    if (asset.get('issue') or asset.get('size') != payload['size_bytes']
+    tag, name = collection_location(payload['download_url'])
+    if (asset.get('issue') or asset.get('url') != payload['download_url']
+            or type(asset.get('id')) is not int or asset['id'] <= 0
+            or asset.get('tag') != tag or asset.get('name') != name
+            or asset.get('size') != payload['size_bytes']
             or asset.get('sha256') != payload['sha256']
             or ('asset_id' in payload and payload['asset_id'] != asset['id'])):
         return 'File mismatch', asset

@@ -1,5 +1,11 @@
 # Flash Archive Desktop Edition / Build Windows
 
+## Accès aux jeux sur NTFS
+
+Lancer Flash Archive en session normale. Les SWF sont préparés à côté de leur destination, puis rouverts avant l'enregistrement du jeu. Si le processus possède un jeton élevé scindé, Windows vérifie aussi la lecture avec le jeton standard lié. Les caches, images et JSON sont écrits dans leurs dossiers de destination. L'extraction temporaire du moteur hérite des droits du dossier du profil. Voir le [signalement CPython 157876](https://github.com/python/cpython/issues/157876).
+
+Pour un ancien profil affecté, fermer le launcher. Depuis la racine, préparer un rapport en lecture seule avec `.\launcher\.venv\Scripts\python.exe scripts\repair_game_access.py .flash-archive-work\audit-ntfs.json`. Le dossier de rapport doit exister. La lecture des fichiers déjà verrouillés peut demander une intervention ponctuelle du mainteneur avec élévation sur le même compte. L'outil cible uniquement les SWF référencés par game.json qui ont la signature exacte de l'ancienne DACL et la taille et l'empreinte attendues. Il écarte les liens. Après examen et accord sur les fichiers concernés, choisir un autre nom de sauvegarde et ajouter `--expected N --apply` avec le nombre contrôlé. La sauvegarde privée des descripteurs précède l'ajout du droit de modification au seul SID de l'utilisateur. Vérifier ensuite les empreintes depuis une session normale. Cette intervention ponctuelle est indépendante du démarrage de l'application.
+
 Flash Archive Launcher 0.1.0 est créé et publié par Onlyrutsuu. Le code source original est sous GPL-3.0-or-later.
 
 ## Compiler et installer
@@ -30,7 +36,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ~~~
 
-Importer un SWF local avec **Import SWF...**, puis choisir **Play**. Le catalogue de secours contient zéro jeu approuvé. Les titres en révision restent dans catalog/review-queue.json. Le launcher démarrera avec la bibliothèque locale si GitHub ne répond pas.
+Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir **Orbit Scout** ou **Summit Sums**, puis **Download** et **Play**. Le manifeste de secours 0.1.1 contient les fiches des deux démos. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
 
 ## Artefacts et diagnostics
 

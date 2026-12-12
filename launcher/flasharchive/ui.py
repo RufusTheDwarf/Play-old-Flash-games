@@ -27,10 +27,10 @@ from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
 LOG = logging.getLogger(__name__)
-ALL, INSTALLED, FAVORITES, DOWNLOADS, SETTINGS, DISCOVERIES = range(6)
-SECTIONS = ('All Games', 'Installed Games', 'Favorites', 'Downloads', 'Settings', 'Discoveries')
-LIBRARY_SECTIONS = {ALL, INSTALLED, FAVORITES, DISCOVERIES}
-ICONS = ('library', 'disk', 'star', 'download', 'tools', 'library')
+ALL, INSTALLED, AVAILABLE, FAVORITES, IMPORTS, DISCOVERIES, DOWNLOADS, SETTINGS = range(8)
+SECTIONS = ('All Games', 'Installed', 'Available', 'Favorites', 'Local Imports', 'Discoveries', 'Downloads', 'Settings')
+LIBRARY_SECTIONS = {ALL, INSTALLED, AVAILABLE, FAVORITES, IMPORTS, DISCOVERIES}
+ICONS = ('library', 'disk', 'download', 'star', 'disk', 'library', 'download', 'tools')
 OPERATION_ERRORS = (OSError, ValueError, ValidationError, subprocess.SubprocessError)
 
 
@@ -136,7 +136,7 @@ class Window(QMainWindow):
         self.pages.addWidget(self.settings)
         self.nav.currentRowChanged.connect(self.navigate)
         self.make_menus()
-        self.network = label('Catalog offline · cached', 'statusText')
+        self.network = label('Catalog · connecting', 'statusText')
         self.count = label('', 'statusText')
         for widget in (self.count, self.network, label(f'v{VERSION}', 'statusText')):
             self.statusBar().addPermanentWidget(widget)
@@ -189,9 +189,7 @@ class Window(QMainWindow):
         self.sort_by.currentIndexChanged.connect(self.refresh)
         toolbar.addWidget(label('Sort by'))
         toolbar.addWidget(self.sort_by)
-        self.import_button = button('Import SWF...', self.import_local)
         self.sync_button = button('Refresh catalog', self.sync)
-        toolbar.addWidget(self.import_button)
         toolbar.addWidget(self.sync_button)
         layout.addLayout(toolbar)
 
@@ -288,7 +286,7 @@ class Window(QMainWindow):
         content.addStretch()
         scroll.setWidget(details)
         side.addWidget(scroll, 1)
-        self.game_update = button('Install updated build...', self.update_game)
+        self.game_update = button('Update', self.update_game)
         side.addWidget(self.game_update, alignment=Qt.AlignmentFlag.AlignHCenter)
         buttons = QHBoxLayout()
         buttons.setContentsMargins(8, 0, 8, 8)
@@ -302,7 +300,7 @@ class Window(QMainWindow):
 
     def make_menus(self):
         file_menu = self.menuBar().addMenu('&File')
-        file_menu.addAction('&Import SWF...', self.import_local, 'Ctrl+I')
+        self.import_action = file_menu.addAction('&Import SWF...', self.import_local, 'Ctrl+I')
         file_menu.addAction('Open local storage', self.open_storage)
         file_menu.addSeparator()
         file_menu.addAction('E&xit', self.close, 'Alt+F4')
@@ -312,7 +310,7 @@ class Window(QMainWindow):
         view.addSeparator()
         view.addAction('Focus search', self.focus_search, 'Ctrl+F')
         library = self.menuBar().addMenu('&Library')
-        library.addAction('Play / Install', self.play_or_install, 'Ctrl+Return')
+        library.addAction('Play / Download', self.play_or_install, 'Ctrl+Return')
         library.addAction('Toggle favorite', self.toggle_favorite)
         self.local_artwork_menu = library.addMenu('Set local artwork')
         for kind in artwork_pack.ROLES:
@@ -409,7 +407,8 @@ class Window(QMainWindow):
         else:
             if key == 'catalog':
                 self.artwork_online = False
-                self.network.setText('Catalog offline · cached')
+                self.network.setText('Catalog offline · cached' if self.remote.complete else 'Catalog offline')
+                self.selection()
             self.statusBar().showMessage(error or status, 15000)
             if status == 'Failed' and not job.quiet and not self.closing:
                 self.warn(error)
@@ -435,6 +434,7 @@ class Window(QMainWindow):
 
         if self.run_job('catalog', lambda _, cancel: collections.synchronize(cancel), done, quiet):
             self.network.setText('Catalog · connecting')
+            self.selection()
 
     def load_library(self):
         self.local = {game['id']: game for game in core.library()}
@@ -449,6 +449,10 @@ class Window(QMainWindow):
             entry = locally_saved.get(game['sha256'], {})
             for kind in artwork_pack.ROLES:
                 image = entry.get(kind)
+                # A private pack must not mask new public media. An explicit
+                # manual replacement is still a per-user preference.
+                if game.get('_builds') and isinstance(image, dict) and 'reuse_rights' in image:
+                    continue
                 if isinstance(image, dict) and image.get('local') is True and self.artwork_reference(image):
                     game['_local_' + kind] = image
             if game.get('origin') == 'local' and not game['_builds'] and entry.get('game_id'):
@@ -484,6 +488,7 @@ class Window(QMainWindow):
         rows = library_view.filtered_rows(
             entries, self.search.text(), category, self.sort_by.currentText(), self.values['favorites'],
             installed=section == INSTALLED, favorites=section == FAVORITES,
+            available=section == AVAILABLE, imports=section == IMPORTS,
         )
         self.rows = rows
         self.table.blockSignals(True)
@@ -522,8 +527,18 @@ class Window(QMainWindow):
             description = 'Try a different search or category.'
         elif self.nav.currentRow() == DISCOVERIES:
             description = 'Published files pending review or requiring a metadata check appear here.'
+        elif self.nav.currentRow() == IMPORTS:
+            description = 'Use File → Import SWF to add a personal copy.'
+        elif self.nav.currentRow() == FAVORITES:
+            description = 'Choose Favorite on a game to find it here.'
+        elif self.nav.currentRow() == INSTALLED:
+            description = 'Choose a game in Available and click Download.'
+        elif 'catalog' in self.jobs:
+            description = 'Checking GitHub for published games…'
+        elif not self.artwork_online:
+            description = 'No games cached here. Refresh the catalog when connected.'
         else:
-            description = 'Import a Flash game you have on this computer to start your library.'
+            description = 'No games available for download. Check Discoveries for files awaiting review.'
         self.description.setText(description)
         self.description.setVisible(bool(description))
         media = library_view.artwork(game) if game else []
@@ -744,7 +759,7 @@ class Window(QMainWindow):
         mutating = self.mutation_busy()
         playing = bool(game and game['id'] in self.processes)
         launching = 'launch' in self.jobs
-        self.import_button.setEnabled(not mutating and not self.closing)
+        self.import_action.setEnabled(not mutating and not self.closing)
         self.sync_button.setEnabled('catalog' not in self.jobs and not self.closing)
         self.favorite_button.setEnabled(bool(game and game['_aliases']) and not self.closing)
         favorite = game and library_view.is_favorite(game, self.values['favorites'])
@@ -754,7 +769,7 @@ class Window(QMainWindow):
             play_text = 'Running' if playing else 'Play'
             runnable = not launching and not playing
         else:
-            play_text = 'Install' if game and game['_remote'] else 'Unavailable'
+            play_text = 'Download' if game and game['_remote'] else 'Unavailable'
             runnable = bool(game and game['_remote']) and not mutating
         self.play_button.setText(play_text)
         self.play_button.setEnabled(runnable and not self.closing)
@@ -781,7 +796,7 @@ class Window(QMainWindow):
             self.save_setting('favorites', sorted(favorites))
 
     def import_local(self):
-        if not self.import_button.isEnabled():
+        if not self.import_action.isEnabled():
             return
         filename, _ = QFileDialog.getOpenFileName(self, 'Import a local Flash game', '', 'Flash movies (*.swf)')
         if filename:
@@ -790,7 +805,9 @@ class Window(QMainWindow):
     def import_path(self, filename):
         def done(game_id):
             self.load_library()
-            self.nav.setCurrentRow(INSTALLED)
+            self.search.clear()
+            self.category.setCurrentIndex(0)
+            self.nav.setCurrentRow(IMPORTS)
             for row, game in enumerate(self.rows):
                 if game_id in game['_aliases']:
                     self.table.selectRow(row)
@@ -832,12 +849,24 @@ class Window(QMainWindow):
             self.statusBar().showMessage('The catalog changed. Select the game again.', 5000)
             return
         entry = current['_remote']
+
+        def installed(_):
+            self.load_library()
+            if self.nav.currentRow() == DOWNLOADS:
+                self.search.clear()
+                self.category.setCurrentIndex(0)
+                self.nav.setCurrentRow(INSTALLED)
+                for row, item in enumerate(self.rows):
+                    if item['id'] == entry['id']:
+                        self.table.selectRow(row)
+                        break
+
         self.transfer(
             core.asset_filename(entry['download_url']), entry['size_bytes'],
             lambda progress, cancel: core.install_game(
                 entry, progress, cancel, collection_asset=current['_offer_asset'],
             ),
-            lambda _: self.load_library(),
+            installed,
         )
 
     def update_game(self):

@@ -1,10 +1,16 @@
 # Flash Archive / Reprise du launcher
 
+## Phase 04 / 12 décembre 2026
+
+La collection stable 0.1.1 est en ligne et le manifeste GitHub approuve Orbit Scout et Summit Sums. Le commit public 4d6e028 est limité à ce manifeste. Le reste de la phase 04 est local. La publication du launcher attend l'autorisation du mainteneur. Consulter le [rapport de recette](TEST_REPORT.md) et la [procédure par lots](../docs/RELEASES.md). Utiliser un profil NTFS vierge et un jeton Windows normal pour la prochaine recette. Les tests isolent leur catalogue de référence pour rester indépendants des versions publiées.
+
+Le correctif de droits se trouve dans storage.py et core.py. Ne pas déplacer un fichier à conserver depuis un TemporaryDirectory créé sous élévation. Ne pas réinitialiser les permissions du profil complet. L'outil de réparation ciblée fonctionne en lecture seule sauf demande explicite avec --apply.
+
 La Desktop Edition 0.1.0 a été compilée localement et a passé le parcours installation, mise à niveau et désinstallation sous Windows 11 x64. Lire [AGENTS.md](../AGENTS.md), le [guide Windows](BUILD_FR.md) et le [rapport de tests](TEST_REPORT.md) avant de reprendre.
 
 Le projet est publié par Onlyrutsuu et développé sous le nom RufusTheDwarf. Le launcher est en anglais. Le wizard est disponible en anglais et en français. L’AppId Inno Setup est stable. L’application et le moteur distribués sont installés par utilisateur. Les jeux et les sauvegardes résident dans un dossier distinct du profil Windows.
 
-Le dossier Ruffle historique reste dans le clone. Le build utilise le ZIP officiel Ruffle v0.8.0 épinglé et en conserve la licence. Le catalogue approuvé est vide. Le fichier review-queue.json décrit Bloons Tower Defense, dont les droits de redistribution sont encore à vérifier. Les tests utilisent la copie locale du mainteneur ou une fixture originale.
+Le dossier Ruffle historique reste dans le clone. Le build utilise le ZIP officiel Ruffle v0.8.0 épinglé et en conserve la licence. Le catalogue 0.1.1 approuve les deux jeux originaux de démonstration. Le fichier review-queue.json décrit Bloons Tower Defense, dont les droits de redistribution sont encore à vérifier. Les tests utilisent la copie locale du mainteneur ou une fixture originale.
 
 Les binaires actuels sont non signés. Avant une publication autorisée, faire la recette Windows 10 et multi-DPI, vérifier les notices et sources des composants livrés et préparer la première version signée. Inscrire la vraie empreinte éditeur pour déverrouiller la chaîne de téléchargement et de lancement des mises à jour du launcher. Recalculer les empreintes après signature.
 
@@ -18,4 +24,4 @@ Le build Windows produit ensemble le setup et le portable de la version 0.1.0. L
 
 Pour ajouter des images, lire [Packs privés](../docs/RELEASES.md#packs-privés), puis utiliser `scripts/prepare_artwork.py` et **Library → Import artwork pack…**. Continuer à employer `scripts/prepare_game.py` pour les jeux. La vérification visuelle d'une image reste indépendante de la preuve des droits de diffusion.
 
-Le [rapport actuel](TEST_REPORT.md#phase-03--12-décembre-2026) donne les résultats et limites. Les [notes anglaises](../docs/RELEASE-v0.1.0.md) et la [procédure de publication](../docs/RELEASES.md) sont préparées. Toute nouvelle compilation nécessite de réactualiser les sources jointes et leurs empreintes. L'autorisation de publication reste à obtenir.
+Le [rapport de phase 03](TEST_REPORT.md#phase-03--12-décembre-2026) donne les résultats et limites. Les [notes anglaises](../docs/RELEASE-v0.1.0.md) et la [procédure de publication](../docs/RELEASES.md) sont préparées. Toute nouvelle compilation nécessite de réactualiser les sources jointes et leurs empreintes. L'autorisation de publication reste à obtenir.

@@ -1,5 +1,31 @@
 # Flash Archive Desktop Edition 0.1.0 / Rapport de validation
 
+## Phase 04 / 12 décembre 2026
+
+### Distribution GitHub
+
+- [Collection publique 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) publiée après accord. Deux jeux originaux, deux miniatures, deux captures, générateur et licence. Les huit assets ont été retéléchargés et vérifiés par taille et SHA-256. Le [commit 4d6e028](https://github.com/RufusTheDwarf/Play-old-Flash-games/commit/4d6e028fe34859b3aa5f0a9b09ee037a2ccd2dc1) modifie uniquement le manifeste. Aucun binaire du launcher publié.
+- Le CDN de l'ancienne URL brute a temporairement renvoyé 0.1.0. La vérification de version a refusé la régression. Le nouveau client interroge le chemin `catalog/games.json` sur main via l'API Contents avec le média brut. L'ancien portable, qui embarquait un catalogue vide, a ensuite reçu les deux entrées sans recompilation.
+- Un premier profil vierge a installé les deux jeux par les actions Qt sur le réseau public. Vérification de quatre images avec leurs SHA-256, des favoris, du rafraîchissement manuel et du blocage du fichier tiers dans Discoveries. Aucun import privé. Chaque démo a été parcourue jusqu'à la victoire et au redémarrage sous Ruffle 0.8.0 lors de la préparation.
+
+### Recette de l'installateur
+
+1. Windows 11 x64, NTFS, jeton utilisateur non élevé, dossier de données neuf défini par LOCALAPPDATA. Aucun jeu, cache, réglage ni média privé. Aucune consultation d'une base Flashpoint. Assistant anglais lancé depuis le setup final. Les deux jeux et leurs miniatures sont apparus avant installation. La capture de gameplay et la description d'Orbit Scout ont été affichées.
+2. Téléchargement réel depuis GitHub Releases en cliquant sur **Download**. L'asset 871882698 mesure 168 912 octets. SHA-256 du fichier installé `22b75dd1189e92f79bb2d8bd5d8bb62308237ded2e7018d387d7876e89217d8d`. Lecture et empreinte vérifiées en session normale. Aucun fichier partiel.
+3. **Play** a ouvert Ruffle. Vérification des chemins et jetons non élevés des deux processus. Le jeu a atteint le deuxième niveau. Comparaison du rendu du titre et de ce niveau avec les deux PNG publiés.
+4. Fermeture puis réouverture du programme avec un proxy HTTP et HTTPS inaccessible pour ce processus. Les échecs réseau ont été journalisés. Le cache et l'empreinte du jeu sont restés intacts. Même parcours jusqu'au deuxième niveau. Le test simule la panne réseau au redémarrage, sans désactiver le réseau Windows. Le téléchargement initial utilisait les véritables serveurs GitHub.
+5. Réinstallation française, contrôle des écrans du wizard, comparaison des 239 fichiers installés au paquet et sonde de démarrage réussie. Désinstallation de la seule installation de recette. Les six fichiers de référence du profil, dont un témoin de sauvegarde, sont restés identiques.
+
+### Permissions et régression
+
+Avant correction, import et installation de test sous Python 3.14.11 élevé sur NTFS ont reproduit le refus d'accès depuis un processus Windows non élevé. Le fichier créé dans TemporaryDirectory avait une DACL protégée associée au propriétaire Administrateurs, au système et au groupe Administrateurs. Le déplacement conservait cette DACL. Les métadonnées écrites directement à côté du fichier final restaient lisibles. Le correctif crée les fichiers temporaires à côté de la destination, vérifie l'accès avant et après remplacement, et applique la même stratégie d'héritage à l'extraction de Ruffle. Les anciens fichiers témoins protégés sont refusés par le nouveau contrôle. Les deux parcours corrigés restent lisibles après élévation.
+
+### Tests et limites
+
+- Validateur du catalogue réussi avec deux entrées. 52 tests launcher et 14 tests dépôt réussis avec et sans élévation. Les tests utilisent des fichiers originaux ou simulés, en complément de la recette publique.
+- Les tests de régression couvrent le refus NTFS, la conservation d'une révision antérieure, l'annulation, l'intégrité des SWF et leurs balises de fin, les métadonnées de collection, le filtrage et les lots CSV incomplets.
+- Les jeux tiers et images privées restent hors des distributions. Le test reproduit un profil applicatif neuf sur le même compte Windows avec jeton standard. Aucun essai sur une autre machine, Windows 10 ou wizard natif à 150 % et 200 %. L'assistant et l'application 0.1.0 restent non signés. Le verrou Authenticode est conservé.
+
 ## Phase 03 / 12 décembre 2026
 
 Le build final utilise Windows 11 x64 26200, Python 3.14.11, PySide6 6.12.1, PyInstaller 6.22.3, Ruffle 0.8.0 et Inno Setup 6.7.4. La commande `powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause` a réussi. Le setup et le launcher sont non signés.

@@ -24,7 +24,8 @@ from packaging.version import Version
 
 from . import REPO, VERSION
 from .state import atomic_json, read_json
-from .swf import inspect_swf
+from .swf import inspect_swf, validate_movie
+from .storage import movie_file, verify_read_access
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 SOURCE_ROOT = ASSETS.parents[2]
@@ -38,7 +39,7 @@ HOSTS = {
 MAX_GAME = 128 * 1024**2
 MAX_ENGINE = 256 * 1024**2
 MAX_IMAGE = 4 * 1024**2
-CATALOG_URL = f'https://raw.githubusercontent.com/{REPO}/main/catalog/games.json'
+CATALOG_URL = f'https://api.github.com/repos/{REPO}/contents/catalog/games.json?ref=main'
 EMPTY = {'schema_version': 1, 'catalog_version': '0.1.0', 'games': []}
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
@@ -93,7 +94,8 @@ def request(url: str, hosts: set[str] = HOSTS, *, extra_headers=None):
     host = urlsplit(checked_url(url, hosts)).hostname
     headers = {'User-Agent': f'FlashArchive/{VERSION}'}
     if host == 'api.github.com':
-        headers['Accept'] = 'application/vnd.github+json'
+        headers['Accept'] = ('application/vnd.github.raw+json' if url == CATALOG_URL
+                             else 'application/vnd.github+json')
     headers.update(extra_headers or {})
     req = urllib.request.Request(url, headers=headers)
     return urllib.request.build_opener(Redirects(hosts)).open(req, timeout=12)
@@ -241,14 +243,27 @@ def library() -> list[dict]:
     return result
 
 
-def save_movie(temp: Path, game: dict) -> None:
+def save_movie(temp: Path, game: dict, cancel=None) -> None:
     old = game_path(game['id'])
     sha = game['sha256']
-    target = old if not old.exists() or digest(old) == sha else old.with_name(f'{sha}.swf')
+    changed = old.is_file() and digest(old) != sha
+    target = old.with_name(f'{sha}.swf') if changed or old.name != 'game.swf' else old
     if target.name != 'game.swf':
         game['movie'] = target.name
+    if temp.parent != target.parent or digest(temp) != sha or temp.stat().st_size != game['size_bytes']:
+        raise ValueError('Staged game changed or is outside the destination')
+    verify_read_access(temp)
+    check_cancel(cancel)
+    created = not target.exists()
     os.replace(temp, target)
-    atomic_json(target.parent / 'game.json', game)
+    try:
+        verify_read_access(target)
+        check_cancel(cancel)
+        atomic_json(target.parent / 'game.json', game)
+    except Exception:
+        if created:
+            target.unlink(missing_ok=True)
+        raise
 
 
 def fetch_asset(asset: dict, target: Path, limit: int, progress, cancel=None, *, attempts=3) -> None:
@@ -271,21 +286,17 @@ def install_game(game, progress=lambda n, t: None, cancel=None, *, collection_as
             state, _ = download_state(game, {collection_asset.get('url'): collection_asset}, True)
         if state != 'Available':
             raise ValueError('The published asset could not be matched to the approved game')
-    downloads = DATA / 'downloads'
-    downloads.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=downloads) as path:
-        temp = Path(path) / 'game.swf'
+    with movie_file(game_path(game['id']).parent) as temp:
         asset = {'url': game['download_url'], 'sha': game['sha256'], 'size': game['size_bytes']}
         fetch_asset(asset, temp, MAX_GAME, progress, cancel)
         swf_check(temp)
-        technical = inspect_swf(temp)
+        technical = validate_movie(temp, lambda: check_cancel(cancel))
         check_cancel(cancel)
-        game_path(game['id']).parent.mkdir(parents=True, exist_ok=True)
         installed_game = {**game, 'origin': 'catalog',
                           'technical': {**game.get('technical', {}), **technical}}
         if collection_asset:
             installed_game['collection_asset'] = collection_asset
-        save_movie(temp, installed_game)
+        save_movie(temp, installed_game, cancel=cancel)
 
 
 def import_game(source: Path) -> str:
@@ -294,10 +305,9 @@ def import_game(source: Path) -> str:
     game_id = 'local-' + sha
     dest = game_path(game_id)
     if dest.is_file() and digest(dest) == sha and (dest.parent / 'game.json').is_file():
+        verify_read_access(dest)
         return game_id
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=dest.parent) as path:
-        temp = Path(path) / 'game.swf'
+    with movie_file(dest.parent) as temp:
         shutil.copyfile(source, temp)
         if digest(temp) != sha:
             raise ValueError('Source changed during import')

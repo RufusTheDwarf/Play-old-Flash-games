@@ -70,6 +70,7 @@ def library_rows(snapshot, installed):
         needs_update = bool(local and eligible and eligible['sha256'] != lookup_sha)
         row.update(
             id=game_id, _local=local, _installed=bool(local),
+            _imported=any(item.get('origin') == 'local' for item in local_group),
             _aliases=tuple({game_id, *(item['id'] for item in local_group)}),
             _remote=eligible, _update=needs_update, _asset=current_asset, _offer_asset=online_asset,
             _status=('Update available' if needs_update else 'Installed') if local else release_state,
@@ -113,11 +114,16 @@ def is_favorite(game, favorites):
     return any(game_id in favorites for game_id in game['_aliases'])
 
 
-def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *, installed=False, favorites=False):
+def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *,
+                  installed=False, favorites=False, available=False, imports=False):
     terms = query.casefold().split()
     visible = []
     for game in rows:
         if installed and not game['_installed'] or favorites and not is_favorite(game, favorite_ids):
+            continue
+        if available and (game['_installed'] or not game.get('_remote')):
+            continue
+        if imports and not game.get('_imported'):
             continue
         tags = categories(game)
         if category and category not in tags:

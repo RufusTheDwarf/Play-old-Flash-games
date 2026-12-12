@@ -44,7 +44,7 @@ Flash games were once a part of everyday life on the Internet. A browser was all
 
 Flash Archive is a personal project created to preserve that experience and make classic browser games easier to access on modern computers, without installing Adobe Flash Player.
 
-Flash Archive Launcher is a free, open source Windows desktop application with a curated catalog and a personal library. Import local games, install approved entries individually, and play compatible titles through [Ruffle](https://ruffle.rs/).
+Flash Archive Launcher is a free, open source Windows desktop application with a curated catalog and a personal library. Browse games from GitHub, choose **Download** and play compatible titles through [Ruffle](https://ruffle.rs/).
 
 This project has no commercial purpose. There are no plans for advertising, subscriptions, paid access or monetization of third party games. The original developers remain at the heart of the project.
 
@@ -144,6 +144,8 @@ The earlier inventory identified each pair as byte-identical. Duplicate copies d
 
 ### Future catalog
 
+[Collection 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) includes **Orbit Scout** and **Summit Sums**. These two original mini-games have separate thumbnails and gameplay images. On a fresh installation, open **All Games** or **Available**, select a title, choose **Download**, then **Play**. No personal SWFs, Flashpoint installation or private artwork packs are needed.
+
 The collection will grow as games are identified, tested and reviewed. Jacksmith, Rogue Soul, and Fireboy & Watergirl remain candidates for investigation. The historical catalog-0.1.0 release includes Bloons Tower Defense, whose redistribution rights remain under review. The launcher excludes it from public downloads and supports importing a local copy. Commercial titles and other third party games are subject to their respective rights and distribution conditions.
 
 Each catalog entry is intended to document the game title, developer, original source, version, file size, SHA-256 checksum, rights status and compatibility with a specific Ruffle build.
@@ -194,7 +196,7 @@ flowchart TD
     J --> K[Play]
 ```
 
-GitHub will be the primary distribution infrastructure for the project's software and game files whose redistribution is permitted. Authorized external sources can complement the catalog. The catalog will not depend on the availability of a single archive for every game.
+GitHub is the primary distribution infrastructure for the project's software and game files whose redistribution is permitted. Authorized external sources can complement the catalog. The catalog will not depend on the availability of a single archive for every game.
 
 On Windows, local storage is under `%LOCALAPPDATA%\FlashArchive\`. Downloaded files, settings and local library data are stored outside the source repository.
 
@@ -207,7 +209,10 @@ The desktop interface takes inspiration from classic browser game menus and arca
 | All Games | Browse and filter the approved catalog and local collection |
 | Game details | View original credits, source, size and compatibility notes |
 | Downloads | Track size, progress, speed, errors and cancellations |
-| Installed Games and Favorites | Play, import and organize games |
+| Available | Download approved games verified against their release |
+| Installed | Play an installed game or choose Update for a new build |
+| Favorites | Find starred titles |
+| Local Imports | Browse personal SWFs added with File → Import SWF |
 | Settings | Configure the local player, storage and display preferences |
 | Discoveries | Inspect GitHub SWFs that are unreviewed, unlisted duplicates or inconsistent with the catalog |
 
@@ -237,12 +242,12 @@ Use **Library → Set local artwork** to replace either image. **Library → Imp
 
 An unsuccessful refresh leaves the previous library available. A confirmed asset removal disables fresh installations. Installed files and metadata remain usable offline. Multiple authorized builds share a stable game ID. A change to the selected catalog build offers an explicit update and keeps the existing file and saves.
 
-Maintainers can prepare structured metadata and a release checklist with scripts/prepare_game.py. See the [catalog format](catalog/README.md) and [release workflow](docs/RELEASES.md).
+Maintainers can use `scripts/prepare_game.py` for one game and `scripts/prepare_collection.py` for batches with a CSV worksheet. See the [catalog format](catalog/README.md) and [release workflow](docs/RELEASES.md).
 
 
 ### Windows 11 captures
 
-<img src="docs/screenshots/launcher.png" width="96%" alt="Flash Archive Launcher showing the local library and game information"/>
+<img src="docs/screenshots/launcher.png" width="96%" alt="Flash Archive Launcher showing the public library on a clean profile"/>
 
 <img src="docs/screenshots/discoveries.png" width="96%" alt="A discovered collection entry awaiting redistribution review"/>
 
@@ -259,17 +264,17 @@ Maintainers can prepare structured metadata and a release checklist with scripts
 
 </div>
 
-GitHub Releases will be used to publish versioned launcher builds and eligible game files separately from the Git history. This keeps the source repository easier to clone and lets the launcher download only what it needs.
+GitHub Releases hosts game files separately from the Git catalog. The launcher uses an independent release channel. This keeps the source repository easier to clone and lets the launcher download only what it needs.
 
 ### Proposed release organization
 
 | Tag example | Purpose | Planned assets |
 | :--- | :--- | :--- |
 | `v0.1.0` | First launcher version | `FlashArchive-Setup.exe`, `FlashArchive-Portable.zip`, source archives and `SHA256SUMS.txt` |
-| `catalog-0.1.0` | First game collection | Individually downloadable, authorized SWF files |
+| `catalog-0.1.1` | Published demo collection | Two original SWFs, four images, generator and license |
 | `test-0.0.1` | Infrastructure test | Non copyrighted test asset or an original test game |
 
-These are naming examples, not announcements of published releases. Launcher releases and catalog releases will follow separate version sequences. The actual game catalog will point to specific release assets rather than assuming the newest release contains every file.
+Launcher releases and catalog releases follow separate version sequences. The public catalog points to specific assets. The Windows launcher release is still pending.
 
 ### Download workflow
 
@@ -293,13 +298,13 @@ Build the launcher locally using the guide above, or use Ruffle directly as expl
 
 The source repository should be easy to clone and review. Large binary files do not need to become part of its commit history simply because they are distributed with an application. Release assets give the launcher stable, versioned file references while allowing users to download games individually.
 
-The catalog will reference specific published assets. New approved game entries can appear without a new application build. If the network is unavailable, the launcher should preserve the last valid catalog and continue to open compatible local games.
+The catalog references specific published assets. New approved game entries can appear without a new application build. If the network is unavailable, the launcher should preserve the last valid catalog and continue to open compatible local games.
 
 ### First distribution test
 
-Before publishing a game collection, the project will test the infrastructure using a generated test file. The preparation scripts generate a test asset, calculate its SHA-256 and compare it against the downloaded copy. This confirms the transport and integrity checks without depending on third party game files.
+A clean Windows installation retrieved collection 0.1.1 from GitHub, displayed remote images, downloaded Orbit Scout and played it with Ruffle without elevation. It reopened the game with the launcher network requests blocked.
 
-Read [GitHub Releases preparation](docs/RELEASES.md) for the step-by-step instructions. No release is claimed to have been published by this preparation update.
+Read [GitHub Releases preparation](docs/RELEASES.md) for the step-by-step instructions.
 
 <p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
@@ -499,7 +504,7 @@ requirements-dev.txt
 
 | File | Purpose |
 | :--- | :--- |
-| [Public catalog](catalog/games.json) | Approved downloadable entries; intentionally empty at preparation time |
+| [Public catalog](catalog/games.json) | Approved downloads and checksums for the live library |
 | [Review queue](catalog/review-queue.json) | Titles to investigate, not download instructions |
 | [Catalog schema](catalog/games.schema.json) | Structure of public entries |
 | [Installation guide](docs/INSTALLATION_FR.md) | French setup instructions |

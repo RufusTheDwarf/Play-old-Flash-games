@@ -2,6 +2,10 @@
 
 Pour installer la Desktop Edition, lancer le setup créé par [le build Windows](../launcher/BUILD_FR.md). La licence GPL, le dossier d’installation et le raccourci Bureau sont accessibles dans l’assistant. Le dossier du menu Démarrer contient le lanceur et son raccourci de désinstallation.
 
+## Premier téléchargement
+
+Au premier lancement, attendre la connexion au catalogue. Dans **Available**, sélectionner Orbit Scout ou Summit Sums, puis **Download**. Après contrôle du jeu, la vue **Installed** affiche **Play**. Les images se chargent automatiquement. Pour vérifier une nouvelle collection, choisir **Refresh catalog** ou F5. **Discoveries** affiche les fichiers encore en révision. **File → Import SWF…** et **Local Imports** concernent les copies personnelles.
+
 ## Archive du pack de préparation
 
 Ce ZIP est un patch de préparation, pas un clone complet du dépôt. Il n'inclut ni les anciens jeux, ni Ruffle, ni un launcher compilé. Il doit être extrait à la racine du dépôt existant. La licence actuelle et les dossiers `Ruffle/` et `games/` sont à conserver pendant l'audit, sans republication automatique des fichiers tiers.
@@ -34,4 +38,4 @@ git push
 
 6. Suis [RELEASES.md](RELEASES.md) pour la première release de test.
 
-Le pack ne modifie pas le fichier LICENSE existant. Il ne retire pas les SWF déjà suivis dans Git. Le catalogue public commence vide car aucune autorisation de redistribution et aucun test de compatibilité complet n'ont été établis pour les jeux de la file d'attente.
+Le pack ne modifie pas le fichier LICENSE existant. Il ne retire pas les SWF déjà suivis dans Git. Le catalogue public contient les deux démos originales de la collection 0.1.1. Les jeux tiers en attente restent exclus.

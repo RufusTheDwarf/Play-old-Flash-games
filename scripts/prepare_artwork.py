@@ -14,6 +14,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'launcher'))
 from flasharchive import artwork, artwork_pack, core
 
 
+def reviewed_image(path, name, image):
+    with path.open('rb') as stream:
+        data = stream.read(core.MAX_IMAGE + 1)
+    width, height = artwork.validate_bytes(data, name)
+    calculated = dict(width=width, height=height, size_bytes=len(data),
+                      sha256=hashlib.sha256(data).hexdigest())
+    if any(image.get(k, v) != v for k, v in calculated.items()):
+        raise ValueError(f'Reviewed image changed: {name}')
+    image.update(calculated)
+    return data
+
+
 def prepare(manifest_path: Path, target: Path):
     manifest = json.loads(manifest_path.read_text('utf-8'))
     if manifest['schema_version'] != 1:
@@ -38,14 +50,7 @@ def prepare(manifest_path: Path, target: Path):
                     path = (root / name).resolve()
                     if not path.is_relative_to(root):
                         raise ValueError('Image outside pack directory')
-                    with path.open('rb') as stream:
-                        data = stream.read(core.MAX_IMAGE + 1)
-                    width, height = artwork.validate_bytes(data, name)
-                    calculated = dict(width=width, height=height, size_bytes=len(data),
-                                      sha256=hashlib.sha256(data).hexdigest())
-                    if any(image.get(k, v) != v for k, v in calculated.items()):
-                        raise ValueError(f'Reviewed image changed: {name}')
-                    image.update(calculated)
+                    data = reviewed_image(path, name, image)
                     archive.writestr(zipfile.ZipInfo(name), data)
                 artwork_pack.validate_game(game)
             archive.writestr(zipfile.ZipInfo(artwork_pack.MANIFEST),

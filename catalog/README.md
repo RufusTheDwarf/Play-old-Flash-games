@@ -1,6 +1,6 @@
 # Catalog
 
-`games.json` is the machine-readable public download catalog. It starts empty intentionally. `review-queue.json` contains game suggestions, not approved downloads. `games.schema.json` defines version 1 of the public format. Only include entries with documented redistribution authorization and a recorded local compatibility test.
+`games.json` is the machine-readable public download catalog. Collection 0.1.1 includes Orbit Scout and Summit Sums. `review-queue.json` contains game suggestions, not approved downloads. `games.schema.json` validates versions 1 and 2 of the public format. Only include entries with documented redistribution authorization and a recorded local compatibility test.
 
 Run `python scripts/validate_catalog.py` from the root after edits. The validator checks structure, duplicate IDs and URL consistency. It does not verify legal permission, network availability or actual game compatibility.
 
