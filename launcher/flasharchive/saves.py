@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from . import core
+from .storage import staging_directory
 
 MAX_FILES = 4096
 MAX_FILE = 64 * 1024**2
@@ -59,7 +60,7 @@ def safe_relative(name):
     return PurePosixPath(*parts)
 
 
-def files(root):
+def files(root, *, strict=False):
     """Enumerate regular SOL files only; never follow links or reparse points."""
     if not root.exists():
         return []
@@ -77,6 +78,8 @@ def files(root):
             if linked(path) or not path.is_file():
                 raise ValueError('Unsafe save file')
             if path.suffix.lower() != '.sol':
+                if strict:
+                    raise ValueError('Unexpected file in save directory; move it to a safe location first')
                 continue
             relative = safe_relative(path.relative_to(root).as_posix())
             size = path.stat().st_size
@@ -102,12 +105,32 @@ def copy_missing(source, target):
             raise
 
 
+def recover(game_id):
+    """Restore a directory left by an interrupted replacement, if unambiguous."""
+    root = game_root(game_id)
+    if not root.exists():
+        return
+    if linked(root):
+        raise ValueError('Unsafe save directory')
+    dest = directory(game_id)
+    if dest.exists():
+        if linked(dest) or not dest.is_dir():
+            raise ValueError('Unsafe save directory')
+        return
+    previous = list(root.glob('.previous-*'))
+    if previous:
+        if len(previous) != 1 or linked(previous[0]) or not previous[0].is_dir():
+            raise ValueError('Interrupted save replacement requires manual recovery')
+        os.replace(previous[0], dest)
+
+
 def prepare(game_id, movie, *, aliases=()):
     """Keep an immutable save URL across game revisions and profile paths.
 
     Copy identifiable old saves once, without touching the shared legacy store.
     Legacy keys scoped above the game directory cannot safely be attributed.
     """
+    recover(game_id)
     root = game_root(game_id)
     dest = directory(game_id)
     root.mkdir(parents=True, exist_ok=True)
@@ -157,6 +180,7 @@ def prepare(game_id, movie, *, aliases=()):
 
 def export_backup(game_id, target):
     """Write a portable backup, atomically replacing the chosen output file."""
+    recover(game_id)
     source = directory(game_id)
     entries = files(source)
     if not entries:
@@ -180,7 +204,8 @@ def export_backup(game_id, target):
 
 
 def backup_current(game_id):
-    if not files(directory(game_id)):
+    recover(game_id)
+    if not files(directory(game_id), strict=True):
         return None
     target = core.DATA / 'saves' / 'backups' / game_id / (uuid4().hex + '.zip')
     export_backup(game_id, target)
@@ -188,6 +213,8 @@ def backup_current(game_id):
 
 
 def extract_backup(game_id, source, target):
+    if Path(source).stat().st_size > MAX_TOTAL + 8 * 1024**2:
+        raise ValueError('Save backup exceeds size limit')
     with zipfile.ZipFile(source) as archive:
         members = archive.infolist()
         if len(members) > MAX_FILES + 1:
@@ -200,6 +227,7 @@ def extract_backup(game_id, source, target):
             raise ValueError('Backup belongs to another game or unsupported format')
         total = 0
         seen = set()
+        spellings = {}
         for entry in members:
             if entry is manifest[0]:
                 continue
@@ -213,6 +241,12 @@ def extract_backup(game_id, source, target):
             if key in seen or entry.file_size > MAX_FILE:
                 raise ValueError('Duplicate or oversized backup member')
             seen.add(key)
+            for index in range(1, len(relative.parts) + 1):
+                spelling = '/'.join(relative.parts[:index])
+                folder = index < len(relative.parts)
+                previous = spellings.setdefault(spelling.casefold(), (spelling, folder))
+                if previous != (spelling, folder):
+                    raise ValueError('Conflicting backup paths')
             total += entry.file_size
             if total > MAX_TOTAL:
                 raise ValueError('Backup exceeds size limit')
@@ -245,14 +279,18 @@ def replace_data(game_id, stage):
 
 
 def import_backup(game_id, source):
+    recover(game_id)
     root = game_root(game_id)
     root.mkdir(parents=True, exist_ok=True)
     if linked(root):
         raise ValueError('Unsafe save directory')
-    with tempfile.TemporaryDirectory(dir=root, prefix='.restore-') as temp:
-        stage = Path(temp) / 'data'
+    with staging_directory(root) as temp:
+        stage = temp / 'data'
         stage.mkdir()
-        count = extract_backup(game_id, source, stage)
+        try:
+            count = extract_backup(game_id, source, stage)
+        except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as exc:
+            raise ValueError('Invalid or unsupported save backup') from exc
         backup = backup_current(game_id)
         # Do not resurrect old legacy data following an explicit restore.
         core.atomic_json(root / 'legacy-migrated.json', {'format': FORMAT})
@@ -261,13 +299,14 @@ def import_backup(game_id, source):
 
 
 def reset(game_id):
+    recover(game_id)
     root = game_root(game_id)
     root.mkdir(parents=True, exist_ok=True)
     if linked(root):
         raise ValueError('Unsafe save directory')
     backup = backup_current(game_id)
-    with tempfile.TemporaryDirectory(dir=root, prefix='.reset-') as temp:
-        stage = Path(temp) / 'data'
+    with staging_directory(root) as temp:
+        stage = temp / 'data'
         stage.mkdir()
         core.atomic_json(root / 'legacy-migrated.json', {'format': FORMAT})
         replace_data(game_id, stage)
