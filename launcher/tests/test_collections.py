@@ -62,6 +62,7 @@ class CollectionTests(unittest.TestCase):
     def fixture_pages(self):
         return {
             core.CATALOG_URL: self.catalog(approved()),
+            core.REVIEW_URL: {'games': []},
             f'{collections.API}?per_page=100&page=1': [release(TAG, 17)],
             f'{collections.API}/17/assets?per_page=100&page=1': [asset()],
         }
