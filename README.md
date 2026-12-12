@@ -51,6 +51,10 @@ This project has no commercial purpose. There are no plans for advertising, subs
 > [!NOTE]
 > Desktop Edition 0.1.0 can be built locally. The original manual archive and its bundled Ruffle files are preserved as part of the project history. The launcher uses its own pinned upstream Ruffle release.
 
+### Save States / Phase 06
+
+The [Save States experiment](experiments/save_states/README.md) investigates runtime snapshots for Flash games without native saving. This branch includes an experimental file format, an original AVM1 regression fixture and an engine implementation plan. Ruffle capture and restoration are not available yet. The standard launcher remains unchanged.
+
 ### The Flash era
 
 Flash made it possible for independent creators to publish interactive experiences directly in a browser. Small games could spread across portals and communities without requiring a conventional installation. Racing, strategy, puzzle, platform and tower defense games were only a few examples of the variety of projects that emerged during this period.
