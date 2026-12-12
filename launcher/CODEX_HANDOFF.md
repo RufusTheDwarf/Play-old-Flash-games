@@ -1,5 +1,9 @@
 # Flash Archive / Reprise du launcher
 
+## Phase 05 / branche de développement
+
+Le module saves.py isole les SharedObjects par jeu et gère leur migration, export, import et réinitialisation avec copie de récupération. Voir [les critères de recette](../docs/SAVES.md). Les tests synthétiques ne remplacent pas une recette Ruffle et Windows. Ne pas publier sans validation et autorisation.
+
 ## Phase 04 / 12 décembre 2026
 
 La collection stable 0.1.1 est en ligne et le manifeste GitHub approuve Orbit Scout et Summit Sums. Le commit public 4d6e028 est limité à ce manifeste. Le reste de la phase 04 est local. La publication du launcher attend l'autorisation du mainteneur. Consulter le [rapport de recette](TEST_REPORT.md) et la [procédure par lots](../docs/RELEASES.md). Utiliser un profil NTFS vierge et un jeton Windows normal pour la prochaine recette. Les tests isolent leur catalogue de référence pour rester indépendants des versions publiées.
