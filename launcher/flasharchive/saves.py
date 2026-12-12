@@ -102,7 +102,7 @@ def copy_missing(source, target):
             raise
 
 
-def prepare(game_id, movie):
+def prepare(game_id, movie, *, aliases=()):
     """Keep an immutable save URL across game revisions and profile paths.
 
     Copy identifiable old saves once, without touching the shared legacy store.
@@ -132,6 +132,21 @@ def prepare(game_id, movie):
                 if relative.parts[0].lower().endswith('.swf'):
                     continue
                 target = canonical.parent / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if not target.exists():
+                    with target.open('xb') as stream, path.open('rb') as original:
+                        shutil.copyfileobj(original, stream)
+        # A local import may subsequently be recognized in the public catalog.
+        # Its isolated saves are copied, never removed, under the logical ID.
+        for alias in aliases:
+            if alias == game_id:
+                continue
+            alias_prefix = key_path(movie_url(alias)).parent
+            new_prefix = key_path(movie_url(game_id)).parent
+            for relative, path in files(directory(alias)):
+                if relative.is_relative_to(alias_prefix):
+                    relative = new_prefix / relative.relative_to(alias_prefix)
+                target = dest / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if not target.exists():
                     with target.open('xb') as stream, path.open('rb') as original:
