@@ -29,3 +29,7 @@ A successful refresh writes one atomic snapshot in the user catalog directory. C
 library_view.py groups installed files and approved entries under stable IDs, including imports with matching hashes. Discovery rows identify unknown releases, copies and mismatches. The UI keeps its compact layout, adds sorting and puts secondary metadata in the More details dialog. An update changes the selected SWF only after confirmation and verification. The previous SWF and save files stay on disk. The content may derive its own save key from the SWF path.
 
 Official behavior for conditional requests and asset fields is documented by [GitHub REST API guidance](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) and [Release assets](https://docs.github.com/en/rest/releases/assets).
+
+## Collection independence
+
+See [Phase 04.1](CATALOG_SYNC.md) for clean-profile behavior and acceptance tests. The packaged launcher does not embed a game or review manifest.

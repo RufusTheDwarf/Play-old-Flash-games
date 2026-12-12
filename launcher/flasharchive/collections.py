@@ -24,6 +24,7 @@ class LibrarySnapshot:
     assets: list[dict] = field(default_factory=list)
     pages: dict = field(default_factory=dict)
     complete: bool = False
+    review: list[dict] = field(default_factory=list)
 
 
 def conditional_json(url, old_pages, pages, cancel=None):
@@ -165,7 +166,7 @@ def cached_snapshot() -> LibrarySnapshot:
                 for asset in assets
             ):
                 raise ValueError('Invalid discovery snapshot')
-            return LibrarySnapshot(catalog, assets, pages, complete=True)
+            return LibrarySnapshot(catalog, assets, pages, complete=True, review=validate_review(data.get('review', [])))
         except (KeyError, ValueError, ValidationError):
             LOG.warning('Ignoring invalid library snapshot')
     return LibrarySnapshot(core.cached_catalog())
@@ -181,6 +182,10 @@ def synchronize(cancel=None) -> LibrarySnapshot:
     catalog = core.validate_catalog(fetch(core.CATALOG_URL))
     if Version(catalog['catalog_version']) < Version(previous.catalog['catalog_version']):
         raise ValueError('Catalog version is older than the cached version')
+    review_data = fetch(core.REVIEW_URL)
+    if not isinstance(review_data, dict) or 'games' not in review_data:
+        raise ValueError('Invalid remote review queue')
+    review = validate_review(review_data['games'])
     assets = discover(fetch)
     core.check_cancel(cancel)
     core.atomic_json(snapshot_path(), {
@@ -188,8 +193,9 @@ def synchronize(cancel=None) -> LibrarySnapshot:
         'catalog': catalog,
         'assets': assets,
         'pages': pages,
+        'review': review,
     })
-    return LibrarySnapshot(catalog, assets, pages, complete=True)
+    return LibrarySnapshot(catalog, assets, pages, complete=True, review=review)
 
 
 def download_state(payload, by_url, complete):
@@ -212,6 +218,16 @@ def download_state(payload, by_url, complete):
     return 'Available', asset
 
 
+def validate_review(records):
+    if not isinstance(records, list) or not all(
+        isinstance(record, dict) and isinstance(record.get('title'), str)
+        and core.SHA.fullmatch(str(record.get('sha256', '')))
+        and record.get('download_enabled') is False
+        for record in records
+    ):
+        raise ValueError('Invalid descriptive review records')
+    return records
+
+
 def review_records():
-    data = core.read_json(core.catalog_assets() / 'review-queue.json', {})
-    return data.get('games', []) if isinstance(data, dict) and isinstance(data.get('games'), list) else []
+    return cached_snapshot().review

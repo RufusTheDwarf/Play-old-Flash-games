@@ -40,6 +40,7 @@ MAX_GAME = 128 * 1024**2
 MAX_ENGINE = 256 * 1024**2
 MAX_IMAGE = 4 * 1024**2
 CATALOG_URL = f'https://api.github.com/repos/{REPO}/contents/catalog/games.json?ref=main'
+REVIEW_URL = f'https://api.github.com/repos/{REPO}/contents/catalog/review-queue.json?ref=main'
 EMPTY = {'schema_version': 1, 'catalog_version': '0.1.0', 'games': []}
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
@@ -94,7 +95,7 @@ def request(url: str, hosts: set[str] = HOSTS, *, extra_headers=None):
     host = urlsplit(checked_url(url, hosts)).hostname
     headers = {'User-Agent': f'FlashArchive/{VERSION}'}
     if host == 'api.github.com':
-        headers['Accept'] = ('application/vnd.github.raw+json' if url == CATALOG_URL
+        headers['Accept'] = ('application/vnd.github.raw+json' if url in (CATALOG_URL, REVIEW_URL)
                              else 'application/vnd.github+json')
     headers.update(extra_headers or {})
     req = urllib.request.Request(url, headers=headers)
@@ -198,7 +199,10 @@ def sync_catalog():
 
 
 def cached_catalog():
-    for path in (DATA / 'catalog' / 'games.json', DATA / 'catalog.json', catalog_assets() / 'games.json'):
+    paths = [DATA / 'catalog' / 'games.json', DATA / 'catalog.json']
+    if not getattr(sys, 'frozen', False):
+        paths.append(catalog_assets() / 'games.json')  # Developer checkout only.
+    for path in paths:
         candidate = read_json(path, None)
         if candidate is not None:
             try:

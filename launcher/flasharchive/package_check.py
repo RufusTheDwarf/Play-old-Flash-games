@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Exercise the actual frozen interpreter, Qt backend, embedded catalog and player."""
+"""Exercise the actual frozen interpreter, Qt backend, catalog schema and player."""
 
 import json
 from pathlib import Path
@@ -24,8 +24,9 @@ def check_package(report_path: Path) -> int:
         icon = QIcon(str(core.ASSETS / 'flasharchive.ico'))
         if icon.pixmap(16, 16).isNull():
             raise ValueError('Windows application icon does not load')
-        catalog = core.catalog_assets() / 'games.json'
-        core.validate_catalog(json.loads(catalog.read_text(encoding='utf-8')))
+        core.validate_catalog(core.EMPTY)
+        if any((core.ASSETS / name).exists() for name in ('games.json', 'review-queue.json')):
+            raise ValueError('Package must not contain a static collection manifest')
         engine = core.BASE / 'runtime'
         tag = runtime.engine_info(engine, verify=True)
         if not tag:
