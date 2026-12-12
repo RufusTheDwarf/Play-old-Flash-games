@@ -13,6 +13,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from pathlib import Path
 from threading import Event
 from urllib.parse import unquote, urlsplit
@@ -310,7 +311,7 @@ def import_game(source: Path) -> str:
             pass
         if sha == '49c80e71958818cdd9c9066c2ac137b59a3add090193d4829c36f0b86b99b26e':
             game.update(title='Bloons Tower Defense', creator='Ninja Kiwi', year=2007,
-                        category='Tower Defense', offline='confirmed',
+                        category='Tower Defense', collection='catalog-0.1.0', offline='confirmed',
                         compatibility={'status': 'playable', 'notes': 'Tested by the maintainer.'})
         save_movie(temp, game)
     return game_id
@@ -345,17 +346,44 @@ def local_artwork_path() -> Path:
 
 
 def local_artworks() -> dict:
-    records = read_json(local_artwork_path() / 'games.json', {})
-    return records if isinstance(records, dict) else {}
+    """A pre-role image was a cover. Keep its blob and expose it as a thumbnail."""
+    path = local_artwork_path() / 'games.json'
+    try:
+        records = json.loads(path.read_text('utf-8'))
+    except FileNotFoundError:
+        return {}
+    if not isinstance(records, dict) or not all(isinstance(entry, dict) for entry in records.values()):
+        raise ValueError('Unreadable local artwork index')
+    return {sha: {'thumbnail': entry} if entry.get('local') is True else entry
+            for sha, entry in records.items()}
 
 
-def save_local_artwork(game_sha: str, content: bytes) -> dict:
-    """Store a local image under the movie digest without editing catalog metadata."""
-    if not SHA.fullmatch(game_sha) or not 0 < len(content) <= MAX_IMAGE:
-        raise ValueError('Invalid game identifier or artwork size')
-    sha = hashlib.sha256(content).hexdigest()
+@contextmanager
+def edit_local_artworks():
+    from PySide6.QtCore import QLockFile
+
     directory = local_artwork_path()
     directory.mkdir(parents=True, exist_ok=True)
+    lock = QLockFile(str(directory / 'index.lock'))
+    if not lock.tryLock(5000):
+        raise OSError('Local artwork is being updated. Try again.')
+    try:
+        records = local_artworks()
+        before = json.dumps(records, sort_keys=True)
+        yield records
+        if json.dumps(records, sort_keys=True) != before:
+            atomic_json(directory / 'games.json', records)
+    finally:
+        lock.unlock()
+
+
+def store_image(content: bytes) -> dict:
+    sha = hashlib.sha256(content).hexdigest()
+    directory = local_artwork_path()
+    target = directory / f'{sha}.image'
+    image = {'sha256': sha, 'size_bytes': len(content), 'local': True}
+    if target.is_file() and target.stat().st_size == len(content) and digest(target) == sha:
+        return image
     with tempfile.NamedTemporaryFile(dir=directory, delete=False) as temp:
         source = Path(temp.name)
         try:
@@ -365,13 +393,18 @@ def save_local_artwork(game_sha: str, content: bytes) -> dict:
             source.unlink(missing_ok=True)
             raise
     try:
-        os.replace(source, directory / f'{sha}.image')
+        os.replace(source, target)
     finally:
         source.unlink(missing_ok=True)
-    image = {'sha256': sha, 'size_bytes': len(content), 'local': True}
-    records = local_artworks()
-    records[game_sha] = image
-    atomic_json(directory / 'games.json', records)
+    return image
+
+
+def save_local_artwork(game_sha: str, content: bytes, kind='thumbnail') -> dict:
+    if not SHA.fullmatch(game_sha) or kind not in ('thumbnail', 'gameplay') or not 0 < len(content) <= MAX_IMAGE:
+        raise ValueError('Invalid game identifier, image role or artwork size')
+    with edit_local_artworks() as records:
+        image = store_image(content)
+        records.setdefault(game_sha, {})[kind] = image
     return image
 
 

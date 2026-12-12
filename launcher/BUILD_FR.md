@@ -40,7 +40,7 @@ Importer un SWF local avec **Import SWF...**, puis choisir **Play**. Le catalogu
 | FlashArchive-Setup.exe | Assistant anglais ou français avec raccourci Bureau facultatif pour une installation manuelle. |
 | SHA256SUMS.txt | Empreintes des artefacts produits par le build courant. |
 | BUILD_REPORT.txt | Environnement, versions, moteur, statut Authenticode et chemin de l’installation vérifiée. |
-| FlashArchive-Portable.zip | Sortie complète en mode -SkipInstaller. |
+| FlashArchive-Portable.zip | Archive complète du même dossier vérifié que le setup, produite à chaque build. |
 
 PyInstaller conserve ses fichiers intermédiaires dans launcher/.build-cache/pyinstaller. Un ancien EXE de travail dans launcher/build ne contient pas les DLL Python. Exécuter Flash Archive depuis le menu Démarrer ou garder ensemble tous les fichiers d’un paquet assemblé.
 
@@ -79,3 +79,7 @@ powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
 Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le catalogue de secours et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
 
 À l’ouverture, le launcher actualise les métadonnées de GitHub. Une panne de réseau conserve la bibliothèque et sa dernière image de synchronisation. Les nouveaux jeux approuvés apparaissent sans recompilation dès que le catalogue et les assets correspondants sont publiés.
+
+## Images privées
+
+Choisir **Library → Import artwork pack…** et ouvrir le ZIP révisé. Le pack peut être importé avant ou après les jeux. **File → Import SWF…** copie le jeu dans la bibliothèque personnelle. Son SHA-256 détermine les images affichées. **Library → Set local artwork** permet de remplacer la miniature ou la capture séparément. Le rapport détaillé du dernier import réussi se trouve dans `%LOCALAPPDATA%\FlashArchive\catalog\local-artwork\import-report.json`. La procédure de préparation et le format sont décrits dans le [guide de collection](../docs/RELEASES.md).

@@ -11,3 +11,24 @@ dist/
 
 # Local game downloads
 *.swf
+/FlashArchive-Image-Pack-Builder/
+/FlashArchive-Image-Pack-Builder.zip
+/FlashArchive-Artwork-*.zip
+/catalog/images/
+*.sqlite-wal
+*.sqlite-shm
+flashpoint.sqlite
+*.sol
+.env
+/.env.*
+*.log
+*.image
+*.pfx
+*.p12
+*.key
+/settings.json
+/saves/
+/downloads/
+/catalog/local-artwork/
+/catalog/library.json
+/FlashArchive/

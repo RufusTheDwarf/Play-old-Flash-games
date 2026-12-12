@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, collections, core, library_view, releases, runtime
+from . import artwork, artwork_pack, collections, core, library_view, releases, runtime
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
@@ -84,6 +84,7 @@ class Window(QMainWindow):
         self.artwork_cache = OrderedDict()
         self.artwork_misses = set()
         self.artwork_retry = None
+        self.pending_artwork = None
         self.artwork_online = False
         self.placeholder = QPixmap(str(core.ASSETS / 'logo.png'))
         self.placeholder_icon = artwork.icon(self.placeholder)
@@ -247,7 +248,6 @@ class Window(QMainWindow):
         content.addWidget(self.game_title)
         self.description = label()
         self.description.setWordWrap(True)
-        content.addWidget(self.description)
         self.preview = label('', 'preview')
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview.setMinimumHeight(70)
@@ -263,10 +263,11 @@ class Window(QMainWindow):
         preview_controls.addWidget(self.preview_button)
         preview_controls.addStretch()
         content.addLayout(preview_controls)
+        content.addWidget(self.description)
         self.game_form = QFormLayout()
         self.game_form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
         self.game_fields = {}
-        for field in ('Developer', 'Release year', 'Category', 'Status', 'Ruffle', 'Offline', 'Size', 'Collection', 'Source', 'SHA-256'):
+        for field in ('Developer', 'Publisher', 'Release year', 'Category', 'Status', 'Ruffle', 'Offline', 'Size', 'Collection', 'Source', 'SHA-256'):
             if field in ('SHA-256', 'Source'):
                 value = QPlainTextEdit()
                 value.setReadOnly(True)
@@ -313,7 +314,10 @@ class Window(QMainWindow):
         library = self.menuBar().addMenu('&Library')
         library.addAction('Play / Install', self.play_or_install, 'Ctrl+Return')
         library.addAction('Toggle favorite', self.toggle_favorite)
-        self.local_artwork_action = library.addAction('Set local artwork...', self.set_local_artwork)
+        self.local_artwork_menu = library.addMenu('Set local artwork')
+        for kind in artwork_pack.ROLES:
+            self.local_artwork_menu.addAction(kind.capitalize() + '...', partial(self.set_local_artwork, kind))
+        self.pack_action = library.addAction('Import artwork pack...', self.import_artwork_pack)
         library.addAction('Uninstall game...', self.remove_game)
         library.addSeparator()
         library.addAction('Refresh catalog', self.sync, 'F5')
@@ -398,7 +402,10 @@ class Window(QMainWindow):
         if status == 'Complete':
             job.done(result)
         elif key == 'artwork':
-            job.done(None)
+            if status == 'Cancelled':
+                self.schedule_artwork()
+            else:
+                job.done(None)
         else:
             if key == 'catalog':
                 self.artwork_online = False
@@ -433,11 +440,29 @@ class Window(QMainWindow):
         self.local = {game['id']: game for game in core.library()}
         self.library_entries = library_view.library_rows(self.remote, self.local.values())
         self.discoveries = library_view.discovery_rows(self.remote, self.review)
-        locally_saved = core.local_artworks()
+        try:
+            locally_saved = core.local_artworks()
+        except (ValueError, OSError):
+            locally_saved = {}
+            self.statusBar().showMessage('Local artwork index is unreadable. Games remain available.', 15000)
         for game in (*self.library_entries, *self.discoveries):
-            image = locally_saved.get(game['sha256'])
-            if isinstance(image, dict) and image.get('local') is True and self.artwork_reference(image):
-                game['_local_artwork'] = image
+            entry = locally_saved.get(game['sha256'], {})
+            for kind in artwork_pack.ROLES:
+                image = entry.get(kind)
+                if isinstance(image, dict) and image.get('local') is True and self.artwork_reference(image):
+                    game['_local_' + kind] = image
+            if game.get('origin') == 'local' and not game['_builds'] and entry.get('game_id'):
+                details = entry.get('details', {})
+                try:
+                    artwork_pack.validate_details(details)
+                except ValueError:
+                    continue
+                if game.get('creator') == 'Local import':
+                    for key, field in (('title', 'title'), ('creator', 'developer')):
+                        if isinstance(entry.get(field), str) and entry[field]:
+                            game[key] = entry[field]
+                for key, value in details.items():
+                    game.setdefault(key, value)
         self.update_categories()
         self.refresh()
 
@@ -504,6 +529,8 @@ class Window(QMainWindow):
         media = library_view.artwork(game) if game else []
         self.preview_choice.blockSignals(True)
         self.preview_choice.clear()
+        if media and media[0][0] not in ('Local gameplay', 'Gameplay', 'Screenshot'):
+            self.preview_choice.addItem('Gameplay unavailable', None)
         for name, image in media:
             self.preview_choice.addItem(name, image)
         same_game = bool(game and old_game and old_game['id'] == game['id'])
@@ -512,7 +539,7 @@ class Window(QMainWindow):
             if index >= 0:
                 self.preview_choice.setCurrentIndex(index)
         self.preview_choice.blockSignals(False)
-        self.preview_choice.setVisible(len(media) > 1)
+        self.preview_choice.setVisible(self.preview_choice.count() > 1)
         self.preview_button.setVisible(bool(media))
         self.preview.setVisible(bool(game))
         self.details_button.setVisible(bool(game))
@@ -528,12 +555,12 @@ class Window(QMainWindow):
                 compatibility += f' ({info["ruffle_version"]})'
             size = game.get('size_bytes')
             fields = {
-                'Developer': game['creator'], 'Release year': game.get('year', ''),
+                'Developer': game['creator'], 'Publisher': game.get('publisher', ''), 'Release year': game.get('year', ''),
                 'Category': ', '.join(library_view.categories(game)),
                 'Status': 'Running in Ruffle' if game['id'] in self.processes else game['_status'],
                 'Ruffle': compatibility, 'Offline': str(game.get('offline', 'Unknown')).capitalize(),
                 'Size': format_size(size) if type(size) is int else '',
-                'Collection': (game.get('_asset') or {}).get('tag', ''),
+                'Collection': (game.get('_asset') or {}).get('tag') or game.get('collection', ''),
                 'Source': game.get('source_url', 'Local SWF' if game['_installed'] else ''),
                 'SHA-256': game['sha256'],
             }
@@ -603,6 +630,8 @@ class Window(QMainWindow):
                 item.setIcon(icon)
 
         if 'artwork' in self.jobs:
+            if self.pending_artwork not in map(self.artwork_reference, requests):
+                self.jobs['artwork'].cancel.set()
             return
         for image in requests:
             reference = self.artwork_reference(image)
@@ -630,6 +659,7 @@ class Window(QMainWindow):
                     self.artwork_cache.popitem(last=False)
             self.schedule_artwork()
 
+        self.pending_artwork = reference
         self.run_job('artwork', lambda progress, cancel: artwork.load(
             image, progress, cancel, allow_download=allow_download,
         ), result, quiet=True)
@@ -641,14 +671,13 @@ class Window(QMainWindow):
     def paint_preview(self):
         image = self.preview_choice.currentData()
         exact = self.cached_artwork(image)
-        backup = self.cached_artwork(library_view.thumbnail(self.selected)) if self.selected else None
-        cached = exact or backup
+        cached = exact
         if cached:
             picture = cached[0].scaled(
                 max(1, self.preview.width() - 8), 196,
                 Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
             )
-            self.preview.setToolTip(self.preview_choice.currentText() if exact else 'Thumbnail')
+            self.preview.setToolTip(self.preview_choice.currentText())
         else:
             picture = self.placeholder.scaled(65, 65, Qt.AspectRatioMode.KeepAspectRatio)
             self.preview.setToolTip('Flash Archive placeholder')
@@ -660,14 +689,32 @@ class Window(QMainWindow):
         self.artwork_retry = self.artwork_reference(self.preview_choice.currentData())
         self.schedule_artwork()
 
-    def set_local_artwork(self):
+    def set_local_artwork(self, kind):
         game = self.selected
-        if not game or not self.local_artwork_action.isEnabled():
+        if not game or not self.local_artwork_menu.isEnabled():
             return
         source, _ = QFileDialog.getOpenFileName(self, 'Choose a local game image', '', 'Images (*.png *.jpg *.jpeg)')
         if source:
-            self.run_job('attach-artwork', lambda *_: artwork.attach(game['sha256'], Path(source)),
-                         lambda _: self.load_library())
+            self.run_job('attach-artwork', lambda *_: artwork.attach(game['sha256'], Path(source), kind),
+                         self.artwork_updated)
+
+    def artwork_updated(self, _):
+        self.artwork_misses.clear()
+        self.load_library()
+
+    def import_artwork_pack(self):
+        source, _ = QFileDialog.getOpenFileName(self, 'Choose a reviewed artwork pack', '', 'Artwork pack (*.zip)')
+        if source:
+            def apply_pack(_, cancel):
+                report = artwork_pack.import_pack(Path(source), cancel)
+                core.atomic_json(core.local_artwork_path() / 'import-report.json', report)
+                return report
+
+            def completed(report):
+                self.artwork_updated(report)
+                self.statusBar().showMessage(f"Artwork imported · {len(report['added'])} new associations. "
+                                             "See catalog/local-artwork/import-report.json in local storage.", 20000)
+            self.run_job('attach-artwork', apply_pack, completed)
 
     def show_game_details(self):
         if not self.selected:
@@ -714,8 +761,9 @@ class Window(QMainWindow):
         self.game_update.setVisible(bool(game and game['_update']))
         self.game_update.setEnabled(bool(game and game['_update']) and not mutating and not playing and not launching)
         self.preview_button.setEnabled('artwork' not in self.jobs and not self.closing)
-        self.local_artwork_action.setEnabled(bool(game and core.SHA.fullmatch(game['sha256']))
-                                             and 'attach-artwork' not in self.jobs and not self.closing)
+        editable = 'attach-artwork' not in self.jobs and not self.closing
+        self.pack_action.setEnabled(editable)
+        self.local_artwork_menu.setEnabled(bool(game and core.SHA.fullmatch(game['sha256'])) and editable)
         checking = 'updates' in self.jobs
         self.settings.check.setEnabled(not checking and not self.closing)
         self.settings.update.setEnabled(bool(self.app_offer) and not mutating and not self.closing)

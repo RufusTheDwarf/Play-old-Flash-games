@@ -1,5 +1,29 @@
 # Flash Archive Desktop Edition 0.1.0 / Rapport de validation
 
+## Phase 03 / 12 décembre 2026
+
+Le build final utilise Windows 11 x64 26200, Python 3.14.11, PySide6 6.12.1, PyInstaller 6.22.3, Ruffle 0.8.0 et Inno Setup 6.7.4. La commande `powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause` a réussi. Le setup et le launcher sont non signés.
+
+### Tests automatisés
+
+- 45 tests launcher et 10 tests à la racine réussis. Le validateur du catalogue accepte zéro téléchargement. Les tests couvrent notamment l'intégrité, les chemins ZIP, l'annulation, le cache hors ligne, la migration, les deux remplacements indépendants, les conflits, les erreurs d'image, la pagination et la conservation du dernier instantané complet.
+- Le pack privé final contient 87 fiches, 87 miniatures et 84 captures. Sur un profil vide, le premier import a créé 156 associations pour 78 SHA-256 de jeux. Le deuxième a retrouvé ces 156 associations avec zéro ajout. Neuf fiches sans empreinte approuvée sont restées en attente. Deux imports via l'action du menu Qt ont aussi réussi avec le dialogue de fichier piloté par le test.
+- Le test de charge hors écran a utilisé 2 000 lignes simulées, des images synthétiques de 640 × 420, un délai de chargement ramené à 5 ms pour remplir le cache et trois tailles de fenêtre de 900 × 560 à 1 300 × 800. La dernière sélection s'est affichée après défilement rapide. Le cache s'est limité à 64 entrées. La mémoire résidente finale du processus de test a atteint respectivement 167,0, 176,9 et 180,8 Mio aux facteurs Qt 1, 1,5 et 2. Ces mesures ponctuelles incluent Python et les données de test.
+- Les 239 fichiers du portable et ceux installés par le setup ont été comparés au paquet assemblé par SHA-256. Les sondes de démarrage du dossier assemblé, du ZIP extrait et de l'application installée ont réussi. Le schéma embarqué correspond à la copie canonique. Les sources de dépendances contiennent 22 archives vérifiées contre leur index.
+
+### Vérifications sur le bureau Windows
+
+- La synchronisation réelle GitHub a renvoyé un asset SWF et zéro jeu approuvé. La vue Discoveries indique **Rights unverified** et empêche l'installation. Les captures destinées au dépôt utilisent un profil sans images tierces.
+- Avec un proxy de test local inaccessible, le launcher compilé a affiché la miniature et une scène de jeu distincte pour Bloons Tower Defense. Le bouton **Play** a ouvert le SWF de référence dans Ruffle. Une tour a été placée et la première manche a démarré. Les images successives montrent le déplacement des ballons. Ce test simule une panne HTTP sans désactiver la carte réseau. Une vérification distincte a lancé Ruffle avec son option de proxy explicite.
+- Installation du précédent build 0.1.0 dans un dossier réservé, mise à niveau avec le setup final anglais, réinstallation française, contrôle des fichiers puis désinstallation. Le raccourci et l'entrée de désinstallation ont été créés puis retirés. Les sept fichiers contrôlés du profil de test, dont le SWF, les images, la configuration et un témoin de sauvegarde, ont conservé leurs empreintes. Le premier essai de contrôle cherchait le mauvais nom de groupe du menu Démarrer. Le parcours complet a été rejoué avec le groupe réel.
+- Les écrans d'accueil et de fin du wizard anglais et français sont exempts du crédit visuel. Les illustrations existantes ont été régénérées à l'identique. Le haut du launcher indique Desktop Edition. Le test About vérifie Onlyrutsuu et RufusTheDwarf.
+
+### Limites
+
+Le rendu natif Windows a été observé à 96 DPI. Windows 10 et le wizard à 150 % et 200 % restent à vérifier. Le parcours a porté sur deux builds de même version. Les tests de téléchargement autorisé utilisent des données de test. Le refus des mises à jour sans certificat épinglé est couvert. Le parcours avec un véritable installateur signé reste à vérifier. La jouabilité des 77 autres jeux associés et la restauration d'une progression réelle de Bloons restent à vérifier. Les recettes précédentes figurent ci-dessous pour historique.
+
+## Historique du 11 décembre 2026
+
 Validation locale le 11 décembre 2026 sur Windows 11 Éducation x64 build 26200. Le bureau utilisé pour les captures était à l’échelle habituelle de la machine. Les captures sont issues de fenêtres exécutées sous Windows.
 
 ## Audit initial

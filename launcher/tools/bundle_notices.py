@@ -7,7 +7,8 @@ from pathlib import Path
 
 dest = Path(sys.argv[1]) / 'licenses'
 dest.mkdir(exist_ok=True)
-shutil.copyfile(Path(__file__).resolve().parents[1] / "licenses/LGPL-3.0.txt", dest / "LGPL-3.0.txt")
+for name in ('LGPL-3.0.txt', 'Qt-third-party.txt'):
+    shutil.copyfile(Path(__file__).resolve().parents[1] / 'licenses' / name, dest / name)
 shutil.copyfile(Path(sys.base_prefix) / 'LICENSE.txt', dest / 'Python-LICENSE.txt')
 for module in ('PySide6-Essentials', 'shiboken6', 'attrs', 'jsonschema',
                'jsonschema-specifications', 'packaging', 'referencing', 'rpds-py', 'PyInstaller'):

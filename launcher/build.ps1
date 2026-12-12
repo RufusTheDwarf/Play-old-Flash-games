@@ -115,12 +115,11 @@ try {
     $exe = Join-Path $appDir 'FlashArchive.exe'
     $artifacts = @($exe)
 
-    if ($SkipInstaller) {
-        Write-BuildStep "Créer l’archive portable de développement"
-        $portable = Join-Path $dist 'FlashArchive-Portable.zip'
-        Invoke-BuildCommand -File $python -Arguments @('tools/portable_archive.py', $appDir, $portable)
-        $artifacts += $portable
-    } else {
+    Write-BuildStep "Créer l’archive portable du paquet vérifié"
+    $portable = Join-Path $dist 'FlashArchive-Portable.zip'
+    Invoke-BuildCommand -File $python -Arguments @('tools/portable_archive.py', $appDir, $portable)
+    $artifacts += $portable
+    if (-not $SkipInstaller) {
         Write-BuildStep 'Compiler FlashArchive-Setup.exe'
         Invoke-BuildCommand -File $compiler.Path -Arguments @(
             '/V9', "/DAppVersion=$version", "/O$installerOutput", 'installer/FlashArchive.iss'

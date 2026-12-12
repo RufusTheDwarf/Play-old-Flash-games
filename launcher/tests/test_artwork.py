@@ -70,13 +70,13 @@ class ArtworkTests(unittest.TestCase):
         file.write_bytes(self.png)
         descriptor = artwork.attach(game['sha256'], file)
         self.assertTrue(descriptor['local'])
-        self.assertEqual(core.local_artworks()[game['sha256']], descriptor)
+        self.assertEqual(core.local_artworks()[game['sha256']]['thumbnail'], descriptor)
         with patch.object(core, 'request', side_effect=AssertionError('Local artwork needs no network')):
             self.assertEqual(core.artwork_file(descriptor).read_bytes(), self.png)
         file.write_bytes(b'not a PNG')
         with self.assertRaises(ValueError):
             artwork.attach(game['sha256'], file)
-        self.assertEqual(core.local_artworks()[game['sha256']], descriptor)
+        self.assertEqual(core.local_artworks()[game['sha256']]['thumbnail'], descriptor)
         self.assertNotIn('thumbnail', game)
 
     def test_thumbnail_schema_and_independent_preview(self):
@@ -94,6 +94,38 @@ class ArtworkTests(unittest.TestCase):
                 key: value for key, value in self.image.items() if key != 'rights_evidence'
             }}]})
         self.assertIsNone(library_view.thumbnail(approved()))
+
+    def test_missing_gameplay_uses_placeholder_and_manual_roles_are_independent(self):
+        movie = core.DATA / 'example.swf'
+        movie.write_bytes(bytes.fromhex('465753061200000008000001010040000000'))
+        core.import_game(movie)
+        cover = core.DATA / 'cover.png'
+        cover.write_bytes(self.png)
+        frame = core.DATA / 'frame.png'
+        frame.write_bytes(fixture_png(16, 9))
+        with patch.object(ui.Window, 'startup'):
+            window = ui.Window()
+
+        def attach(role, path):
+            with patch.object(ui.QFileDialog, 'getOpenFileName', return_value=(str(path), '')):
+                window.set_local_artwork(role)
+            deadline = time.monotonic() + 4
+            while window.jobs and time.monotonic() < deadline:
+                self.app.processEvents()
+                time.sleep(0.01)
+            self.assertFalse(window.jobs)
+
+        try:
+            attach('thumbnail', cover)
+            thumbnail = library_view.thumbnail(window.selected)
+            self.assertIsNone(window.preview_choice.currentData())
+            self.assertTrue(window.play_button.isEnabled())
+            attach('gameplay', frame)
+            self.assertEqual(window.preview_choice.currentData()['sha256'], core.digest(frame))
+            self.assertEqual(library_view.thumbnail(window.selected), thumbnail)
+            self.assertEqual(thumbnail['sha256'], core.digest(cover))
+        finally:
+            window.close()
 
     def test_viewport_limits_requests_and_scrolls_on_demand(self):
         games, assets = [], []

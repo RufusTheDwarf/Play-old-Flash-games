@@ -33,16 +33,26 @@ def load(image: dict, progress, cancel, *, allow_download: bool) -> QImage | Non
     return decode(QImageReader(str(path))) if path else None
 
 
-def attach(game_sha: str, source: Path) -> dict:
-    with source.open('rb') as stream:
-        content = stream.read(core.MAX_IMAGE + 1)
+def validate_bytes(content: bytes, name: str = '') -> tuple[int, int]:
     if not 0 < len(content) <= core.MAX_IMAGE:
         raise ValueError('Artwork is empty or larger than 4 MiB')
     buffer = QBuffer()
     buffer.setData(QByteArray(content))
     buffer.open(QIODevice.OpenModeFlag.ReadOnly)
-    decode(QImageReader(buffer))
-    return core.save_local_artwork(game_sha, content)
+    reader = QImageReader(buffer)
+    reader.setDecideFormatFromContent(True)
+    size = reader.size()
+    if name and bytes(reader.format()) != (b'png' if name.endswith('.png') else b'jpeg'):
+        raise ValueError(f'Image format differs: {name}')
+    decode(reader)
+    return size.width(), size.height()
+
+
+def attach(game_sha: str, source: Path, kind='thumbnail') -> dict:
+    with source.open('rb') as stream:
+        content = stream.read(core.MAX_IMAGE + 1)
+    validate_bytes(content)
+    return core.save_local_artwork(game_sha, content, kind)
 
 
 def icon(pixmap: QPixmap) -> QIcon:

@@ -1,0 +1,3 @@
+# Keep historical third-party games, artwork and binaries out of launcher source archives.
+/games export-ignore
+/Ruffle export-ignore

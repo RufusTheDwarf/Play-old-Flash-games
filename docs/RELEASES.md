@@ -74,3 +74,56 @@ Exécuter scripts/prepare_game.py sur le SWF local. L’outil calcule nom, taill
 Pour une publication autorisée, utiliser un tag stable catalog-X.Y.Z et vérifier browser_download_url, ID, digest et taille dans les métadonnées de GitHub après l’envoi. Reporter ces valeurs dans games.json. Un nouveau build du jeu garde le même ID et reçoit son propre emplacement de release. Le tag de collection reste indépendant des tags du launcher.
 
 Le catalogue local de cette phase utilise le schéma 2. Le launcher accepte aussi le schéma 1 actuellement servi par GitHub. Le mainteneur peut publier un nouveau catalogue approuvé après vérification en suivant la même procédure. La collection historique Bloons reste une découverte sans accès Install.
+
+## Packs privés
+
+Le format des packs privés possède sa propre version. Le launcher identifie le jeu par le SHA-256 exact du SWF. La présence d'une image laisse les autorisations de téléchargement sous le contrôle de `catalog/games.json`.
+
+1. Créer un répertoire de travail sous `.flash-archive-work/`. Placer les images originales ou autorisées dans `catalog/images/<id>/` sous ce répertoire. Les noms acceptés sont `thumbnail` et `gameplay` avec extension `.png`, `.jpg` ou `.jpeg`. Un seul rôle suffit. Chaque fichier est limité à 4 Mio et 12 millions de pixels.
+2. Contrôler l'épisode, le développeur, la plateforme Flash, le titre alternatif, le nom du fichier et la scène représentée. Mesurer l'empreinte du SWF avec `Get-FileHash -Algorithm SHA256`. Inscrire uniquement les versions identifiées, en hexadécimal minuscule. Une liste vide suspend le rapprochement. Si plusieurs identifiants revendiquent la même empreinte, l'import les signale.
+3. Placer `image-manifest.json` à côté de `catalog/`. Exemple de fiche en attente de rapprochement, à compléter avec les sources réelles des deux images.
+
+```json
+{
+  "schema_version": 1,
+  "games": [{
+    "id": "example",
+    "title": "Example",
+    "developer": "",
+    "swf_files": ["example.swf"],
+    "swf_sha256": [],
+    "reuse_rights": "unverified",
+    "images": {
+      "thumbnail": {"path": "catalog/images/example/thumbnail.png", "source": "Local capture, title screen"},
+      "gameplay": {"path": "catalog/images/example/gameplay.png", "source": "Local capture, first level"}
+    }
+  }]
+}
+```
+
+4. Depuis la racine du clone, utiliser le Python du build. Le script complète les dimensions, le nombre d'octets et le SHA-256 de chaque image dans le ZIP. Il vérifie les valeurs déjà renseignées et demande un nom de sortie libre.
+
+```powershell
+.\launcher\.venv\Scripts\python.exe scripts\prepare_artwork.py .flash-archive-work\pack\image-manifest.json .flash-archive-work\pack-v1.zip
+```
+
+5. Ouvrir **Library → Import artwork pack…**. L'application contrôle les membres du ZIP, les empreintes, les dimensions et le décodage avant de valider l'index. Les noms du ZIP servent à la lecture. Seules les empreintes vérifiées servent de noms de stockage. Un nouvel import complète les rôles manquants et conserve les remplacements manuels. Le rapport `catalog/local-artwork/import-report.json` dans **File → Open local storage** distingue les ajouts, les images déjà présentes, les choix conservés, les conflits et les fiches sans empreinte. Un ancien visuel unique devient une miniature à la lecture.
+
+Les champs descriptifs privés facultatifs de `details` sont `year`, `category`, `tags`, `publisher` et `description`. Ils complètent les imports locaux. Les fichiers restent dans le profil Windows. Lorsque la diffusion publique d'une image est autorisée, utiliser les champs du schéma public 2, notamment `thumbnail` et `media` avec `kind` égal à `gameplay`, accompagnés des URL HTTPS, tailles, empreintes et justificatifs. Valider le catalogue et synchroniser sa version. Le client récupère ces ressources à la demande.
+
+## Publication de Desktop Edition 0.1.0
+
+1. Après accord explicite du mainteneur, contrôler le diff et le contenu du futur commit. Garder les jeux historiques et les fichiers privés hors des archives de distribution. Vérifier les notices et l'accès aux sources du build. Les règles `export-ignore` écartent les dossiers historiques `games` et `Ruffle` des exports Git compatibles. Contrôler aussi les archives automatiques du tag avant diffusion.
+2. Valider le commit, le pousser sur la branche prévue et noter son SHA. Si le contenu du paquet évolue, refaire le build et la recette. En cas de signature, signer le launcher avant l'assemblage du portable et du setup, puis signer le setup et recalculer toutes les empreintes.
+3. Dans [GitHub Releases](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/new), préparer un brouillon. Choisir le commit vérifié et le tag `v0.1.0`. Saisir **Flash Archive // Desktop Edition 0.1.0** et copier le contenu des [notes anglaises](RELEASE-v0.1.0.md).
+4. Joindre les cinq fichiers présents sous `launcher/dist/` indiqués ci-dessous. Le rapport de build et les journaux restent locaux. Le manifeste d'empreintes inclut aussi le fichier interne `FlashArchive/FlashArchive.exe` à contrôler après extraction.
+
+| Fichier | Contenu |
+| --- | --- |
+| `FlashArchive-Setup.exe` | Installation autonome pour l'utilisateur Windows |
+| `FlashArchive-Portable.zip` | Même application et moteur, à extraire ensemble |
+| `FlashArchive-Source.zip` | Code du launcher, tests, scripts, schémas et notices |
+| `FlashArchive-Dependency-Sources.zip` | Sources amont et index de provenance avec empreintes |
+| `SHA256SUMS.txt` | Empreintes finales |
+
+5. Vérifier le brouillon, les actifs, le tag, les liens et le statut de signature affiché. Après autorisation de publication, publier la release stable, puis télécharger les actifs publiés pour comparer leurs tailles et empreintes. Les collections utilisent exclusivement des tags `catalog-X.Y.Z`. [Guide GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)

@@ -231,7 +231,9 @@ See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and f
 
 At startup and on **Refresh catalog**, the launcher loads the approved catalog and paginates the releases and assets of this repository. Stable collections use tags such as catalog-0.2.0. A GitHub SWF appears as installable only when the approved catalog and release asset agree on its URL, SHA-256 and size, and on its asset ID when recorded. The Discoveries view lists files that need attention. Bloons Tower Defense appears there with unverified redistribution rights.
 
-The compact library shows thumbnails beside titles and a larger view for the selected game. Artwork is fetched on demand, verified and cached for offline browsing. Private captures can be attached through Library → Set local artwork.
+The library shows a thumbnail beside each title and a separate gameplay screenshot in the details panel. The launcher loads visible artwork on demand, checks the files and caches them for offline browsing. A missing image shows the Flash Archive icon. You can still play the game.
+
+Use **Library → Set local artwork** to replace either image. **Library → Import artwork pack…** applies a reviewed ZIP to matching SWF checksums, including games imported later. The launcher keeps existing images and reports conflicts in local storage. See [Preparing artwork](docs/RELEASES.md#packs-privés) for the manifest format.
 
 An unsuccessful refresh leaves the previous library available. A confirmed asset removal disables fresh installations. Installed files and metadata remain usable offline. Multiple authorized builds share a stable game ID. A change to the selected catalog build offers an explicit update and keeps the existing file and saves.
 
@@ -242,6 +244,8 @@ Maintainers can prepare structured metadata and a release checklist with scripts
 
 <img src="docs/screenshots/launcher.png" width="96%" alt="Flash Archive Launcher showing the local library and game information"/>
 
+<img src="docs/screenshots/discoveries.png" width="96%" alt="A discovered collection entry awaiting redistribution review"/>
+
 <img src="docs/screenshots/setup.png" width="70%" alt="Flash Archive Setup showing the illustrated welcome page"/>
 
 
@@ -251,7 +255,7 @@ Maintainers can prepare structured metadata and a release checklist with scripts
 
 <div align="center">
 
-[![Open GitHub Releases](https://img.shields.io/badge/GITHUB-RELEASES-E63946?style=for-the-badge&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
+[![Open GitHub Releases](https://img.shields.io/badge/GITHUB-RELEASES-E63946?style=flat-square&logo=github&logoColor=white)](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases)
 
 </div>
 
@@ -261,7 +265,7 @@ GitHub Releases will be used to publish versioned launcher builds and eligible g
 
 | Tag example | Purpose | Planned assets |
 | :--- | :--- | :--- |
-| `v0.1.0` | First launcher version | `FlashArchive-Setup.exe`, `FlashArchive-Portable.zip`, `SHA256SUMS.txt` |
+| `v0.1.0` | First launcher version | `FlashArchive-Setup.exe`, `FlashArchive-Portable.zip`, source archives and `SHA256SUMS.txt` |
 | `catalog-0.1.0` | First game collection | Individually downloadable, authorized SWF files |
 | `test-0.0.1` | Infrastructure test | Non copyrighted test asset or an original test game |
 

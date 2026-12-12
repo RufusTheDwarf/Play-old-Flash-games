@@ -11,3 +11,11 @@ Les binaires actuels sont non signés. Avant une publication autorisée, faire l
 ## Phase 02
 
 Le catalogue local utilise le schéma 2 et la synchronisation accepte le schéma 1 distant. collections.py indexe les assets des releases stables. library_view.py rapproche catalogue, bibliothèque locale et découvertes. Ne pas accorder les droits d’installation à partir de la liste des assets. Le CLI de maintenance est scripts/prepare_game.py. L’installateur de distribution se prépare via **-BuildOnly -NoPause** et le même AppId.
+
+## Phase 03 / 12 décembre 2026
+
+Le build Windows produit ensemble le setup et le portable de la version 0.1.0. Le binaire est non signé. Le profil utilisateur conserve l'index privé sous `catalog/local-artwork/games.json`, avec deux rôles par empreinte SWF. L'ancien descripteur unique sert de miniature. Les blobs restent adressés par SHA-256, avec verrou d'écriture et remplacement atomique de l'index. Le pack et le rapport détaillé du mainteneur sont exclus de Git.
+
+Pour ajouter des images, lire [Packs privés](../docs/RELEASES.md#packs-privés), puis utiliser `scripts/prepare_artwork.py` et **Library → Import artwork pack…**. Continuer à employer `scripts/prepare_game.py` pour les jeux. La vérification visuelle d'une image reste indépendante de la preuve des droits de diffusion.
+
+Le [rapport actuel](TEST_REPORT.md#phase-03--12-décembre-2026) donne les résultats et limites. Les [notes anglaises](../docs/RELEASE-v0.1.0.md) et la [procédure de publication](../docs/RELEASES.md) sont préparées. Toute nouvelle compilation nécessite de réactualiser les sources jointes et leurs empreintes. L'autorisation de publication reste à obtenir.
