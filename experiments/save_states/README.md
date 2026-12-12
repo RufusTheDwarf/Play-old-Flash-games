@@ -89,10 +89,10 @@ python -m unittest discover -s experiments/save_states -v
 To generate the original eight-frame AVM1 movie inside a separate Ruffle checkout, using Git Bash or another shell with the paths adjusted to your machine:
 
 ```sh
-git clone https://github.com/ruffle-rs/ruffle.git ruffle-state-lab
-git -C ruffle-state-lab checkout --detach cd4cb8f45f144d5a9209f496ee09b60ad136b5b3
-python experiments/save_states/build_fixture.py ruffle-state-lab/tests/swfs/avm1/flash_archive_checkpoint
-cd ruffle-state-lab/tests
+git clone https://github.com/ruffle-rs/ruffle.git ../ruffle-state-lab
+git -C ../ruffle-state-lab checkout --detach cd4cb8f45f144d5a9209f496ee09b60ad136b5b3
+python experiments/save_states/build_fixture.py ../ruffle-state-lab/tests/tests/swfs/avm1/flash_archive_checkpoint
+cd ../ruffle-state-lab/tests
 cargo test -p tests --test tests -- flash_archive_checkpoint
 ```
 
