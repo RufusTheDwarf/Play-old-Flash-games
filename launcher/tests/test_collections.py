@@ -234,3 +234,24 @@ class CollectionTests(unittest.TestCase):
             snapshot = collections.synchronize()
         self.assertEqual(calls[:2], [core.CATALOG_URL, core.CATALOG_URL])
         self.assertTrue(snapshot.complete)
+
+    def test_review_is_remote_descriptive_and_transactional(self):
+        pages = self.fixture_pages()
+        record = {'title': 'Review only', 'sha256': 'a' * 64, 'download_enabled': False}
+        pages[core.REVIEW_URL] = {'games': [record]}
+        snapshot = self.sync(pages)
+        self.assertEqual(snapshot.review, [record])
+        self.assertEqual(collections.cached_snapshot().review, [record])
+        self.assertEqual(len(snapshot.catalog['games']), 1)
+        previous = collections.snapshot_path().read_bytes()
+        pages[core.REVIEW_URL] = {'games': [dict(record, download_enabled=True)]}
+        with self.assertRaises(ValueError):
+            self.sync(pages)
+        self.assertEqual(collections.snapshot_path().read_bytes(), previous)
+        pages[core.REVIEW_URL] = {'games': []}
+        self.assertEqual(self.sync(pages).review, [])
+
+    def test_frozen_start_does_not_use_checkout_or_embedded_catalog(self):
+        (core.DATA / 'catalog/games.json').unlink()
+        with patch.object(core.sys, 'frozen', True, create=True):
+            self.assertEqual(core.cached_catalog()['games'], [])
