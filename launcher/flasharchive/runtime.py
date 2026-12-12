@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from packaging.version import Version
 
-from . import core
+from . import core, saves
 from .storage import staging_directory
 from .releases import engine_zip
 
@@ -169,7 +169,7 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
     return dest
 
 
-def play(game):
+def play(game, *, save_id=None):
     movie = core.game_path(game['id'])
     core.swf_check(movie)
     if core.digest(movie) != game['sha256']:
@@ -177,7 +177,9 @@ def play(game):
     folder, _ = current_engine(verify=True)
     if folder is None:
         raise ValueError('Ruffle is missing or damaged. Open Settings and choose Find Ruffle versions.')
-    for directory in ('saves', 'ruffle-config', 'ruffle-cache'):
+    save_id = game['id'] if save_id is None else save_id
+    save_dir = saves.prepare(save_id, movie, aliases=(game['id'],))
+    for directory in ('ruffle-config', 'ruffle-cache'):
         (core.DATA / directory).mkdir(parents=True, exist_ok=True)
     # Ruffle enables a Cisco codec download by default. Preserve explicit Ruffle preferences.
     preferences = core.DATA / 'ruffle-config' / 'preferences.toml'
@@ -189,7 +191,8 @@ def play(game):
     return subprocess.Popen([
         str(folder / 'ruffle.exe'), '--open-url-mode', 'deny',
         '--filesystem-access-mode', 'deny', '--tcp-connections', 'deny',
-        '--save-directory', str(core.DATA / 'saves'),
+        '--storage', 'disk', '--save-directory', str(save_dir.resolve()),
+        '--spoof-url', saves.movie_url(save_id),
         '--config', str(core.DATA / 'ruffle-config'),
         '--cache-directory', str(core.DATA / 'ruffle-cache'), str(movie),
     ], cwd=folder, shell=False)
