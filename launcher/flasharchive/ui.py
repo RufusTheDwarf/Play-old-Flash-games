@@ -95,7 +95,7 @@ class Window(QMainWindow):
         self.rows = []
         self.selected = None
         self.remote = collections.cached_snapshot()
-        self.review = collections.review_records()
+        self.review = self.remote.review
         self.library_entries = []
         self.discoveries = []
         self.local = {}
@@ -424,6 +424,7 @@ class Window(QMainWindow):
     def sync(self, checked=False, *, quiet=False):
         def done(data):
             self.remote = data
+            self.review = data.review
             self.artwork_online = True
             self.artwork_misses.clear()
             self.network.setText(f'Catalog · {data.catalog["catalog_version"]}')
