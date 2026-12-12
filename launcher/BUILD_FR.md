@@ -36,7 +36,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ~~~
 
-Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir **Orbit Scout** ou **Summit Sums**, puis **Download** et **Play**. Le manifeste de secours 0.1.1 contient les fiches des deux démos. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
+Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir **Orbit Scout** ou **Summit Sums**, puis **Download** et **Play**. Le catalogue public et la file de révision sont récupérés depuis GitHub. Un profil neuf hors ligne ne contient pas de catalogue préchargé. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
 
 ## Artefacts et diagnostics
 
@@ -82,7 +82,7 @@ Depuis la racine du clone, lancer un build de distribution pour conserver l’in
 powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
 ~~~
 
-Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le catalogue de secours et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
+Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le schéma du catalogue et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
 
 À l’ouverture, le launcher actualise les métadonnées de GitHub. Une panne de réseau conserve la bibliothèque et sa dernière image de synchronisation. Les nouveaux jeux approuvés apparaissent sans recompilation dès que le catalogue et les assets correspondants sont publiés.
 
