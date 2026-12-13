@@ -552,28 +552,31 @@ class Window(QMainWindow):
         )
         self.rows = rows
         favorites = set(self.values['favorites'])
-        self.table.blockSignals(True)
+        signals_blocked = self.table.blockSignals(True)
+        updates_enabled = self.table.updatesEnabled()
         self.table.setUpdatesEnabled(False)
-        self.table.clearContents()
-        self.table.setRowCount(len(rows))
-        select = 0
-        for row, game in enumerate(rows):
-            if game['id'] == previous:
-                select = row
-            status = 'Playing' if game['id'] in self.processes else game['_status']
-            category_text = ', '.join(library_view.categories(game))
-            for column, value in enumerate((game['title'], game['creator'], game.get('year', ''), category_text, status)):
-                item = QTableWidgetItem(str(value))
-                item.setToolTip(str(value))
-                if column == 0:
-                    if library_view.is_favorite(game, favorites):
-                        item.setText(f'★ {value}')
-                    item.setIcon(self.game_icon(game))
-                self.table.setItem(row, column, item)
-        if rows:
-            self.table.selectRow(select)
-        self.table.blockSignals(False)
-        self.table.setUpdatesEnabled(True)
+        try:
+            self.table.clearContents()
+            self.table.setRowCount(len(rows))
+            select = 0
+            for row, game in enumerate(rows):
+                if game['id'] == previous:
+                    select = row
+                status = 'Playing' if game['id'] in self.processes else game['_status']
+                category_text = ', '.join(library_view.categories(game))
+                for column, value in enumerate((game['title'], game['creator'], game.get('year', ''), category_text, status)):
+                    item = QTableWidgetItem(str(value))
+                    item.setToolTip(str(value))
+                    if column == 0:
+                        if library_view.is_favorite(game, favorites):
+                            item.setText(f'★ {value}')
+                        item.setIcon(self.game_icon(game))
+                    self.table.setItem(row, column, item)
+            if rows:
+                self.table.selectRow(select)
+        finally:
+            self.table.blockSignals(signals_blocked)
+            self.table.setUpdatesEnabled(updates_enabled)
         self.count.setText(f'{len(rows)} shown · {len(self.local)} installed')
         self.selection()
 
