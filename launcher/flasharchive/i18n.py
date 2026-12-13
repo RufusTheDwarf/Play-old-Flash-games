@@ -226,6 +226,20 @@ FR = {
     "Cancel": "Annuler",
     "Artwork imported · {count} new associations. See catalog/local-artwork/import-report.json in local storage.": "Images importées · {count} nouvelles associations. Consultez catalog/local-artwork/import-report.json dans le stockage local.",
     "Created by {author}\nDeveloper: {developer}\nPublished by {publisher}\n{copyright}\nGPL-3.0-or-later\n\nPowered by Ruffle (MIT / Apache-2.0).\n{slogan}": "Créé par {author}\nDéveloppeur : {developer}\nPublié par {publisher}\n{copyright}\nGPL-3.0-or-later\n\nPropulsé par Ruffle (MIT / Apache-2.0).\n{slogan}",
+    "The Flash Archive library is already open or cannot be locked.": "La bibliothèque Flash Archive est déjà ouverte ou ne peut pas être verrouillée.",
+    "Could not open local storage: {error}": "Impossible d'ouvrir le stockage local : {error}",
+    "Could not start Setup: {error}": "Impossible de lancer l'installation : {error}",
+    "Ruffle is missing or damaged. Open Settings and choose Find Ruffle versions.": "Ruffle est absent ou endommagé. Ouvrez Paramètres et recherchez les versions de Ruffle.",
+    "Settings were unreadable. Original saved as {file}.": "Les paramètres étaient illisibles. L'original a été conservé sous {file}.",
+    "Unexpected error ({kind}).": "Erreur inattendue ({kind}).",
+    "authorized": "autorisé",
+    "unverified": "non vérifié",
+    "confirmed": "confirmé",
+    "partial": "partiel",
+    "requires network": "connexion requise",
+    "unknown": "inconnu",
+    "playable": "jouable",
+    "unsupported": "non pris en charge",
 }
 
 
