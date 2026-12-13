@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" role="img" aria-labelledby="title">
+<title id="title">Flash Archive Originals / Phase 11</title>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#39282b" stroke-width="1"/></pattern><linearGradient id="band"><stop stop-color="#8d1010"/><stop offset=".55" stop-color="#ff6b35"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs>
+<rect x="1" y="1" width="958" height="282" rx="13" fill="#171719" stroke="#ff6b35" stroke-width="2"/>
+<rect x="13" y="13" width="934" height="258" rx="9" fill="url(#grid)"/>
+<rect x="36" y="36" width="888" height="4" fill="url(#band)"/>
+<text x="40" y="67" font-size="15" letter-spacing="4" font-family="monospace" fill="#ffb703">FLASH ARCHIVE / DESKTOP EDITION</text>
+<text x="40" y="117" font-size="42" font-weight="bold" font-family="monospace" fill="#fff3df">ORIGINALS</text>
+<text x="42" y="151" font-size="18" font-family="monospace" fill="#ddc2b7">Six new games. One original Flash collection.</text>
+<g transform="translate(39 180)" stroke-width="2" fill="none">
+<rect width="133" height="61" rx="5" fill="#101c32" stroke="#58e5d0"/><path d="M25 30H55V14H84V45H110" stroke="#58e5d0" stroke-width="5"/>
+<g transform="translate(150)"><rect width="133" height="61" rx="5" fill="#231a25" stroke="#ffb45b"/><path d="M12 48H50V34H84V20H120" stroke="#ffb45b" stroke-width="5"/><circle cx="67" cy="22" r="6" fill="#fff3df"/></g>
+<g transform="translate(300)"><rect width="133" height="61" rx="5" fill="#1a2927" stroke="#b6dd73"/><path d="M10 40H122" stroke="#829177" stroke-width="12"/><circle cx="40" cy="17" r="10" fill="#b6dd73"/><path d="M40 17L65 39" stroke="#fff3df" stroke-width="3"/></g>
+<g transform="translate(450)"><rect width="133" height="61" rx="5" fill="#172632" stroke="#71cfea"/><path d="M26 61Q108 36 60 0" stroke="#71cfea" stroke-width="24"/><rect x="64" y="32" width="13" height="19" rx="2" fill="#ffb45b" stroke="none"/></g>
+<g transform="translate(600)"><rect width="133" height="61" rx="5" fill="#232a36" stroke="#c7b1f4"/><path d="M20 10H111V50H20Z M50 10V40H85V10" stroke="#c7b1f4" stroke-width="4"/><circle cx="35" cy="25" r="7" fill="#fff3df"/></g>
+<g transform="translate(750)"><rect width="133" height="61" rx="5" fill="#151b36" stroke="#f3a2c8"/><circle cx="67" cy="33" r="17" fill="#526783"/><path d="M67 33L84 12" stroke="#f3a2c8" stroke-width="6"/><circle cx="105" cy="10" r="6" fill="#f3a2c8"/></g>
+</g><text x="40" y="260" fill="#bdb1a8" font-family="monospace" font-size="11">RufusTheDwarf / Onlyrutsuu</text><text x="924" y="260" text-anchor="end" fill="#ffb703" font-family="monospace" font-size="11">GPL-3.0-or-later / PHASE 11</text>
+</svg>

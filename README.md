@@ -144,6 +144,8 @@ The earlier inventory identified each pair as byte-identical. Duplicate copies d
 
 ### Future catalog
 
+[Flash Archive Originals](games/originals/README.md) is the source collection for new Flash games. Phase 11 adds six independently buildable AVM2 titles. They remain development builds until compatibility and release review are complete.
+
 [Collection 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) includes **Orbit Scout** and **Summit Sums**. These two original mini-games have separate thumbnails and gameplay images. On a fresh installation, open **All Games** or **Available**, select a title, choose **Download**, then **Play**. No personal SWFs, Flashpoint installation or private artwork packs are needed.
 
 The collection will grow as games are identified, tested and reviewed. Jacksmith, Rogue Soul, and Fireboy & Watergirl remain candidates for investigation. The historical catalog-0.1.0 release includes Bloons Tower Defense, whose redistribution rights remain under review. The launcher excludes it from public downloads and supports importing a local copy. Commercial titles and other third party games are subject to their respective rights and distribution conditions.

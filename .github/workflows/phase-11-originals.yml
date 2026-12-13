@@ -1,0 +1,82 @@
+name: Flash Archive Originals
+
+on:
+  push:
+    branches: [phase-11-original-flash-games]
+    paths:
+      - 'games/originals/**'
+      - 'scripts/*originals*.py'
+      - 'catalog/originals-draft.json'
+      - '.github/workflows/phase-11-originals.yml'
+  pull_request:
+    paths:
+      - 'games/originals/**'
+      - 'scripts/*originals*.py'
+      - 'catalog/originals-draft.json'
+      - '.github/workflows/phase-11-originals.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Haxe 4.3.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/haxe"
+          curl -fsSL --retry 3 https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-linux64.tar.gz -o "$RUNNER_TEMP/haxe.tar.gz"
+          echo "a156b3d039daa572f1f9329870ee753e3c39b7514fe8c818069323579659acca  $RUNNER_TEMP/haxe.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/haxe.tar.gz" -C "$RUNNER_TEMP/haxe" --strip-components=1
+          "$RUNNER_TEMP/haxe/haxe" --version
+          echo "$RUNNER_TEMP/haxe" >> "$GITHUB_PATH"
+          echo "HAXE_STD_PATH=$RUNNER_TEMP/haxe/std" >> "$GITHUB_ENV"
+      - name: Compile real SWFs twice
+        run: |
+          python3 scripts/build_originals.py --all
+          python3 scripts/build_originals.py --all --output build/originals-repeat
+          python3 scripts/validate_originals.py --compare build/originals-repeat --record catalog/originals-draft.json
+      - name: Solve all campaigns and test failure conditions
+        if: success() || failure()
+        run: python3 scripts/build_originals.py --test
+      - name: Check public catalog
+        if: success() || failure()
+        run: |
+          python3 -m venv "$RUNNER_TEMP/catalog-venv"
+          "$RUNNER_TEMP/catalog-venv/bin/python" -m pip install -r requirements-dev.txt
+          "$RUNNER_TEMP/catalog-venv/bin/python" scripts/validate_catalog.py
+          "$RUNNER_TEMP/catalog-venv/bin/python" -m unittest discover -s tests
+      - name: Install pinned Ruffle and X11 smoke dependencies
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth xdotool imagemagick mesa-vulkan-drivers libasound2t64 libxkbcommon-x11-0 libgtk-3-0t64
+          mkdir -p "$RUNNER_TEMP/ruffle"
+          curl -fsSL --retry 3 https://github.com/ruffle-rs/ruffle/releases/download/v0.8.0/ruffle-0.8.0-linux-x86_64.tar.gz -o "$RUNNER_TEMP/ruffle.tar.gz"
+          echo "3b11e856b7676fd95ec96175e252675b9a0dfdf9fe4de802f5a4196a399bfb79  $RUNNER_TEMP/ruffle.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/ruffle.tar.gz" -C "$RUNNER_TEMP/ruffle"
+          "$RUNNER_TEMP/ruffle/ruffle" --version
+      - name: Real Ruffle desktop smoke and gameplay capture
+        if: success() || failure()
+        shell: bash
+        run: |
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups env HOME="$HOME" PATH="$PATH" xvfb-run -a -s '-screen 0 1024x768x24' python3 scripts/test_originals_ruffle.py --offline --ruffle "$RUNNER_TEMP/ruffle/ruffle"
+      - name: Keep validation artifacts (not a release)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flash-archive-originals-validation
+          path: |
+            build/originals/
+            build/originals-captures/
+          if-no-files-found: warn
+          retention-days: 14

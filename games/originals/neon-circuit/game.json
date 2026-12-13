@@ -1,0 +1,14 @@
+{
+  "id": "neon-circuit",
+  "main": "NeonCircuit",
+  "title": "Neon Circuit",
+  "category": "Puzzle",
+  "summary": "Restore a broken copper circuit before the clock runs out.",
+  "description": "Rotate the links on three increasingly intricate boards to connect the input to the output. Earn points for speed and efficient turns.",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "creator": "Flash Archive",
+  "publisher": "Onlyrutsuu",
+  "series": "Flash Archive Originals",
+  "year": 2026
+}

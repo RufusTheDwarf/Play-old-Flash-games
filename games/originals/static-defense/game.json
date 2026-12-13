@@ -1,0 +1,14 @@
+{
+  "id": "static-defense",
+  "main": "StaticDefense",
+  "title": "Static Defense",
+  "category": "Tower Defense",
+  "summary": "Build pulse turrets to protect a reactor.",
+  "description": "Place turrets on six foundations, earn credits from destroyed invaders and survive three waves without losing all reactor shields.",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "creator": "Flash Archive",
+  "publisher": "Onlyrutsuu",
+  "series": "Flash Archive Originals",
+  "year": 2026
+}

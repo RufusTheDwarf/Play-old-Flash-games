@@ -1,0 +1,14 @@
+{
+  "id": "ember-depths",
+  "main": "EmberDepths",
+  "title": "Ember Depths",
+  "category": "Platformer",
+  "summary": "Collect embers and cross three lava chambers.",
+  "description": "Jump across fractured ledges, collect three embers per room and reach the lift. Preserve your three lives through progressively tighter jumps.",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "creator": "Flash Archive",
+  "publisher": "Onlyrutsuu",
+  "series": "Flash Archive Originals",
+  "year": 2026
+}
