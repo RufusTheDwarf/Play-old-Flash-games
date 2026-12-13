@@ -18,7 +18,7 @@ const allowScope=(scope:unknown,visibility:unknown,friend:boolean)=>scope==="pub
 const listGames=(v:unknown)=>Array.isArray(v)?v.filter(available).slice(0,50).map(id=>({id,title:games.get(id)})):[];
 const asRow=(v:unknown)=>record(v);
 export async function socialExport(db:D1Database,id:string){
- const rows=await db.batch([
+ const rows=await db.batch<Record<string,unknown>>([
   db.prepare("SELECT public_id,enabled,discoverable,profile_scope,favorites_scope,recent_scope,friends_scope,presence_enabled,activity_enabled,notify_requests,notify_shares FROM social_preferences WHERE user_id=?").bind(id),
   db.prepare("SELECT p.public_id,e.state,e.created_at,CASE WHEN e.sender_id=e.owner_id THEN 'outgoing' ELSE 'incoming' END AS direction FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id WHERE e.owner_id=?").bind(id),
   db.prepare("SELECT game_id,created_at FROM social_activity WHERE user_id=? AND created_at>unixepoch()-2592000 ORDER BY created_at DESC LIMIT 1000").bind(id),
