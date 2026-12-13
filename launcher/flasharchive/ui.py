@@ -74,7 +74,6 @@ class Job(QRunnable):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle(f'{APP_NAME}  |  {EDITION}')
         self.setWindowIcon(QIcon(str(core.ASSETS / 'flasharchive.ico')))
         self.resize(1100, 700)
         self.setMinimumSize(900, 560)
@@ -435,6 +434,8 @@ class Window(QMainWindow):
     def warn(self, text):
         box = QMessageBox(QMessageBox.Icon.Warning, NAME, text, parent=self)
         box.setTextFormat(Qt.TextFormat.PlainText)
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        box.button(QMessageBox.StandardButton.Ok).setText(self.t('OK'))
         box.exec()
 
     def sync(self, checked=False, *, quiet=False):
@@ -764,6 +765,7 @@ class Window(QMainWindow):
             tabs.addTab(pane, self.t(name))
         layout.addWidget(tabs, 1)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.t('Close'))
         buttons.rejected.connect(dialog.reject)
         layout.addWidget(buttons)
         dialog.resize(570, 405)
@@ -1016,6 +1018,7 @@ class Window(QMainWindow):
         notes.setReadOnly(True)
         layout.addWidget(notes)
         controls = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        controls.button(QDialogButtonBox.StandardButton.Close).setText(self.t('Close'))
         controls.rejected.connect(dialog.reject)
         if releases.UPDATE_SIGNERS:
             controls.addButton(self.t('Download installer'), QDialogButtonBox.ButtonRole.AcceptRole)
@@ -1049,6 +1052,8 @@ class Window(QMainWindow):
         box.setIconPixmap(QPixmap(str(core.ASSETS / 'logo.png')).scaled(54, 54))
         box.setTextFormat(Qt.TextFormat.PlainText)
         box.setText(f'{NAME} · {self.t(EDITION)}\n{APP_NAME} {VERSION}')
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        box.button(QMessageBox.StandardButton.Ok).setText(self.t('OK'))
         box.setInformativeText(self.t('Created by {author}\nDeveloper: {developer}\nPublished by {publisher}\n'
                                       '{copyright}\nGPL-3.0-or-later\n\nPowered by Ruffle (MIT / Apache-2.0).\n{slogan}',
                                       author=AUTHOR, developer=DEVELOPER, publisher=PUBLISHER,
