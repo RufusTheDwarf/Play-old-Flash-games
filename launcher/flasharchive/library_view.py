@@ -117,6 +117,7 @@ def is_favorite(game, favorites):
 def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *,
                   installed=False, favorites=False, available=False, imports=False):
     terms = query.casefold().split()
+    favorite_ids = set(favorite_ids)
     visible = []
     for game in rows:
         if installed and not game['_installed'] or favorites and not is_favorite(game, favorite_ids):
@@ -125,15 +126,17 @@ def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *,
             continue
         if imports and not game.get('_imported'):
             continue
-        tags = categories(game)
+        tags = categories(game) if category or terms else ()
         if category and category not in tags:
             continue
-        fields = [game.get(key, '') for key in
-                  ('title', 'original_title', 'creator', 'year', 'genre', 'series', '_status')]
-        fields.extend([*tags, *game.get('alternative_titles', []), *game.get('tags', [])])
-        haystack = ' '.join(str(field) for field in fields).casefold()
-        if all(term in haystack for term in terms):
-            visible.append(game)
+        if terms:
+            fields = [game.get(key, '') for key in
+                      ('title', 'original_title', 'creator', 'year', 'genre', 'series', '_status')]
+            fields.extend([*tags, *game.get('alternative_titles', []), *game.get('tags', [])])
+            haystack = ' '.join(str(field) for field in fields).casefold()
+            if not all(term in haystack for term in terms):
+                continue
+        visible.append(game)
     fields = {'Title': 'title', 'Developer': 'creator', 'Category': 'category', 'Status': '_status', 'Year': 'year'}
     sort_key = fields[sort_by]
 
