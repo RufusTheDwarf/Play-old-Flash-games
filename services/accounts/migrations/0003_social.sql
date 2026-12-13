@@ -163,3 +163,14 @@ CREATE TRIGGER social_share_created AFTER INSERT ON social_shares BEGIN
  INSERT INTO social_notifications(recipient_id,actor_id,kind,share_id)
  SELECT user_id,NEW.sender_id,NEW.kind,NEW.id FROM social_people WHERE user_id=NEW.recipient_id AND notify_shares=1;
 END;
+
+CREATE TABLE social_moderation_events (
+ id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+ target_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+ action TEXT NOT NULL CHECK(action IN ('suspend','restore')),
+ created_at INTEGER NOT NULL DEFAULT (unixepoch())
+);
+CREATE INDEX moderation_expiry ON social_moderation_events(created_at);
+CREATE TRIGGER social_suspension_audit AFTER UPDATE OF suspended ON social_preferences WHEN NEW.suspended<>OLD.suspended BEGIN
+ INSERT INTO social_moderation_events(target_id,action) VALUES(NEW.user_id,CASE WHEN NEW.suspended=1 THEN 'suspend' ELSE 'restore' END);
+END;

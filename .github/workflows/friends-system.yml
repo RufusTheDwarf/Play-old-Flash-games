@@ -65,3 +65,30 @@ jobs:
           name: friends-browser-captures
           path: services/accounts/captures/*.png
           if-no-files-found: warn
+
+  web-regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r web/requirements-build.txt playwright==1.65.3
+      - run: node --experimental-default-type=module --test web/tests/model.test.js
+      - run: python -m unittest discover -s tests
+      - run: python web/build.py
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python web/serve.py >/tmp/archive-web.log 2>&1 &
+          trap 'jobs -p | xargs -r kill' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          BROWSER=${{ matrix.browser }} python web/tests/smoke.py

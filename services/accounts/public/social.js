@@ -12,7 +12,7 @@ export function renderSocial(main,api,t,account){
  const panel=el("section"),nav=el("nav"),content=el("div"),status=el("p");
  panel.className="social-panel";nav.className="social-nav";nav.setAttribute("aria-label",t("Social navigation","Navigation sociale"));status.className="social-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  panel.append(nav,status,content);main.append(panel);
- let tab="settings",generation=0,pending=false,profileId=null,searchText="",heartbeat=null,sort="username";
+ let tab="settings",generation=0,pending=false,profileId=null,searchText="",heartbeat=null,sort="username",playerOrigin=null;
  const msg=x=>{status.textContent=x;};
  const report=e=>{const labels=errors[e.message];msg(labels?t(...labels):t("Request failed. Refresh and try again.","Échec de la requête. Actualisez et réessayez."));};
  const route=(path,method="GET",body)=>api("/social"+path,method,body);
@@ -22,8 +22,8 @@ export function renderSocial(main,api,t,account){
  const check=(parent,label,value)=>{const l=el("label"),i=el("input");i.type="checkbox";i.checked=Boolean(value);l.append(i,document.createTextNode(" "+label));parent.append(l);return i;};
  const games=account.games.map(g=>[g.id,g.title]);
  const gameLink=id=>{const title=account.games.find(g=>g.id===id)?.title||id;
- if(!["127.0.0.1","localhost"].includes(location.hostname))return el("span",title);
- const a=el("a",title);a.href="http://127.0.0.1:8080/#/game/"+encodeURIComponent(id);a.target="_blank";a.rel="noopener noreferrer";return a;};
+ if(!playerOrigin)return el("span",title);
+ const a=el("a",title);a.href=playerOrigin+"/#/game/"+encodeURIComponent(id);a.target="_blank";a.rel="noopener noreferrer";return a;};
  const showProfile=id=>{profileId=id;return open("profile");};
  const presenceLabel=v=>({online:t("Online (recent)","En ligne (récent)"),away:t("Away","Absent"),busy:t("Busy","Occupé"),playing:t("Playing (declared)","En jeu (déclaré)"),invisible:t("Invisible","Invisible")})[v]||t("Not shared","Non partagé");
  function person(row,parent=content){
@@ -57,6 +57,7 @@ export function renderSocial(main,api,t,account){
   try{
   if(tab==="settings"){
    heading("Social settings","Paramètres sociaux");const p=await route("/preferences");if(token!==generation)return;
+   playerOrigin=p.player_origin;
    content.append(el("p",t("Optional. Disabling social features removes relationships, shared activity and presence. Blocks remain.","Facultatif. Désactiver les fonctions sociales supprime les relations, activités partagées et la présence. Les blocages sont conservés.")));
    if(p.public_id){const c=el("p");c.append(document.createTextNode(t("Public identifier: ","Identifiant public : ")),el("code",p.public_id));content.append(c);}
    if(p.suspended)content.append(el("p",t("Social access suspended.","Accès social suspendu.")));

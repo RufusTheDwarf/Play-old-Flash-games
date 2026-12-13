@@ -37,10 +37,11 @@ export async function cleanSocial(db:D1Database){
   db.prepare("DELETE FROM social_activity WHERE created_at<=unixepoch()-2592000"),
   db.prepare("DELETE FROM social_shares WHERE expires_at<=unixepoch()"),
   db.prepare("DELETE FROM social_notifications WHERE created_at<=unixepoch()-2592000"),
-  db.prepare("DELETE FROM social_reports WHERE created_at<=unixepoch()-7776000")
+  db.prepare("DELETE FROM social_reports WHERE created_at<=unixepoch()-7776000"),
+  db.prepare("DELETE FROM social_moderation_events WHERE created_at<=unixepoch()-7776000")
  ]);
 }
-export async function socialRoute(db:D1Database,id:string,url:URL,method:string,body:Record<string,unknown>,json:Reply,err:(code:string,status:number)=>Response){
+export async function socialRoute(db:D1Database,id:string,url:URL,method:string,body:Record<string,unknown>,json:Reply,err:(code:string,status:number)=>Response,playerOrigin:string|null=null){
  const p=url.pathname.replace(/^\/api\/v1\/social/,"");
  const sql=(s:string,...v:Value[])=>db.prepare(s).bind(...v);
  const all=async(s:string,...v:Value[])=>(await sql(s,...v).all()).results;
@@ -50,7 +51,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  const offset=Number(url.searchParams.get("offset")??0);
  if(!Number.isSafeInteger(offset)||offset<0||offset>500)return err("invalid_page",400);
  const page=(rows:unknown[])=>json({items:rows.slice(0,20),next:rows.length>20&&offset<500?offset+20:null});
- if(p==="/preferences"&&method==="GET")return json(await first("SELECT * FROM social_preferences WHERE user_id=?",id).then(row=>row?Object.fromEntries(Object.entries(row).filter(([k])=>k!=="user_id")):defaults));
+ if(p==="/preferences"&&method==="GET")return json({...await first("SELECT * FROM social_preferences WHERE user_id=?",id).then(row=>row?Object.fromEntries(Object.entries(row).filter(([k])=>k!=="user_id")):defaults),player_origin:playerOrigin});
  if(p==="/preferences"&&method==="PUT"){
   if(flags.some(k=>typeof body[k]!=="boolean")||scopeKeys.some(k=>typeof body[k]!=="string"||!scopes.includes(String(body[k]))))return err("invalid_preferences",400);
   if(body.enabled===true&&!await first("SELECT 1 FROM profiles WHERE user_id=?",id))return err("profile_required",409);
@@ -79,7 +80,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
   const kind=url.searchParams.get("kind")??"friends";
   const order=url.searchParams.get("sort")==="display"?"p.display_name COLLATE NOCASE,p.username":"p.username";
   if(!["friends","incoming","outgoing"].includes(kind))return err("invalid_kind",400);
-  return page(await all("SELECT "+publicFields+",e.state,CASE WHEN e.sender_id=? THEN 'outgoing' ELSE 'incoming' END AS direction,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.status END AS presence,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.game_id END AS game_id FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE e.owner_id=? AND e.state=? AND (?='friends' OR (?='outgoing')=(e.sender_id=?)) ORDER BY "+order+" LIMIT 21 OFFSET ?",id,id,kind==="friends"?"friends":"pending",kind,kind,id,offset));
+  return page((await all("SELECT "+publicFields+",e.state,CASE WHEN e.sender_id=? THEN 'outgoing' ELSE 'incoming' END AS direction,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.status END AS presence,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.game_id END AS game_id FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE e.owner_id=? AND e.state=? AND (?='friends' OR (?='outgoing')=(e.sender_id=?)) ORDER BY "+order+" LIMIT 21 OFFSET ?",id,id,kind==="friends"?"friends":"pending",kind,kind,id,offset)).map(r=>({...r,game_id:available(r.game_id)?r.game_id:null})));
  }
  if(p==="/profile"&&method==="GET"){
   const target=url.searchParams.get("id");

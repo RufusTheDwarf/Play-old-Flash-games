@@ -126,3 +126,14 @@ test("disable and suspension purge graph, presence and activity; blocks survive"
  assert.equal((await s.call("alice","/friends")).status,403);
  assert.equal((await s.call("bob","/search?q=alice")).data.items.length,0);
 });
+
+test("bounded search and list queries against 500 fictional profiles",async()=>{
+ const s=setup();await s.init();
+ const insertUser=s.db.prepare("INSERT INTO user(id,name,email,emailVerified,createdAt,updatedAt) VALUES(?,?,?,1,?,?)");
+ const insertProfile=s.db.prepare("INSERT INTO profiles(user_id,username,display_name,visibility) VALUES(?,?,?,'public')");
+ const insertPrefs=s.db.prepare("INSERT INTO social_preferences(user_id,enabled,discoverable,profile_scope) VALUES(?,1,1,'public')");
+ s.db.exec("BEGIN");for(let i=0;i<500;i++){const id="fixture_"+String(i).padStart(4,"0");insertUser.run(id,id,id+"@example.test","2026-01-01","2026-01-01");insertProfile.run(id,id,id);insertPrefs.run(id);}s.db.exec("COMMIT");
+ for(let i=0;i<100;i++){const r=await s.call("alice","/search?q=fixture_"+String(i).padStart(4,"0"));assert.equal(r.data.items.length,1);}
+ assert.equal((await s.call("alice","/search?q=fixture")).data.items.length,0);
+ assert.equal((await s.call("alice","/search?q=fixture_0001&offset=501")).status,400);
+});

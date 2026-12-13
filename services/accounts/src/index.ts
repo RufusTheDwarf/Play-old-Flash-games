@@ -62,10 +62,14 @@ export default {
  const id=s.user.id, db=env.DB;
  if(method!=="GET" && !await rate(env,"write:"+id,120,600))return error("rate_limit",429);
  if(p.startsWith("/api/v1/social/")){
+  if(env.APP_MODE!=="local"&&env.SOCIAL_PRODUCTION_APPROVED!=="yes")return error("service_unavailable",503);
+  let playerOrigin:string|null=env.APP_MODE==="local"?"http://127.0.0.1:8080":null;
+  if(env.APP_MODE!=="local"&&env.SOCIAL_PLAYER_ORIGIN){try{const player=new URL(env.SOCIAL_PLAYER_ORIGIN);if(player.protocol==="https:"&&player.origin===env.SOCIAL_PLAYER_ORIGIN&&player.origin!==env.APP_ORIGIN)playerOrigin=player.origin;}catch{/* invalid optional origin stays disabled */}}
+
   const search=p==="/api/v1/social/search";
   if(!await rate(env,"social:"+(search?"search:":method==="GET"?"read:":"write:")+id,search?10:method==="GET"?60:30,60))return error("rate_limit",429);
   if(method==="POST"&&["/api/v1/social/requests","/api/v1/social/shares","/api/v1/social/reports"].includes(p)&&!await rate(env,"social:daily:"+p+":"+id,p.endsWith("/reports")?10:30,86400))return error("rate_limit",429);
-  return await socialRoute(db,id,url,method,body,json,error);
+  return await socialRoute(db,id,url,method,body,json,error,playerOrigin);
  }
  if(p==="/api/v1/account" && method==="GET")return json({id,email:s.user.email,createdAt:s.user.createdAt,...await accountData(db,id),games});
  if(p==="/api/v1/account/profile" && method==="PUT"){

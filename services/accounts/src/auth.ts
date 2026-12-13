@@ -11,6 +11,8 @@ export interface Bindings {
  RESEND_API_KEY?: string;
  MAIL_FROM?: string;
  PRODUCTION_APPROVED?: string;
+ SOCIAL_PRODUCTION_APPROVED?: string;
+ SOCIAL_PLAYER_ORIGIN?: string;
 }
 
 export function configured(env: Bindings) {

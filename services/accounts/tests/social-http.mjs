@@ -28,5 +28,7 @@ assert.equal((await api("/social/profile?id="+b.id,"GET",undefined,a.cookie)).da
 assert.equal((await api("/social/profile?id="+b.id,"GET",undefined,c.cookie)).data.presence,undefined);
 await api("/social/blocks","POST",{target:b.id},a.cookie);
 assert.equal((await api("/social/profile?id="+b.id,"GET",undefined,a.cookie)).status,404);
+for(let i=0;i<10;i++)assert.equal((await api("/social/search?q=social_b","GET",undefined,c.cookie)).status,200);
+assert.equal((await api("/social/search?q=social_b","GET",undefined,c.cookie)).status,429);
 await api("/auth/logout","POST",{},c.cookie);assert.equal((await api("/social/friends","GET",undefined,c.cookie)).status,401);
 console.log("Three real authenticated accounts passed social HTTP checks");
