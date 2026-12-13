@@ -3,7 +3,7 @@ let runtime;
 function engine(){
   if(!runtime) runtime=new Promise((resolve,reject)=>{
     window.RufflePlayer=window.RufflePlayer||{};
-    window.RufflePlayer.config={polyfills:false,allowScriptAccess:false,allowNetworking:"none",openUrlMode:"deny",publicPath:"/ruffle/"};
+    window.RufflePlayer.config={polyfills:false,allowScriptAccess:false,allowNetworking:"internal",openUrlMode:"deny",publicPath:"/ruffle/"};
     const script=document.createElement("script");script.src="/ruffle/ruffle.js";
     script.onload=()=>resolve(window.RufflePlayer.newest());script.onerror=()=>{script.remove();runtime=null;reject(Error("Ruffle unavailable"));};document.head.append(script);
   });
@@ -14,8 +14,8 @@ export async function play(stage,bytes,name,quality){
   if(!stage.isConnected)return false;
   const element=source.createPlayer();
   stage.replaceChildren(element);
-  try {await element.ruffle().load({data:bytes,swfFileName:name,allowScriptAccess:false,allowNetworking:"none",openUrlMode:"deny",quality,autoplay:"on"});}
+  try {await element.ruffle().load({data:bytes,swfFileName:name,allowScriptAccess:false,allowNetworking:"internal",openUrlMode:"deny",quality,autoplay:"on"});}
   catch(e){element.remove();throw e;}
   if(!stage.isConnected){element.remove();return false;}
-  element.focus();return true;
+  element.focus();return element.ruffle();
 }

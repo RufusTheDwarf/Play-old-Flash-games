@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r web/requirements-build.txt playwright==1.51.1
+      - run: pip install -r web/requirements-build.txt playwright==1.65.3
+      - run: node --experimental-default-type=module --test web/tests/model.test.js
       - run: python web/build.py
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: |

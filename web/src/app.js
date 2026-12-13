@@ -24,13 +24,13 @@ for(const [value,text] of [["title",t("Title","Titre")],["year",t("Newest","Plus
 function draw(){const found=filter(list,search.value,category.value,sort.value);results.replaceChildren(el("p",String(found.length)+" / "+String(list.length),"muted"),grid(found.slice(0,count)));more.hidden=found.length<=count;}
 for(const input of [search,category,sort])input.addEventListener("input",()=>{count=24;draw();});bar.append(search,category,sort);main.append(bar,results,more);draw();}
 function playerControls(getBytes,name,onPlayed){
- const stage=el("div",t("Ready to play","Prêt à jouer"),"stage"), status=el("p","","muted"), tools=el("div",undefined,"toolbar");status.setAttribute("role","status");let busy=false;
+ const stage=el("div",t("Ready to play","Prêt à jouer"),"stage"), status=el("p","","muted"), tools=el("div",undefined,"toolbar");status.setAttribute("role","status");let busy=false, active=null; const volume=el('input');volume.type='range';volume.min='0';volume.max='1';volume.step='0.05';volume.value='1';volume.disabled=true;volume.setAttribute('aria-label',t('Volume','Volume'));volume.oninput=()=>{if(active)active.volume=Number(volume.value);};
  const start=button(t("Play / restart","Jouer / redémarrer"),async()=>{if(busy)return;busy=true;start.disabled=true;status.textContent=t("Loading…","Chargement…");
- try{const bytes=await getBytes();if(!stage.isConnected)return;const started=await play(stage,bytes,typeof name==="function"?name():name,state.quality);if(started){onPlayed?.();status.textContent=t("Player loaded. Use its menu for sound and options.","Lecteur chargé. Utilisez son menu pour le son et les options.");}}
+ try{const bytes=await getBytes();if(!stage.isConnected)return;const started=await play(stage,bytes,typeof name==="function"?name():name,state.quality);if(started){active=started;active.volume=Number(volume.value);volume.disabled=false;onPlayed?.();status.textContent=t("Player loaded.","Lecteur chargé.");}}
  catch(e){console.warn(e);status.textContent=t("Unable to load this SWF. Check the file, connection or browser compatibility.","Impossible de charger ce SWF. Vérifiez le fichier, la connexion ou la compatibilité du navigateur.");}
  finally{busy=false;start.disabled=false;}},"primary");
  tools.append(start,button(t("Fullscreen","Plein écran"),async()=>{try{await stage.requestFullscreen();}catch{status.textContent=t("Fullscreen unavailable.","Plein écran indisponible.");}}));
- main.append(stage,tools,status);return start;
+ tools.append(volume);main.append(stage,tools,status);return start;
 }
 function gamePage(g){title(g.title);main.append(el("p",g.description||""),favButton(g));
  if(g.web)playerControls(()=>movie(g),g.id+".swf",()=>{state.recent=[g.id,...state.recent.filter(id=>id!==g.id)].slice(0,50);persist();});else main.append(el("p",t("No approved Web asset in this build.","Aucun fichier Web approuvé dans cette version.")));

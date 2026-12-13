@@ -64,11 +64,11 @@ Use the repository root, build command `python -m pip install -r web/requirement
 
 ## 05 // Storage and compatibility
 
-English and French navigation, local favorites, recent play history, theme and quality preferences. Ruffle controls native SharedObject storage; no cross-edition save export, universal snapshots, synchronization or automatic whole-library cache. Browser data can be cleared or evicted. Personal SWFs are read in memory only. Network restrictions may prevent dependent games from working. Native Ruffle menu settings are separate from site preferences.
+English and French navigation, local favorites, recent play history, theme and quality preferences. Ruffle controls native SharedObject storage; no cross-edition save export, universal snapshots, synchronization or automatic whole-library cache. Browser data can be cleared or evicted. Personal SWFs are read in memory only. The Ruffle 0.8.0 networking mode none is not implemented. Internal mode and CSP limit interactions and external network access, but same-origin requests are possible. Only open trusted local files. Network-dependent games may fail. Native Ruffle menu settings are separate from site preferences.
 
 ## 06 // Validation
 
-The GitHub Actions workflow builds the site and runs real Ruffle smoke tests on Chromium, Firefox and WebKit. Captures are uploaded as workflow artifacts. Results must be checked on the actual commit before claiming success. No Lighthouse score or genuine site screenshots are available at initial commit.
+The GitHub Actions workflow builds the site and runs real Ruffle smoke tests on Chromium, Firefox and WebKit. Captures are uploaded as workflow artifacts. Initial CI failed installing an unavailable Playwright version; the pin has been corrected to 1.65.3. Results must be checked on the actual commit before claiming success. No Lighthouse score or genuine site screenshots are available at initial commit.
 
 ## 07 // Credits
 
