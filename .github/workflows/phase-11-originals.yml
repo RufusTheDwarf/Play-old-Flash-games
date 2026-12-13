@@ -50,6 +50,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/catalog-venv"
           "$RUNNER_TEMP/catalog-venv/bin/python" -m pip install -r requirements-dev.txt
           "$RUNNER_TEMP/catalog-venv/bin/python" scripts/validate_catalog.py
+          "$RUNNER_TEMP/catalog-venv/bin/python" -m unittest discover -s tests
       - name: Install pinned Ruffle and X11 smoke dependencies
         if: success() || failure()
         shell: bash
@@ -66,7 +67,25 @@ jobs:
         if: success() || failure()
         shell: bash
         run: |
-          xvfb-run -a -s '-screen 0 1024x768x24' python3 scripts/test_originals_ruffle.py --ruffle "$RUNNER_TEMP/ruffle/ruffle"
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups env HOME="$HOME" PATH="$PATH" xvfb-run -a -s '-screen 0 1024x768x24' python3 scripts/test_originals_ruffle.py --offline --ruffle "$RUNNER_TEMP/ruffle/ruffle"
+      - name: Record reviewed build inputs and actual capture bytes
+        if: success()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          for path in sorted(Path("build/originals").glob("*.json")):
+              print("ORIGINAL_RECORD " + path.read_text().replace("\n", " "))
+          for path in sorted(Path("build/originals-captures").glob("*.png")):
+              data = path.read_bytes()
+              print("ORIGINAL_IMAGE_START " + path.name + " " + hashlib.sha256(data).hexdigest())
+              encoded = base64.b64encode(data).decode("ascii")
+              for i in range(0, len(encoded), 120):
+                  print(encoded[i:i+120])
+              print("ORIGINAL_IMAGE_END")
+          print("ORIGINAL_RUNTIME " + Path("build/originals-captures/runtime-report.json").read_text().replace("\n", " "))
+          PY
       - name: Keep validation artifacts (not a release)
         if: always()
         uses: actions/upload-artifact@v4

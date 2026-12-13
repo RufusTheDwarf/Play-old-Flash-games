@@ -60,6 +60,8 @@ def build_game(binary, game, output):
         manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         target.replace(output / target.name)
         manifest.replace(output / manifest.name)
+    shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
+    shutil.copyfile(SOURCE / "licenses" / "HAXE-STDLIB.txt", output / "HAXE-STDLIB.txt")
     print(f"{game_id}: {len(payload)} bytes / {record['sha256']}")
 
 

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import socket
 import subprocess
 import tempfile
 import time
@@ -50,6 +51,34 @@ def send(window, *keys):
                    check=True, timeout=30)
 
 
+def hold(window, keys, seconds):
+    subprocess.run(["xdotool", "windowfocus", "--sync", window], check=True, timeout=10)
+    subprocess.run(["xdotool", "keydown", *keys], check=True, timeout=10)
+    try:
+        time.sleep(seconds)
+    finally:
+        subprocess.run(["xdotool", "keyup", *keys], check=True, timeout=10)
+
+
+def exercise(window, game):
+    # Use the normal input surface; no debug flags or model state injection.
+    if game == "neon-circuit":
+        send(window, "Right", "space")
+    elif game == "ember-depths":
+        hold(window, ["Right"], 0.35)
+        hold(window, ["Right", "space"], 0.32)
+    elif game == "static-defense":
+        send(window, "1", "2", "3", "space")
+        time.sleep(1.7)
+    elif game == "vector-drift":
+        hold(window, ["Up"], 1.5)
+    elif game == "signal-lost":
+        send(window, *SIGNAL_PATH[:4])
+    elif game == "orbital-siege":
+        time.sleep(1.45)
+        hold(window, ["space"], 0.5)
+
+
 def capture(window, target):
     subprocess.run(["import", "-window", window, str(target)], check=True, timeout=15)
     result = subprocess.check_output(["identify", "-format", "%w %h %k", str(target)], text=True)
@@ -88,14 +117,15 @@ def run_movie(engine, game, movie, profile, out, replay=False):
             capture(window, out / f"{game}-menu.png")
             send(window, "Return")
             wait_for(process, log, rf"ORIGINALS START {game}")
-            time.sleep(0.6)
+            exercise(window, game)
+            time.sleep(0.2)
             capture(window, out / f"{game}-gameplay.png")
             send(window, "p")
             wait_for(process, log, rf"ORIGINALS PAUSE {game}")
             send(window, "Return")
             wait_for(process, log, rf"ORIGINALS RESUME {game}")
             if game == "signal-lost":
-                send(window, *SIGNAL_PATH)
+                send(window, *SIGNAL_PATH[4:])
                 victory = wait_for(process, log, r"ORIGINALS END signal-lost 1 (\d+)")
                 score = int(victory.group(1))
                 if score <= 0:
@@ -118,7 +148,10 @@ def main():
     parser.add_argument("--ruffle", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("build/originals"))
     parser.add_argument("--captures", type=Path, default=Path("build/originals-captures"))
+    parser.add_argument("--offline", action="store_true", help="require a network namespace with only loopback")
     args = parser.parse_args()
+    if args.offline and any(name != "lo" for _, name in socket.if_nameindex()):
+        parser.error("Offline mode requires an isolated network namespace")
     engine = args.ruffle.resolve(strict=True)
     version = subprocess.check_output([str(engine), "--version"], text=True).strip()
     if not re.search(r"\b0\.8\.0\b", version):
@@ -136,9 +169,9 @@ def main():
                 if score != persisted:
                     raise RuntimeError(f"SharedObject round trip: {score} != {persisted}")
             results.append({"id": game, "menu": "passed", "start": "passed",
-                            "pause_resume": "passed", "shared_object_score": score})
+                            "pause_resume": "passed", "input_exercised": True, "shared_object_score": score})
             print(f"Ruffle smoke passed: {game}, saved score={score}", flush=True)
-    (out / "runtime-report.json").write_text(json.dumps({"ruffle": version, "games": results}, indent=2)+"\n",
+    (out / "runtime-report.json").write_text(json.dumps({"ruffle": version, "network_namespace": args.offline, "games": results}, indent=2)+"\n",
                                              encoding="utf-8")
 
 

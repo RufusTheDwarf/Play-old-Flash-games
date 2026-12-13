@@ -19,7 +19,7 @@ Six folders each contain a game.json descriptor, game class, cover SVG and READM
 | Signal Lost | Grid collision, two collected cells, panel and exit, step battery |
 | Orbital Siege | Rotation and cooldown, bullet/drone collisions, wave and shield state |
 
-The stage is 640x420 at 30 FPS, AVM2. Haxe 4.3.7, Python 3.11+, no Haxelib packages. See docs/ORIGINALS.md for references, compiler invocation and publication requirements. Output lives under build/originals and build/originals-captures; no generated SWFs or private save files belong in Git. Cover illustrations are explicitly not screenshots. The UI uses device fonts and deliberately contains no audio.
+The stage is 640x420 at 30 FPS, AVM2. The build enables native Flash trace output, not the Haxe overlay. Haxe 4.3.7, Python 3.11+, no Haxelib packages. See docs/ORIGINALS.md for references, compiler invocation and publication requirements. Output lives under build/originals and build/originals-captures; no generated SWFs or private save files belong in Git. Cover illustrations are explicitly not screenshots. The UI uses device fonts and deliberately contains no audio.
 
 ## Validation
 
@@ -32,7 +32,7 @@ python scripts/validate_originals.py --compare build/originals-repeat
 python scripts/build_originals.py --test
 ~~~
 
-Runtime integration: run scripts/test_originals_ruffle.py under Xvfb with the verified official Ruffle Linux v0.8.0 executable. The artifacts include SWF/JSON, actual screenshots and logs if generated successfully. Inspect the exact CI head before interpreting any result. Initial run [49158573647](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49158573647) reported a compilation step failure; see subsequent commits and runs for corrections. Do not infer successful runtime testing from the presence of source code.
+Runtime integration: run scripts/test_originals_ruffle.py under Xvfb with the verified official Ruffle Linux v0.8.0 executable. The artifacts include SWF/JSON, actual screenshots and logs if generated successfully. Inspect the exact CI head before interpreting any result. Initial run [49158573647](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49158573647) found unqualified static helper calls and Haxe's on-screen trace behavior. Fixed with explicit Model calls and -D native_trace. The subsequent [run 49158900943](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49158900943), commit c73805a, passed all steps: six SWFs built twice with identical bytes, six pure model campaigns completed, failure and scoring assertions passed, public catalog validated with two entries, all six opened and accepted start/pause/resume in Ruffle v0.8.0 on Linux. Signal Lost completed through real keyboard input and reopened with its native saved best score of 1575. The 12 captured menu/gameplay PNGs were reviewed as a contact sheet. The first runtime smoke used a failing proxy and deny flags, not an isolated network namespace. The next run adds normal gameplay actions, network namespace isolation and actual image provenance export. Inspect its result before claiming those checks passed.
 
 ## Remaining checks
 
