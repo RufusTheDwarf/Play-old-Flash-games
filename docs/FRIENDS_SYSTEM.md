@@ -140,7 +140,7 @@ docs/
 
 The [first social workflow](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49164990911) passed locked dependency installation, dependency audit, TypeScript, dry-run build, frontend syntax, both local D1 migration runs and the direct social service test suite. That suite exercises a SQLite-backed D1-shaped adapter with fictional actors; it is not a substitute for actual authenticated Worker or browser tests. See the latest branch run before relying on the result.
 
-The inherited phase 13 OTP inbox retrieval failure is a release blocker. The separate authenticated job is deliberately not marked optional. Browser capture files are produced by actual Playwright sessions only when authentication succeeds. No fabricated screenshots are included. See [workflow runs and captures](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/workflows/friends-system.yml).
+The inherited phase 13 OTP inbox retrieval failure is a release blocker. A separate signed-fixture job uses Better Auth's documented test utilities with a disposable local D1 database. It can exercise the unmodified production Worker authentication middleware and real Chromium UI without claiming that OTP delivery works. The fixture generator is never bundled into the Worker or exposed as a route. The separate authenticated job is deliberately not marked optional. Browser capture files are produced by actual Playwright sessions only when authentication succeeds. No fabricated screenshots are included. See [workflow runs and captures](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/workflows/friends-system.yml).
 
 ## 07 // Security and cost
 

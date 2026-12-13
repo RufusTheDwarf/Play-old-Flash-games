@@ -92,3 +92,44 @@ jobs:
           trap 'jobs -p | xargs -r kill' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
           BROWSER=${{ matrix.browser }} python web/tests/smoke.py
+
+  signed-fixture-integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/accounts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install playwright==1.65.3 && python -m playwright install --with-deps chromium
+      - name: Signed fixture sessions through the real Worker and browser
+        run: |
+          set -eu
+          export SOCIAL_FIXTURE_DIR="$(mktemp -d /tmp/flash-social-fixture-XXXXXX)"
+          export SOCIAL_FIXTURE_SECRET="$(openssl rand -hex 32)"
+          export SOCIAL_FIXTURE_FILE="$SOCIAL_FIXTURE_DIR/sessions.json"
+          trap 'jobs -p | xargs -r kill; rm -f .dev.vars; rm -rf "$SOCIAL_FIXTURE_DIR"' EXIT
+          printf 'BETTER_AUTH_SECRET=%s\n' "$SOCIAL_FIXTURE_SECRET" > .dev.vars
+          npx wrangler d1 migrations apply DB --local --persist-to "$SOCIAL_FIXTURE_DIR/database"
+          node tests/fixture-sessions.mjs
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to "$SOCIAL_FIXTURE_DIR/database" >/tmp/archive-social-worker.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/social-http.mjs
+          python tests/social-fixture-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-fixture-browser-captures
+          path: services/accounts/captures/friends-*.png
+          if-no-files-found: warn
