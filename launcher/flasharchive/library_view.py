@@ -115,7 +115,7 @@ def is_favorite(game, favorites):
 
 
 def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *,
-                  installed=False, favorites=False, available=False, imports=False):
+                  installed=False, favorites=False, available=False, imports=False, status_label=str):
     terms = query.casefold().split()
     visible = []
     for game in rows:
@@ -130,7 +130,8 @@ def filtered_rows(rows, query, category, sort_by, favorite_ids=(), *,
             continue
         fields = [game.get(key, '') for key in
                   ('title', 'original_title', 'creator', 'year', 'genre', 'series', '_status')]
-        fields.extend([*tags, *game.get('alternative_titles', []), *game.get('tags', [])])
+        fields.extend([*tags, *game.get('alternative_titles', []), *game.get('tags', []),
+                       status_label(game.get('_status', ''))])
         haystack = ' '.join(str(field) for field in fields).casefold()
         if all(term in haystack for term in terms):
             visible.append(game)
