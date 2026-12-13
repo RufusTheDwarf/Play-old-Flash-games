@@ -9,5 +9,5 @@ test("approved canonical IDs and derived paths",()=>{
  assert.throws(()=>validate({...catalog,games:[g,g]},{}));
  assert.throws(()=>validate({...catalog,games:[{...g,rights:{status:"unverified"}}]},{}));
 });
-test("search and category",()=>{assert.equal(filter([g],"example","Puzzle").length,1);assert.equal(filter([g],"example","Other").length,0);});
+test("search and category",()=>{assert.equal(filter([g],"example","Puzzle").length,1);assert.equal(filter([g],"example","Other").length,0);assert.equal(filter([{...g,title:"Z"},g],"","","recent")[0].title,"Z");});
 test("SWF signature and declared size",()=>{const data=new Uint8Array([70,87,83,8,8,0,0,0]);assert.equal(checkSwf(data),data);assert.throws(()=>checkSwf(new Uint8Array(8)));data[4]=9;assert.throws(()=>checkSwf(data));});

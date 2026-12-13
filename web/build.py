@@ -18,6 +18,9 @@ WEB = ROOT / "web"
 LIMIT = 25 * 1024 * 1024
 REPO = "RufusTheDwarf/Play-old-Flash-games"
 RUFFLE = "0.8.0"
+RUFFLE_ASSET = 769330301
+RUFFLE_SIZE = 10649994
+RUFFLE_SHA256 = "9c08a0220a79dbe410435499d576d7ce6d0f146b4691ceb1e4e4d46ed2cf0bc4"
 HOSTS = {"github.com", "api.github.com", "release-assets.githubusercontent.com",
          "objects.githubusercontent.com"}
 
@@ -78,9 +81,9 @@ def engine(out):
     name = f"ruffle-{RUFFLE}-web-selfhosted.zip"
     a = next(a for a in assets if a["name"] == name)
     digest = a.get("digest") or ""
-    if not digest.startswith("sha256:"):
-        raise ValueError("Upstream archive digest unavailable")
-    data = verified(a["browser_download_url"], a["size"], digest[7:])
+    if a["id"] != RUFFLE_ASSET or a["size"] != RUFFLE_SIZE or digest != "sha256:" + RUFFLE_SHA256:
+        raise ValueError("Pinned upstream archive identity mismatch")
+    data = verified(a["browser_download_url"], RUFFLE_SIZE, RUFFLE_SHA256)
     target = out / "ruffle"
     target.mkdir()
     with zipfile.ZipFile(io.BytesIO(data)) as archive:

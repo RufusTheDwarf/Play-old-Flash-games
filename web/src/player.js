@@ -17,5 +17,5 @@ export async function play(stage,bytes,name,quality){
   try {await element.ruffle().load({data:bytes,swfFileName:name,allowScriptAccess:false,allowNetworking:"internal",openUrlMode:"deny",quality,autoplay:"on"});}
   catch(e){element.remove();throw e;}
   if(!stage.isConnected){element.remove();return false;}
-  element.focus();return element.ruffle();
+  element.focus({preventScroll:true});return element.ruffle();
 }

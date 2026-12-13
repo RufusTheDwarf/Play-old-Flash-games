@@ -24,7 +24,7 @@ flowchart LR
   L --> S[Browser storage]
 ```
 
-The build reads catalog/games.json and the existing root validator. It verifies authorized, versioned GitHub assets against the release inventory, exact byte length and SHA-256. The browser checks movie bytes again before playback. No review queue or legacy archive SWFs are copied. Web compatibility is unverified until actual browser tests pass. Phase 11 games are unpublished and not added to the public collection.
+The build reads catalog/games.json and the existing root validator. It verifies authorized, versioned GitHub assets against the release inventory, exact byte length and SHA-256. The browser checks movie bytes again before playback. No review queue or legacy archive SWFs are copied. Web availability describes a verified asset, not full gameplay compatibility. Phase 11 games are unpublished and not added to the public collection.
 
 ## 02 // Run locally
 
@@ -60,7 +60,7 @@ web/
 
 ## 04 // Cloudflare Pages
 
-Use the repository root, build command `python -m pip install -r web/requirements-build.txt && python web/build.py`, output directory `web/dist`. Set PYTHON_VERSION to 3.12 if necessary. No account ID, secret, Worker or database is required. Routes use URL fragments, so direct game links work without rewrite rules. A 404 page handles unknown server paths. Each asset must fit the 25 MiB Pages limit. Ruffle is self-hosted with its upstream notices. Do not deploy a draft branch without approval. Rebuild when approved catalog metadata changes; removal requires a new deployment and review of previous accessible deployments.
+Use the repository root, build command `python -m pip install -r web/requirements-build.txt && python web/build.py`, output directory `web/dist`. Set PYTHON_VERSION to 3.12 if necessary. No account ID, secret, Worker or database is required. Routes use URL fragments, so direct game links work without rewrite rules. A 404 page handles unknown server paths. Each asset must fit the 25 MiB Pages limit. Ruffle is self-hosted with its upstream notices. The archive version, asset ID, byte count and SHA-256 are pinned. Do not deploy a draft branch without approval. Rebuild when approved catalog metadata changes; removal requires a new deployment and review of previous accessible deployments.
 
 ## 05 // Storage and compatibility
 
@@ -68,7 +68,11 @@ English and French navigation, local favorites, recent play history, theme and q
 
 ## 06 // Validation
 
-The GitHub Actions workflow builds the site and runs real Ruffle smoke tests on Chromium, Firefox and WebKit. Captures are uploaded as workflow artifacts. Initial CI failed installing an unavailable Playwright version; the pin has been corrected to 1.65.3. Results must be checked on the actual commit before claiming success. No Lighthouse score or genuine site screenshots are available at initial commit.
+The GitHub Actions workflow builds the site and runs real Ruffle smoke tests on Chromium, Firefox and WebKit. Captures are uploaded as workflow artifacts. The [successful run 49161026697](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49161026697) on commit e3d86776 passed Chromium, Firefox and WebKit, including canonical catalog validation, three model tests, real Ruffle playback loading, local SWF loading, favorites/history persistence, French navigation and responsive layout. Full gameplay and native SharedObject persistence have not been verified. The initial failures were corrected: unavailable Playwright pin and missing packaging dependency. Check the latest CI after further changes. No Lighthouse score has been measured.
+
+### Browser captures
+
+Actual browser screenshots (not mockups) from that run: [Chromium gallery](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49161026697/artifacts/16695352862), [Firefox gallery](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49161026697/artifacts/16695836388). The Chromium capture shows the Ruffle headless hardware acceleration warning. Artifacts have limited retention; new captures are produced on each run.
 
 ## 07 // Credits
 
