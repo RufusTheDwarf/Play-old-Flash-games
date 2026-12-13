@@ -1,0 +1,14 @@
+{
+  "id": "signal-lost",
+  "main": "SignalLost",
+  "title": "Signal Lost",
+  "category": "Adventure / Puzzle",
+  "summary": "Restore power to an abandoned facility.",
+  "description": "Navigate three grid-based sectors, recover two cells, activate the control panel and reach the exit before the battery runs out.",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "creator": "Flash Archive",
+  "publisher": "Onlyrutsuu",
+  "series": "Flash Archive Originals",
+  "year": 2026
+}

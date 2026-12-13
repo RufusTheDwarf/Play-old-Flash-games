@@ -1,0 +1,14 @@
+{
+  "id": "vector-drift",
+  "main": "VectorDrift",
+  "title": "Vector Drift",
+  "category": "Racing",
+  "summary": "Race winding courses against the clock.",
+  "description": "Steer through marked gates on three circuits, avoid the shoulders and preserve time. Faster clean runs yield more points.",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "creator": "Flash Archive",
+  "publisher": "Onlyrutsuu",
+  "series": "Flash Archive Originals",
+  "year": 2026
+}
