@@ -5,7 +5,7 @@ const ACCOUNT_ORIGIN="http://127.0.0.1:8787";
 export function accountTransfer(state,games,t,changed){
  const section=document.createElement("section"), h=document.createElement("h2");h.textContent=t("Optional account","Compte facultatif");section.append(h);
  const description=document.createElement("p");description.textContent=t("The account portal runs on a separate origin. Transfer your library explicitly using a JSON file. No personal SWF or native save is included.","Le portail de comptes utilise une origine séparée. Transférez votre bibliothèque explicitement avec un fichier JSON. Aucun SWF personnel ni sauvegarde native n’est inclus.");section.append(description);
- const a=document.createElement("a");a.textContent=t("Open account portal","Ouvrir le portail de comptes");a.href=ACCOUNT_ORIGIN;a.target="_blank";a.rel="noopener noreferrer";section.append(a);
+ const a=document.createElement("a");a.textContent=t("Open account portal","Ouvrir le portail de comptes");a.href=ACCOUNT_ORIGIN;a.target="_blank";a.rel="noopener noreferrer";if(["127.0.0.1","localhost"].includes(location.hostname))section.append(a);
  const ids=new Set(games.map(g=>g.id)), clean=(list,max)=>Array.isArray(list)?[...new Set(list.filter(id=>typeof id==="string"&&ids.has(id)))].slice(0,max):[];
  const label=document.createElement("label"),history=document.createElement("input");history.type="checkbox";label.append(history,document.createTextNode(t(" Include recent games"," Inclure les jeux récents")));section.append(label);
  const status=document.createElement("p");status.setAttribute("role","status");

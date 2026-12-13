@@ -40,7 +40,7 @@ async function deliver(env: Bindings, email: string, otp: string) {
  if (!response.ok) throw new Error("Email delivery unavailable");
 }
 
-export function makeAuth(env: Bindings) {
+export function makeAuth(env: Bindings, ctx: ExecutionContext) {
  return betterAuth({
   database: env.DB,
   secret: env.BETTER_AUTH_SECRET!,
@@ -50,7 +50,7 @@ export function makeAuth(env: Bindings) {
   emailAndPassword: {enabled:false},
   session: {expiresIn:604800, disableSessionRefresh:true, freshAge:300, cookieCache:{enabled:false}},
   user: {deleteUser:{enabled:true}},
-  advanced: {useSecureCookies:env.APP_MODE !== "local", defaultCookieAttributes:{httpOnly:true,sameSite:"strict"}, ipAddress:{disableIpTracking:true}},
+  advanced: {backgroundTasks:{handler:(promise)=>ctx.waitUntil(promise)}, useSecureCookies:env.APP_MODE !== "local", defaultCookieAttributes:{httpOnly:true,sameSite:"strict"}, ipAddress:{disableIpTracking:true}},
   rateLimit:{enabled:false}, // Durable application limits are applied before dispatch.
   logger:{disabled:true},
   telemetry:{enabled:false},

@@ -28,7 +28,7 @@ async function accountData(db:D1Database,id:string){
  return {profile,library:library?{revision:library.revision,data:JSON.parse(library.data)}:{revision:0,data:initial}};
 }
 export default {
- async fetch(req:Request,env:Bindings):Promise<Response>{
+ async fetch(req:Request,env:Bindings,ctx:ExecutionContext):Promise<Response>{
  try{
  const url=new URL(req.url), p=url.pathname, method=req.method;
  if(url.origin!==env.APP_ORIGIN || !configured(env))return error("service_unavailable",503);
@@ -36,7 +36,7 @@ export default {
  if(req.headers.has("Authorization") || (req.headers.get("Sec-Fetch-Site") && req.headers.get("Sec-Fetch-Site")!=="same-origin"))return error("origin",403);
  if(method!=="GET" && (req.headers.get("Origin")!==env.APP_ORIGIN || req.headers.get("X-Archive-Request")!=="1"))return error("origin",403);
  const body=method==="GET"?{}:await readBody(req);
- const auth=makeAuth(env);
+ const auth=makeAuth(env,ctx);
  if(p==="/api/v1/auth/request" || p==="/api/v1/auth/verify"){
   if(method!=="POST")return error("method",405);
   const email=typeof body.email==="string"?body.email.trim().toLowerCase():"";

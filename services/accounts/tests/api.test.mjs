@@ -6,7 +6,7 @@ async function call(path,method="GET",body,cookie="",headers={}){
 }
 async function login(email){
  assert.equal((await call("/auth/request","POST",{email})).status,200);
- const mail=await fetch("http://127.0.0.1:8026/mail?email="+encodeURIComponent(email));assert.equal(mail.status,200);
+ let mail;for(let i=0;i<40;i++){mail=await fetch("http://127.0.0.1:8026/mail?email="+encodeURIComponent(email));if(mail.ok)break;await new Promise(r=>setTimeout(r,250));}assert.equal(mail.status,200,"OTP delivery to local inbox");
  const otp=(await mail.text()).match(/\b\d{8}\b/)[0];
  const res=await call("/auth/verify","POST",{email,otp});assert.equal(res.status,200);
  assert.deepEqual(await res.json(),{ok:true});

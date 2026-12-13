@@ -3,6 +3,7 @@ import os
 import re
 import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -18,8 +19,15 @@ with sync_playwright() as p:
     page.get_by_label("Email", exact=True).fill(email)
     page.get_by_role("button", name="Send code").click()
     expect(page.get_by_role("status")).to_contain_text("Check your inbox")
-    with urllib.request.urlopen("http://127.0.0.1:8026/mail?email=" + email) as res:
-        otp = re.search(r"\b\d{8}\b", res.read().decode()).group()
+    for attempt in range(40):
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8026/mail?email=" + email) as res:
+                otp = re.search(r"\b\d{8}\b", res.read().decode()).group()
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404 or attempt == 39:
+                raise
+            time.sleep(0.25)
     page.get_by_label("Eight-digit code").fill(otp)
     page.get_by_role("button", name="Verify and sign in").click()
     expect(page.get_by_role("heading", name="My account")).to_be_visible()
