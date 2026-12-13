@@ -41,6 +41,8 @@ One Cargo package exposes reusable library functions and an independent executab
 ~~~text
 launcher-rust/
   Cargo.toml
+  Cargo.lock
+  rust-toolchain.toml
   README.md
   CODEX_HANDOFF.md
   docs/
@@ -62,26 +64,26 @@ See [technical decisions](docs/DECISIONS.md) for the GUI comparison, feasibility
 
 ## 03 / Build
 
-Install a recent stable Rust toolchain using [rustup](https://rustup.rs/). On Windows, use the MSVC toolchain with Visual Studio C++ Build Tools and the Windows SDK. On Linux, install the distribution's C compiler and linker (for example, build-essential on Debian/Ubuntu). Internet access is needed to resolve crates on the first build.
+Install [rustup](https://rustup.rs/). The project pins Rust 1.100.1 with rustfmt and Clippy in rust-toolchain.toml; Cargo.lock records the resolved dependency graph. On Windows, use the MSVC toolchain with Visual Studio C++ Build Tools and the Windows SDK. On Linux, install the distribution's C compiler and linker (for example, build-essential on Debian/Ubuntu). Internet access is needed to resolve crates on the first build.
 
 From the repository root:
 
 ~~~sh
 cd launcher-rust
-cargo +stable build --release
-cargo +stable run --release -- catalog ../catalog/games.json
-cargo +stable run --release -- catalog ../catalog/games.json "scout" title
+cargo build --locked --release
+cargo run --locked --release -- catalog ../catalog/games.json
+cargo run --locked --release -- catalog ../catalog/games.json "scout" title
 ~~~
 
 Use a copy of a profile or a temporary fixture first. Replace the example path and ID with an installed game. The profile directory is explicit; no automatic discovery or write access is needed.
 
 ~~~sh
-cargo run --release -- library /path/to/profile
-cargo run --release -- library /path/to/profile "" title "" favorites
-cargo run --release -- settings /path/to/profile
-cargo run --release -- verify /path/to/profile orbit-scout
-cargo run --release -- engine /path/to/profile
-cargo run --release -- plan /path/to/profile orbit-scout /path/to/ruffle-folder
+cargo run --locked --release -- library /path/to/profile
+cargo run --locked --release -- library /path/to/profile "" title "" favorites
+cargo run --locked --release -- settings /path/to/profile
+cargo run --locked --release -- verify /path/to/profile orbit-scout
+cargo run --locked --release -- engine /path/to/profile
+cargo run --locked --release -- plan /path/to/profile orbit-scout /path/to/ruffle-folder
 ~~~
 
 On Windows, use a quoted path such as `"$env:LOCALAPPDATA\FlashArchive"` in PowerShell, preferably pointing at a disposable copy instead. Use an explicit engine folder for a bundled installation. The plan prints JSON and does not execute anything. The local engine metadata digest is not independent proof of authenticity. Do not turn the plan into a shell command.
@@ -102,7 +104,7 @@ On Windows, use a quoted path such as `"$env:LOCALAPPDATA\FlashArchive"` in Powe
 | Artwork and cache | Metadata is preserved in JSON output | Image validation, private packs, offline cache |
 | GUI and internationalization | JSON CLI only | Desktop UI, translations and accessibility tests |
 | Graphics profiles | No argument overrides | Phase 08 profile validation and integration |
-| Packaging and signing | Source-only prototype | Installer, notices, reproducible lockfile, Authenticode |
+| Packaging and signing | Source-only prototype | Installer, notices, package reproducibility, Authenticode |
 
 The CLI reports whether verification was actually performed. A valid manifest is not an offer to download. Local metadata does not establish redistribution rights. All unknown user settings remain untouched; malformed metadata produces an error rather than an automatic repair.
 
@@ -110,9 +112,9 @@ The CLI reports whether verification was actually performed. A valid manifest is
 
 ~~~sh
 cargo fmt --all --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --all
-cargo build --release
+cargo clippy --locked --all-targets --all-features -- -D warnings
+cargo test --locked --all
+cargo build --locked --release
 ~~~
 
 The Windows and Linux workflow runs these checks and a catalog smoke test. Tests use temporary directories and original synthetic headers. No game distribution or binary execution is required.
@@ -123,7 +125,7 @@ The benchmark compares isolated JSON decoding, title/creator search, title sorti
 python benchmarks/compare.py target/release/flasharchive-preview ../catalog/games.json ../catalog/games.json --iterations 100
 ~~~
 
-On Windows add `.exe` to the binary path. For a larger workload use a local, non-distributed fixture and keep the same inputs for both implementations. The script checks the digest, size, row count and match count before printing timings. Repeat runs with warm and cold filesystem caches separately. No performance numbers have been measured in this phase's authoring environment.
+On Windows add `.exe` to the binary path. For a larger workload use a local, non-distributed fixture and keep the same inputs for both implementations. The script checks the digest, size, row count and match count before printing timings. Repeat runs with warm and cold filesystem caches separately. The [CI smoke run](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49147011488) executed this comparison on the two-entry catalog. It is a correctness and tooling check, not a representative performance baseline. See the handoff for observed timings and validation status.
 
 ## 06 / Security and compatibility
 

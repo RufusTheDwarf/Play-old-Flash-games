@@ -20,7 +20,7 @@ The stable launcher already separates Ruffle into another process. Replacing Pyt
 | SHA-256 | Stream bounded data, compare size and digest. Python's hashlib already uses native code; Rust is not automatically faster. A mutable manifest digest is not authenticity. |
 | Files and archives | Preserve versioned JSON and names. Add platform-aware zip/tar validation, collision and symlink rules, NTFS permissions, atomic commits and rollback before enabling writes. |
 | Portability | The preview uses standard filesystem APIs on Windows/Linux. Actual engine ABI, Linux display stack and Windows packaging need platform tests. |
-| Build and maintenance | Cargo improves dependency tracking, linting and tests. Compiling a full UI and maintaining a second stack has a cost. Pin the resolved dependency graph and toolchain after validation. |
+| Build and maintenance | Cargo improves dependency tracking, linting and tests. Compiling a full UI and maintaining a second stack has a cost. The preview pins its CI-resolved dependency graph and observed toolchain. |
 | Signing | Cargo builds do not sign executables. Preserve the existing pinned certificate verification path, sign and timestamp release artifacts, then compute checksums. No signing secret belongs in CI source. |
 | License | Original code remains GPL-3.0-or-later. MIT/Apache-2.0 dependencies can be compatible with GPLv3; review every resolved license, notices and corresponding source obligations before shipping. Ruffle remains independently licensed. |
 
@@ -59,4 +59,4 @@ Future write operations must use validated identifiers, platform-safe archive ex
 
 The comparison script uses the same bytes and row order, restricts search fields to ASCII to avoid casefold differences and checks match count and digest equality. Parsing is JSON decoding only. Sorting uses title and ID with missing-title ordering. Hashing includes path checks and a 64 KiB buffer in each implementation. It does not measure the entire Python launcher, full catalog validation, graphics or network speed. Hash backend, allocator, filesystem caching and OS-specific overhead can differ. Report machine, toolchain, OS, build mode, input and repetitions. The initial catalog has only two records and is not representative of a large library.
 
-No timings have been collected yet. A later benchmark should add larger deterministic fixtures, compare the full Python catalog validator and library join under equivalent conditions, and measure startup/RSS/CPU/package size with equivalent desktop functionality.
+CI collected smoke timings on the two-entry catalog (see the handoff); there is no representative desktop performance result. A later benchmark should add larger deterministic fixtures, compare the full Python catalog validator and library join under equivalent conditions, and measure startup/RSS/CPU/package size with equivalent desktop functionality.

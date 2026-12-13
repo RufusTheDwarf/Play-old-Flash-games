@@ -23,41 +23,31 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
+    timeout-minutes: 15
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: launcher-rust
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Install stable Rust
-        run: rustup update stable
-      - name: Install checks
-        run: rustup component add --toolchain stable rustfmt clippy
-      - name: Resolve dependencies
-        run: cargo +stable generate-lockfile
-      - name: Record resolved dependencies
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          echo LOCKFILE_START
-          cat Cargo.lock
-          echo LOCKFILE_END
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
       - name: Format
-        run: cargo +stable fmt --all --check
+        run: cargo fmt --all --check
       - name: Clippy
         if: success() || failure()
-        run: cargo +stable clippy --all-targets --all-features -- -D warnings
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - name: Tests
         if: success() || failure()
-        run: cargo +stable test --all
+        run: cargo test --locked --all
       - name: Release build
         if: success() || failure()
-        run: cargo +stable build --release
+        run: cargo build --locked --release
       - name: Catalog smoke test
         if: success() || failure()
-        run: cargo +stable run --release -- catalog ../catalog/games.json
+        run: cargo run --locked --release -- catalog ../catalog/games.json
       - name: Benchmark smoke test (Linux)
         if: (success() || failure()) && runner.os == 'Linux'
         run: python benchmarks/compare.py target/release/flasharchive-preview ../catalog/games.json ../catalog/games.json --iterations 10
