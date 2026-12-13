@@ -1,0 +1,29 @@
+name: Internationalization tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - '.github/workflows/i18n-tests.yml'
+  push:
+    branches: [phase-07-internationalization]
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r launcher/requirements.txt
+      - run: python scripts/validate_catalog.py
+      - run: python -m unittest discover -s tests -v
+      - working-directory: launcher
+        run: python -m unittest discover -s tests -v
