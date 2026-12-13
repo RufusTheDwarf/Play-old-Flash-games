@@ -34,3 +34,14 @@ def engine_asset(name):
         return False
     suffix = r'linux-x86_64\.tar\.gz' if linux() else r'windows-x86_64\.zip'
     return re.fullmatch(r'ruffle-[A-Za-z0-9._-]+-' + suffix, name) is not None
+
+def external_environment():
+    """Restore the system library path for a native child of a frozen launcher."""
+    env = dict(os.environ)
+    if linux() and getattr(sys, 'frozen', False):
+        original = env.pop('LD_LIBRARY_PATH_ORIG', None)
+        if original is None:
+            env.pop('LD_LIBRARY_PATH', None)
+        else:
+            env['LD_LIBRARY_PATH'] = original
+    return env
