@@ -424,12 +424,21 @@ class Window(QMainWindow):
                 self.artwork_online = False
                 self.network.setText(self.t('Catalog offline · cached' if self.remote.complete else 'Catalog offline'))
                 self.selection()
-            self.statusBar().showMessage(error or self.t(status), 15000)
+            self.statusBar().showMessage(self.t(error) if error else self.t(status), 15000)
             if status == 'Failed' and not job.quiet and not self.closing:
-                self.warn(error)
+                self.warn(self.t(error))
         self.update_controls()
         if self.closing and not self.jobs:
             QTimer.singleShot(0, self.close)
+
+    def confirm(self, title, text):
+        box = QMessageBox(QMessageBox.Icon.Question, title, text, parent=self)
+        box.setTextFormat(Qt.TextFormat.PlainText)
+        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        box.button(QMessageBox.StandardButton.Yes).setText(self.t('Yes'))
+        box.button(QMessageBox.StandardButton.No).setText(self.t('No'))
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        return box.exec() == QMessageBox.StandardButton.Yes
 
     def warn(self, text):
         box = QMessageBox(QMessageBox.Icon.Warning, NAME, text, parent=self)
@@ -760,7 +769,13 @@ class Window(QMainWindow):
         for name, items in library_view.detail_sections(self.selected).items():
             pane = QPlainTextEdit()
             pane.setReadOnly(True)
-            rows = [f'{self.t(key)}  {value}' for key, value in items if value is not None and value != '']
+            rows = []
+            for key, value in items:
+                if value is None or value == '':
+                    continue
+                if key in ('Compatibility', 'Offline', 'Redistribution', 'Availability'):
+                    value = self.t(str(value))
+                rows.append(f'{self.t(key)}  {value}')
             pane.setPlainText('\n\n'.join(rows) or self.t('No information recorded.'))
             tabs.addTab(pane, self.t(name))
         layout.addWidget(tabs, 1)
@@ -897,14 +912,14 @@ class Window(QMainWindow):
         prompt = self.t('Install the catalog build of {title} ({version})?\n\n'
                         'The existing SWF and saves are kept. Save compatibility depends on the game.',
                         title=game['title'], version=version)
-        if QMessageBox.question(self, self.t('Install updated game'), prompt) == QMessageBox.StandardButton.Yes:
+        if self.confirm(self.t('Install updated game'), prompt):
             self.install_entry(game)
 
     def remove_game(self):
         game = self.selected
         if not game or not self.remove_button.isEnabled():
             return
-        if QMessageBox.question(self, self.t('Uninstall game'), self.t('Remove the installed SWF for {title}?\nGame saves are kept.', title=game['title'])) == QMessageBox.StandardButton.Yes:
+        if self.confirm(self.t('Uninstall game'), self.t('Remove the installed SWF for {title}?\nGame saves are kept.', title=game['title'])):
             self.run_job('library', lambda *_: core.remove_game(game['_local']['id']), lambda _: self.load_library())
 
     def poll_games(self):
@@ -988,11 +1003,11 @@ class Window(QMainWindow):
             self.install_engine(asset)
 
     def install_engine(self, asset, automatic=False):
-        if not automatic and QMessageBox.question(
-            self, self.t('Install Ruffle'),
+        if not automatic and not self.confirm(
+            self.t('Install Ruffle'),
             self.t('Install official Ruffle {tag} from GitHub?\n'
                    'The new version becomes active for the next game launched.', tag=asset['tag']),
-        ) != QMessageBox.StandardButton.Yes:
+        ):
             return
         self.transfer(
             asset['name'], asset['size'],
@@ -1033,10 +1048,10 @@ class Window(QMainWindow):
             return
 
         def done(path):
-            if not self.closing and QMessageBox.question(
-                self, self.t('Run verified installer'),
+            if not self.closing and self.confirm(
+                self.t('Run verified installer'),
                 self.t('Windows validated the trusted publisher for {tag}. Close Flash Archive and run Setup?', tag=tag),
-            ) == QMessageBox.StandardButton.Yes:
+            ):
                 self.installer_candidate = (path, asset)
                 self.close()
 
@@ -1079,6 +1094,8 @@ def main():
     app.setOrganizationName(PUBLISHER)
     app.setStyle('Fusion')
     app.setFont(QFont('Tahoma', 9))
+    raw = core.read_json(core.DATA / 'settings.json', {})
+    t = translator(raw.get('language') if isinstance(raw, dict) else None)
     try:
         core.DATA.mkdir(parents=True, exist_ok=True)
         log_dir = core.DATA / 'logs'
@@ -1089,12 +1106,12 @@ def main():
         lock = QLockFile(str(core.DATA / 'launcher.lock'))
         lock.setStaleLockTime(0)
         if not lock.tryLock(0):
-            QMessageBox.warning(None, NAME, 'The Flash Archive library is already open or cannot be locked.')
+            QMessageBox.warning(None, NAME, t('The Flash Archive library is already open or cannot be locked.'))
             return 1
         app.setStyleSheet((core.ASSETS / 'dark.qss').read_text(encoding='utf-8'))
         window = Window()
     except OSError as exc:
-        QMessageBox.critical(None, NAME, f'Could not open local storage: {exc}')
+        QMessageBox.critical(None, NAME, t('Could not open local storage: {error}', error=exc))
         return 1
     window.show()
     code = app.exec()
@@ -1104,6 +1121,6 @@ def main():
         try:
             releases.run_installer(path, asset)
         except OPERATION_ERRORS as exc:
-            QMessageBox.warning(None, NAME, f'Could not start Setup: {exc}')
+            QMessageBox.warning(None, NAME, window.t('Could not start Setup: {error}', error=exc))
             return 1
     return code
