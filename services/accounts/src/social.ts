@@ -23,10 +23,12 @@ export async function socialExport(db:D1Database,id:string){
   db.prepare("SELECT p.public_id,e.state,e.created_at,CASE WHEN e.sender_id=e.owner_id THEN 'outgoing' ELSE 'incoming' END AS direction FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id WHERE e.owner_id=?").bind(id),
   db.prepare("SELECT game_id,created_at FROM social_activity WHERE user_id=? AND created_at>unixepoch()-2592000 ORDER BY created_at DESC LIMIT 1000").bind(id),
   db.prepare("SELECT p.public_id FROM social_blocks b JOIN social_preferences p ON p.user_id=b.target_id WHERE b.owner_id=?").bind(id),
-  db.prepare("SELECT kind,game_id,created_at,expires_at FROM social_shares WHERE sender_id=? AND expires_at>unixepoch()").bind(id),
-  db.prepare("SELECT kind,reason,game_id,created_at FROM social_reports WHERE reporter_id=?").bind(id)
+  db.prepare("SELECT s.id,s.kind,s.game_id,s.created_at,s.expires_at,p.public_id FROM social_shares s JOIN social_people p ON p.user_id=s.recipient_id JOIN social_contacts e ON e.owner_id=s.sender_id AND e.peer_id=s.recipient_id AND e.state='friends' WHERE s.sender_id=? AND s.expires_at>unixepoch()").bind(id),
+  db.prepare("SELECT kind,reason,game_id,created_at FROM social_reports WHERE reporter_id=?").bind(id),
+  db.prepare("SELECT s.id,s.kind,s.game_id,s.created_at,s.expires_at,p.public_id FROM social_shares s JOIN social_people p ON p.user_id=s.sender_id JOIN social_contacts e ON e.owner_id=s.recipient_id AND e.peer_id=s.sender_id AND e.state='friends' WHERE s.recipient_id=? AND s.expires_at>unixepoch()").bind(id),
+  db.prepare("SELECT n.id,n.kind,n.created_at,n.read_at,n.share_id,s.game_id,p.public_id FROM social_notifications n JOIN social_contacts e ON e.owner_id=n.recipient_id AND e.peer_id=n.actor_id JOIN social_people p ON p.user_id=n.actor_id JOIN social_people me ON me.user_id=n.recipient_id LEFT JOIN social_shares s ON s.id=n.share_id WHERE n.recipient_id=? AND n.created_at>unixepoch()-2592000 AND ((n.kind='request' AND e.state='pending' AND e.sender_id=n.actor_id AND me.notify_requests=1) OR (n.kind='accepted' AND e.state='friends' AND me.notify_requests=1) OR (n.kind IN ('recommendation','invitation') AND e.state='friends' AND me.notify_shares=1 AND s.expires_at>unixepoch()))").bind(id)
  ]);
- return {preferences:rows[0].results[0]??null,relations:rows[1].results,activity:rows[2].results,blocks:rows[3].results,sent_shares:rows[4].results,reports:rows[5].results};
+ return {preferences:rows[0].results[0]??null,relations:rows[1].results,activity:rows[2].results,blocks:rows[3].results,sent_shares:rows[4].results.filter(r=>available(r.game_id)),reports:rows[5].results,received_shares:rows[6].results.filter(r=>available(r.game_id)),notifications:rows[7].results.filter(r=>r.game_id===null||available(r.game_id))};
 }
 export async function cleanSocial(db:D1Database){
  await db.batch([

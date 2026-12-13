@@ -55,7 +55,7 @@ with sync_playwright() as p:
     a.get_by_role("button", name="Friends list").click()
     expect(a.get_by_text("@browser_b")).to_be_visible()
     a.get_by_role("button", name="Recommend", exact=True).click()
-    expect(a.get_by_role("status").last).to_contain_text("Sent")
+    expect(a.locator(".social-status")).to_contain_text("Sent")
     a.screenshot(path=str(out / "friends-list.png"), full_page=True)
     b.get_by_role("button", name="Notifications", exact=True).click()
     expect(b.get_by_text("Game recommendation", exact=True)).to_be_visible()

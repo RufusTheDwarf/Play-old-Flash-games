@@ -137,3 +137,18 @@ test("bounded search and list queries against 500 fictional profiles",async()=>{
  assert.equal((await s.call("alice","/search?q=fixture")).data.items.length,0);
  assert.equal((await s.call("alice","/search?q=fixture_0001&offset=501")).status,400);
 });
+
+test("incoming request pagination and notification cap with fictional fan-in",async()=>{
+ const s=setup();await s.init();
+ const insertUser=s.db.prepare("INSERT INTO user(id,name,email,emailVerified,createdAt,updatedAt) VALUES(?,?,?,1,?,?)");
+ const insertProfile=s.db.prepare("INSERT INTO profiles(user_id,username,display_name,visibility) VALUES(?,?,?,'public')");
+ const insertPrefs=s.db.prepare("INSERT INTO social_preferences(user_id,enabled,discoverable,profile_scope) VALUES(?,1,1,'public')");
+ for(let i=0;i<45;i++){const id="peer_"+String(i).padStart(3,"0");insertUser.run(id,id,id+"@example.test","2026-01-01","2026-01-01");insertProfile.run(id,id,id);insertPrefs.run(id);assert.equal((await s.call(id,"/requests","POST",{target:s.ids.alice})).status,200);}
+ const first=(await s.call("alice","/friends?kind=incoming")).data;assert.equal(first.items.length,20);assert.equal(first.next,20);
+ const second=(await s.call("alice","/friends?kind=incoming&offset=20")).data;assert.equal(second.items.length,20);
+ const third=(await s.call("alice","/friends?kind=incoming&offset=40")).data;assert.equal(third.items.length,5);assert.equal(third.next,null);
+ assert.equal(new Set([...first.items,...second.items,...third.items].map(x=>x.public_id)).size,45);
+ const notifications=(await s.call("alice","/notifications")).data;assert.equal(notifications.items.length,20);assert.equal(notifications.next,20);
+ const ins=s.db.prepare("INSERT INTO social_notifications(recipient_id,actor_id,kind) VALUES('alice','bob','request')");for(let i=0;i<510;i++)ins.run();
+ assert.equal(s.db.prepare("SELECT count(*) n FROM social_notifications WHERE recipient_id='alice'").get().n,500);
+});

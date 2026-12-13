@@ -16,7 +16,7 @@ export function renderSocial(main,api,t,account){
  const msg=x=>{status.textContent=x;};
  const report=e=>{const labels=errors[e.message];msg(labels?t(...labels):t("Request failed. Refresh and try again.","Échec de la requête. Actualisez et réessayez."));};
  const route=(path,method="GET",body)=>api("/social"+path,method,body);
- const btn=(label,fn)=>{const b=el("button",label);b.type="button";b.onclick=async()=>{if(pending)return;pending=true;b.disabled=true;msg("");try{await fn();}catch(e){report(e);}finally{pending=false;b.disabled=false;}};return b;};
+ const btn=(label,fn)=>{const b=el("button",label);b.type="button";b.disabled=pending;b.onclick=async()=>{if(pending)return;pending=true;panel.setAttribute("aria-busy","true");for(const c of panel.querySelectorAll("button"))c.disabled=true;msg("");try{await fn();}catch(e){report(e);}finally{pending=false;panel.removeAttribute("aria-busy");for(const c of panel.querySelectorAll("button"))c.disabled=false;}};return b;};
  const select=(parent,label,options,value)=>{const l=el("label",label),s=el("select");for(const [v,n] of options){const o=el("option",n);o.value=v;s.append(o);}s.value=value;l.append(s);parent.append(l);return s;};
  const field=(parent,label,value="")=>{const l=el("label",label),i=el("input");i.value=value;l.append(i);parent.append(l);return i;};
  const check=(parent,label,value)=>{const l=el("label"),i=el("input");i.type="checkbox";i.checked=Boolean(value);l.append(i,document.createTextNode(" "+label));parent.append(l);return i;};

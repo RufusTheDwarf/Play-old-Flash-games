@@ -155,6 +155,7 @@ CREATE TRIGGER social_privacy_changed AFTER UPDATE ON social_preferences BEGIN
 END;
 CREATE TRIGGER social_share_guard BEFORE INSERT ON social_shares BEGIN
  SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=NEW.sender_id AND peer_id=NEW.recipient_id AND state='friends')
+ OR (SELECT count(*) FROM social_shares WHERE recipient_id=NEW.recipient_id AND expires_at>unixepoch())>=500
  OR EXISTS(SELECT 1 FROM social_share_cooldowns WHERE sender_id=NEW.sender_id AND recipient_id=NEW.recipient_id AND kind=NEW.kind AND game_id=NEW.game_id AND until_at>unixepoch())
  THEN RAISE(ABORT,'social_denied') END;
 END;
@@ -173,4 +174,12 @@ CREATE TABLE social_moderation_events (
 CREATE INDEX moderation_expiry ON social_moderation_events(created_at);
 CREATE TRIGGER social_suspension_audit AFTER UPDATE OF suspended ON social_preferences WHEN NEW.suspended<>OLD.suspended BEGIN
  INSERT INTO social_moderation_events(target_id,action) VALUES(NEW.user_id,CASE WHEN NEW.suspended=1 THEN 'suspend' ELSE 'restore' END);
+END;
+
+-- Bound retained notifications even when many friends interact with the same recipient.
+CREATE TRIGGER social_notification_cap AFTER INSERT ON social_notifications BEGIN
+ DELETE FROM social_notifications WHERE id IN (
+  SELECT id FROM social_notifications WHERE recipient_id=NEW.recipient_id
+  ORDER BY created_at DESC,id DESC LIMIT -1 OFFSET 500
+ );
 END;
