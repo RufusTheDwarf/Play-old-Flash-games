@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, artwork_pack, collections, core, library_view, releases, runtime
+from . import artwork, artwork_pack, collections, core, library_view, performance, releases, runtime
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
@@ -73,6 +73,7 @@ class Job(QRunnable):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
+        started_at = time.perf_counter()
         self.setWindowTitle(f'{APP_NAME}  |  {EDITION}')
         self.setWindowIcon(QIcon(str(core.ASSETS / 'flasharchive.ico')))
         self.resize(1100, 700)
@@ -82,7 +83,8 @@ class Window(QMainWindow):
         self.jobs = {}
         self.closing = False
         self.artwork_cache = OrderedDict()
-        self.artwork_misses = set()
+        self.artwork_misses = performance.RecentMisses()
+        self.preview_render_key = None
         self.artwork_retry = None
         self.pending_artwork = None
         self.artwork_online = False
@@ -140,17 +142,20 @@ class Window(QMainWindow):
         self.count = label('', 'statusText')
         for widget in (self.count, self.network, label(f'v{VERSION}', 'statusText')):
             self.statusBar().addPermanentWidget(widget)
+        self.nav.blockSignals(True)
+        self.nav.setCurrentRow(ALL)
+        self.nav.blockSignals(False)
         self.load_library()
         self.load_engines()
-        self.nav.setCurrentRow(0)
         self.statusBar().showMessage(warning or 'Ready')
         self.poll_timer = QTimer(self)
         self.poll_timer.timeout.connect(self.poll_games)
-        self.poll_timer.start(700)
+        self.poll_timer.setInterval(700)
         self.check_timer = QTimer(self)
         self.check_timer.timeout.connect(self.check_updates)
         self.set_check_interval()
         QTimer.singleShot(0, self.startup)
+        LOG.info('Window construction: %.1f ms', (time.perf_counter() - started_at) * 1000)
 
     def make_header(self):
         header = QFrame()
@@ -312,6 +317,7 @@ class Window(QMainWindow):
         library = self.menuBar().addMenu('&Library')
         library.addAction('Play / Download', self.play_or_install, 'Ctrl+Return')
         library.addAction('Toggle favorite', self.toggle_favorite)
+        self.game_profile_action = library.addAction('Game performance...', partial(self.edit_performance, True))
         self.local_artwork_menu = library.addMenu('Set local artwork')
         for kind in artwork_pack.ROLES:
             self.local_artwork_menu.addAction(kind.capitalize() + '...', partial(self.set_local_artwork, kind))
@@ -322,6 +328,7 @@ class Window(QMainWindow):
         tools = self.menuBar().addMenu('&Tools')
         tools.addAction('Check for Updates', partial(self.check_updates, manual=True))
         tools.addAction('Manage Ruffle', partial(self.nav.setCurrentRow, SETTINGS))
+        tools.addAction('Default performance...', partial(self.edit_performance, False))
         self.cancel_action = tools.addAction('Cancel transfer', self.cancel_transfer)
         help_menu = self.menuBar().addMenu('&Help')
         help_menu.addAction('Project on GitHub', partial(self.open_link, f'https://github.com/{REPO}'))
@@ -347,6 +354,59 @@ class Window(QMainWindow):
             self.list_title.setText(SECTIONS[index])
             self.update_categories()
             self.refresh()
+
+    def edit_performance(self, per_game, checked=False):
+        game = self.selected
+        if self.closing or (per_game and not (game and game['_aliases'])):
+            return
+        game_id = game['id'] if per_game else None
+        values = performance.normalize_settings(self.values['performance'])
+        profile = values['games'].get(game_id, {}) if per_game else values['default']
+        dialog = QDialog(self)
+        dialog.setWindowTitle('Game performance' if per_game else 'Default performance')
+        layout = QVBoxLayout(dialog)
+        if per_game:
+            layout.addWidget(label(game['title']))
+        note = label('Applies to the next launch. Overrides are verified for Ruffle v0.8.0. '
+                     'GPU support depends on the system. Quality is a stage preference, not an FPS guarantee.')
+        note.setWordWrap(True)
+        layout.addWidget(note)
+        form = QFormLayout()
+        names = {
+            'graphics': 'Graphics backend', 'power': 'GPU power preference', 'quality': 'Stage quality',
+        }
+        labels = {
+            'ruffle': 'Use Ruffle preferences', 'default': 'Automatic backend', 'vulkan': 'Vulkan',
+            'dx12': 'Direct3D 12', 'gl': 'OpenGL', 'low': 'Low', 'medium': 'Medium', 'high': 'High',
+        }
+        controls = {}
+        for key, options in performance.OPTIONS.items():
+            combo = QComboBox()
+            if per_game:
+                inherited = values['default'].get(key, 'ruffle')
+                combo.addItem(f'Inherit ({labels[inherited]})', '')
+            for option in options:
+                if option == 'dx12' and sys.platform != 'win32':
+                    continue
+                combo.addItem(labels[option], option)
+            combo.setCurrentIndex(max(0, combo.findData(profile.get(key, '' if per_game else 'ruffle'))))
+            controls[key] = combo
+            form.addRow(names[key], combo)
+        layout.addLayout(form)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save |
+                                   QDialogButtonBox.StandardButton.Cancel |
+                                   QDialogButtonBox.StandardButton.Reset)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        def reset():
+            for combo in controls.values():
+                combo.setCurrentIndex(0)
+        buttons.button(QDialogButtonBox.StandardButton.Reset).clicked.connect(reset)
+        layout.addWidget(buttons)
+        dialog.resize(460, 250)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            updated = {key: combo.currentData() for key, combo in controls.items()}
+            self.save_setting('performance', performance.set_profile(values, game_id, updated))
 
     def save_setting(self, key, value):
         updated = {**self.values, key: value}
@@ -491,7 +551,9 @@ class Window(QMainWindow):
             available=section == AVAILABLE, imports=section == IMPORTS,
         )
         self.rows = rows
+        favorites = set(self.values['favorites'])
         self.table.blockSignals(True)
+        self.table.setUpdatesEnabled(False)
         self.table.clearContents()
         self.table.setRowCount(len(rows))
         select = 0
@@ -504,13 +566,14 @@ class Window(QMainWindow):
                 item = QTableWidgetItem(str(value))
                 item.setToolTip(str(value))
                 if column == 0:
-                    if library_view.is_favorite(game, self.values['favorites']):
+                    if library_view.is_favorite(game, favorites):
                         item.setText(f'★ {value}')
                     item.setIcon(self.game_icon(game))
                 self.table.setItem(row, column, item)
         if rows:
             self.table.selectRow(select)
         self.table.blockSignals(False)
+        self.table.setUpdatesEnabled(True)
         self.count.setText(f'{len(rows)} shown · {len(self.local)} installed')
         self.selection()
 
@@ -687,17 +750,16 @@ class Window(QMainWindow):
         image = self.preview_choice.currentData()
         exact = self.cached_artwork(image)
         cached = exact
-        if cached:
-            picture = cached[0].scaled(
-                max(1, self.preview.width() - 8), 196,
-                Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation,
-            )
-            self.preview.setToolTip(self.preview_choice.currentText())
-        else:
-            picture = self.placeholder.scaled(65, 65, Qt.AspectRatioMode.KeepAspectRatio)
-            self.preview.setToolTip('Flash Archive placeholder')
-        self.preview.setFixedHeight(max(70, picture.height() + 2))
-        self.preview.setPixmap(picture)
+        source = cached[0] if cached else self.placeholder
+        width, height = (max(1, self.preview.width() - 8), 196) if cached else (65, 65)
+        render_key = (source.cacheKey(), width, height, bool(cached))
+        if render_key != self.preview_render_key:
+            picture = source.scaled(width, height, Qt.AspectRatioMode.KeepAspectRatio,
+                                    Qt.TransformationMode.SmoothTransformation)
+            self.preview_render_key = render_key
+            self.preview.setFixedHeight(max(70, picture.height() + 2))
+            self.preview.setPixmap(picture)
+        self.preview.setToolTip(self.preview_choice.currentText() if cached else 'Flash Archive placeholder')
         self.preview_button.setVisible(bool(image) and not exact)
 
     def load_screenshot(self):
@@ -762,6 +824,7 @@ class Window(QMainWindow):
         self.import_action.setEnabled(not mutating and not self.closing)
         self.sync_button.setEnabled('catalog' not in self.jobs and not self.closing)
         self.favorite_button.setEnabled(bool(game and game['_aliases']) and not self.closing)
+        self.game_profile_action.setEnabled(bool(game and game['_aliases']) and not self.closing)
         favorite = game and library_view.is_favorite(game, self.values['favorites'])
         self.favorite_button.setText('Unfavorite' if favorite else 'Favorite')
         self.remove_button.setEnabled(bool(game and game['_installed']) and not mutating and not playing and not launching)
@@ -834,12 +897,15 @@ class Window(QMainWindow):
         if not game or not self.play_button.isEnabled():
             return
         if game['_installed']:
+            profile = performance.effective_profile(self.values['performance'], game['id'])
             def started(process):
                 self.processes[game['id']] = process
+                if not self.poll_timer.isActive():
+                    self.poll_timer.start()
                 self.refresh()
                 self.statusBar().showMessage(f'Playing {game["title"]}', 5000)
 
-            self.run_job('launch', lambda *_: runtime.play(game['_local']), started)
+            self.run_job('launch', lambda *_: runtime.play(game['_local'], profile=profile), started)
         elif game['_remote']:
             self.install_entry(game)
 
@@ -887,14 +953,19 @@ class Window(QMainWindow):
             self.run_job('library', lambda *_: core.remove_game(game['_local']['id']), lambda _: self.load_library())
 
     def poll_games(self):
+        changed = False
         for game_id, process in tuple(self.processes.items()):
             status = process.poll()
             if status is not None:
                 del self.processes[game_id]
-                self.refresh()
+                changed = True
                 if status:
                     self.statusBar().showMessage(f'Ruffle exited with code {status}.', 12000)
                     LOG.warning('Ruffle process exited with code %d', status)
+        if changed:
+            self.refresh()
+        if not self.processes:
+            self.poll_timer.stop()
 
     def load_engines(self):
         self.current_runtime = runtime.current_engine()
