@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { makeAuth,configured,type Bindings } from "./auth";
 import { games,initial,record,validateLibrary,validateProfile } from "./library";
+import { socialRoute, socialExport, cleanSocial } from "./social";
 
 const security = {"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",
  "Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -60,6 +61,11 @@ export default {
  if(!s || !s.user.emailVerified)return error("unauthenticated",401);
  const id=s.user.id, db=env.DB;
  if(method!=="GET" && !await rate(env,"write:"+id,120,600))return error("rate_limit",429);
+ if(p.startsWith("/api/v1/social/")){
+  const search=p==="/api/v1/social/search";
+  if(!await rate(env,"social:"+(search?"search:":method==="GET"?"read:":"write:")+id,search?10:method==="GET"?60:30,60))return error("rate_limit",429);
+  return await socialRoute(db,id,url,method,body,json,error);
+ }
  if(p==="/api/v1/account" && method==="GET")return json({id,email:s.user.email,createdAt:s.user.createdAt,...await accountData(db,id),games});
  if(p==="/api/v1/account/profile" && method==="PUT"){
   const v=validateProfile(body);
@@ -85,7 +91,7 @@ export default {
   else return error("invalid_session",400);
   return json({ok:true});
  }
- if(p==="/api/v1/account/export" && method==="GET")return json({version:1,user:{id,email:s.user.email,createdAt:s.user.createdAt},...await accountData(db,id)});
+ if(p==="/api/v1/account/export" && method==="GET")return json({version:1,user:{id,email:s.user.email,createdAt:s.user.createdAt},...await accountData(db,id),social:await socialExport(db,id)});
  if(p==="/api/v1/account/delete" && method==="POST"){
   if(body.confirm!=="DELETE" || Date.now()-new Date(s.session.createdAt).getTime()>300000)return error("recent_sign_in_required",403);
   // Cascading foreign keys remove profile, library, sessions and account records.
@@ -100,6 +106,7 @@ export default {
  async scheduled(_event:ScheduledController,env:Bindings){
   if(!configured(env))return;
   const now=new Date().toISOString();
+  await cleanSocial(env.DB);
   await env.DB.batch([env.DB.prepare("DELETE FROM verification WHERE expiresAt<?").bind(now),env.DB.prepare("DELETE FROM session WHERE expiresAt<?").bind(now),env.DB.prepare("DELETE FROM rate_windows WHERE window<?").bind(Math.floor(Date.now()/1000)-172800)]);
  }
 };
