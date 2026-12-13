@@ -5,7 +5,6 @@ import os
 import re
 import stat
 import subprocess
-import shutil
 import tarfile
 import zipfile
 from pathlib import Path
@@ -255,4 +254,4 @@ def play(game):
         '--save-directory', str(core.DATA / 'saves'),
         '--config', str(core.DATA / 'ruffle-config'),
         '--cache-directory', str(core.DATA / 'ruffle-cache'), str(movie),
-    ], cwd=folder, shell=False)
+    ], cwd=folder, shell=False, env=platforms.external_environment())
