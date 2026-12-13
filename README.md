@@ -232,6 +232,8 @@ The first edition uses a compact game list and details panel, a dark Qt styleshe
 
 See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and file handling.
 
+Development preview: [Phase 10 // Rust Migration](launcher-rust/README.md) documents an independent, read-only Rust core. The Python Desktop Edition remains the stable launcher.
+
 ### GitHub collection discovery
 
 At startup and on **Refresh catalog**, the launcher loads the approved catalog and paginates the releases and assets of this repository. Stable collections use tags such as catalog-0.2.0. A GitHub SWF appears as installable only when the approved catalog and release asset agree on its URL, SHA-256 and size, and on its asset ID when recorded. The Discoveries view lists files that need attention. Bloons Tower Defense appears there with unverified redistribution rights.

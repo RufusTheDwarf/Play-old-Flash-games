@@ -1,0 +1,49 @@
+name: Rust migration preview
+
+on:
+  push:
+    branches: [phase-10-rust-migration]
+    paths:
+      - 'launcher-rust/**'
+      - 'catalog/**'
+      - '.github/workflows/phase-10-rust.yml'
+  pull_request:
+    paths:
+      - 'launcher-rust/**'
+      - 'catalog/**'
+      - '.github/workflows/phase-10-rust.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: launcher-rust
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        run: rustup update stable
+      - name: Install checks
+        run: rustup component add --toolchain stable rustfmt clippy
+      - name: Format
+        run: cargo +stable fmt --all --check
+      - name: Clippy
+        if: success() || failure()
+        run: cargo +stable clippy --all-targets --all-features -- -D warnings
+      - name: Tests
+        if: success() || failure()
+        run: cargo +stable test --all
+      - name: Release build
+        if: success() || failure()
+        run: cargo +stable build --release
+      - name: Catalog smoke test
+        if: success() || failure()
+        run: cargo +stable run --release -- catalog ../catalog/games.json
