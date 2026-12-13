@@ -32,6 +32,7 @@ export async function cleanSocial(db:D1Database){
  await db.batch([
   db.prepare("DELETE FROM social_relations WHERE state='pending' AND created_at<=unixepoch()-1209600"),
   db.prepare("DELETE FROM social_cooldowns WHERE until_at<=unixepoch()"),
+  db.prepare("DELETE FROM social_share_cooldowns WHERE until_at<=unixepoch()"),
   db.prepare("DELETE FROM social_presence WHERE updated_at<=unixepoch()-300"),
   db.prepare("DELETE FROM social_activity WHERE created_at<=unixepoch()-2592000"),
   db.prepare("DELETE FROM social_shares WHERE expires_at<=unixepoch()"),
@@ -112,7 +113,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
   const x=peer.user_id;
   const filter="low_id=min(?,?) AND high_id=max(?,?) AND EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=? AND peer_id=?)";
   const params=[id,x,id,x,id,x];
-  const statement=body.action==="accept"?"UPDATE social_relations SET state='friends' WHERE "+filter+" AND state='pending' AND sender_id<>?":
+  const statement=body.action==="accept"?"UPDATE social_relations SET state='friends',created_at=unixepoch() WHERE "+filter+" AND state='pending' AND sender_id<>?":
    "DELETE FROM social_relations WHERE "+filter+(body.action==="remove"?" AND state='friends'":body.action==="cancel"?" AND state='pending' AND sender_id=?":" AND state='pending' AND sender_id<>?");
   const changed=await sql(statement,...params,...(body.action==="remove"?[]:[id])).run();
   return changed.meta.changes?ok():unavailable();
@@ -131,7 +132,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  }
  if(p==="/activity"&&method==="GET"){
   const own=url.searchParams.get("own")==="1";
-  const rows=await all("SELECT a.id,a.game_id,a.created_at,"+publicFields+" FROM social_activity a JOIN social_people p ON p.user_id=a.user_id WHERE p.activity_enabled=1 AND a.created_at>unixepoch()-2592000 AND "+(own?"a.user_id=?":"EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=? AND peer_id=a.user_id AND state='friends')")+" ORDER BY a.created_at DESC,a.id LIMIT 21 OFFSET ?",id,offset);
+  const rows=await all("SELECT a.id,a.game_id,a.created_at,"+publicFields+" FROM social_activity a JOIN social_people p ON p.user_id=a.user_id WHERE p.activity_enabled=1 AND a.created_at>unixepoch()-2592000 AND "+(own?"a.user_id=?":"EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=? AND peer_id=a.user_id AND state='friends' AND created_at<=a.created_at)")+" ORDER BY a.created_at DESC,a.id LIMIT 21 OFFSET ?",id,offset);
   return page(rows.filter(r=>available(r.game_id)));
  }
  if(p==="/activity"&&method==="DELETE"){
@@ -172,7 +173,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
    if(!person)return unavailable();target=person.user_id;
   }else return err("invalid_target",400);
   if(typeof target!=="string")return unavailable();
-  await sql("INSERT OR IGNORE INTO social_reports(reporter_id,target_id,kind,reason,game_id) SELECT ?,?,?,?,? WHERE (SELECT count(*) FROM social_reports WHERE reporter_id=? AND created_at>unixepoch()-86400)<10",id,target,kind,String(body.reason),game,id).run();return ok();
+  await sql("INSERT OR IGNORE INTO social_reports(reporter_id,target_id,kind,reason,game_id) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM social_people WHERE user_id=?) AND EXISTS(SELECT 1 FROM social_people WHERE user_id=?) AND NOT EXISTS(SELECT 1 FROM social_blocks WHERE (owner_id=? AND target_id=?) OR (owner_id=? AND target_id=?)) AND (SELECT count(*) FROM social_reports WHERE reporter_id=? AND created_at>unixepoch()-86400)<10",id,target,kind,String(body.reason),game,id,target,id,target,target,id,id).run();return ok();
  }
  return err("not_found",404);
 }

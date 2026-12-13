@@ -64,6 +64,7 @@ export default {
  if(p.startsWith("/api/v1/social/")){
   const search=p==="/api/v1/social/search";
   if(!await rate(env,"social:"+(search?"search:":method==="GET"?"read:":"write:")+id,search?10:method==="GET"?60:30,60))return error("rate_limit",429);
+  if(method==="POST"&&["/api/v1/social/requests","/api/v1/social/shares","/api/v1/social/reports"].includes(p)&&!await rate(env,"social:daily:"+p+":"+id,p.endsWith("/reports")?10:30,86400))return error("rate_limit",429);
   return await socialRoute(db,id,url,method,body,json,error);
  }
  if(p==="/api/v1/account" && method==="GET")return json({id,email:s.user.email,createdAt:s.user.createdAt,...await accountData(db,id),games});

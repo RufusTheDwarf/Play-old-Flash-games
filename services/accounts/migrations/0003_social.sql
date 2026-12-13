@@ -64,6 +64,13 @@ CREATE TABLE social_shares (
 CREATE INDEX shares_recipient ON social_shares(recipient_id,created_at DESC,id);
 CREATE INDEX shares_sender ON social_shares(sender_id,recipient_id,kind,game_id);
 CREATE INDEX shares_expiry ON social_shares(expires_at);
+CREATE TABLE social_share_cooldowns (
+ sender_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+ recipient_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+ kind TEXT NOT NULL, game_id TEXT NOT NULL, until_at INTEGER NOT NULL,
+ PRIMARY KEY(sender_id,recipient_id,kind,game_id)
+);
+CREATE INDEX share_cooldown_expiry ON social_share_cooldowns(until_at);
 CREATE TABLE social_notifications (
  id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
  recipient_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
@@ -147,10 +154,11 @@ CREATE TRIGGER social_privacy_changed AFTER UPDATE ON social_preferences BEGIN
 END;
 CREATE TRIGGER social_share_guard BEFORE INSERT ON social_shares BEGIN
  SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=NEW.sender_id AND peer_id=NEW.recipient_id AND state='friends')
- OR EXISTS(SELECT 1 FROM social_shares WHERE sender_id=NEW.sender_id AND recipient_id=NEW.recipient_id AND kind=NEW.kind AND game_id=NEW.game_id AND created_at>unixepoch()-86400)
+ OR EXISTS(SELECT 1 FROM social_share_cooldowns WHERE sender_id=NEW.sender_id AND recipient_id=NEW.recipient_id AND kind=NEW.kind AND game_id=NEW.game_id AND until_at>unixepoch())
  THEN RAISE(ABORT,'social_denied') END;
 END;
 CREATE TRIGGER social_share_created AFTER INSERT ON social_shares BEGIN
+ INSERT INTO social_share_cooldowns(sender_id,recipient_id,kind,game_id,until_at) VALUES(NEW.sender_id,NEW.recipient_id,NEW.kind,NEW.game_id,unixepoch()+86400) ON CONFLICT(sender_id,recipient_id,kind,game_id) DO UPDATE SET until_at=excluded.until_at;
  INSERT INTO social_notifications(recipient_id,actor_id,kind,share_id)
  SELECT user_id,NEW.sender_id,NEW.kind,NEW.id FROM social_people WHERE user_id=NEW.recipient_id AND notify_shares=1;
 END;
