@@ -30,9 +30,9 @@ class VectorDrift extends Model {
     override public function tick(keys:Map<Int,Bool>):Void {
         if (result!=0) return;
         if (--clock<=0) { result=-1; return; }
-        speed=clamp(speed+(held(keys,38) ? 0.18 : -0.045)-(held(keys,40) ? 0.25 : 0),0,8.8);
-        var steer=(held(keys,39) ? 1 : 0)-(held(keys,37) ? 1 : 0);
-        x=clamp(x+steer*(1.9+speed*0.29),20,620);
+        speed=Model.clamp(speed+(Model.held(keys,38) ? 0.18 : -0.045)-(Model.held(keys,40) ? 0.25 : 0),0,8.8);
+        var steer=(Model.held(keys,39) ? 1 : 0)-(Model.held(keys,37) ? 1 : 0);
+        x=Model.clamp(x+steer*(1.9+speed*0.29),20,620);
         if (Math.abs(x-center(distance))>halfWidth()-11) speed=Math.min(speed,3.1);
         distance+=speed;
         while (gate()<=length && distance>=gate()) {
@@ -65,7 +65,7 @@ class VectorDrift extends Model {
         c.box(x-6,329,12,10,0x335566);
         c.label(15,60,"TIME " + Std.int(Math.ceil(clock/30)) + "   MISSED " + misses + "/3",16,accent,true);
         c.box(12,401,616,5,0x40515B);
-        c.box(12,401,616*clamp(distance/length,0,1),5,accent);
+        c.box(12,401,616*Model.clamp(distance/length,0,1),5,accent);
         c.label(14,375,"SPEED " + Std.int(speed*20) + "    GATE " + checkpoint,16);
     }
     #end

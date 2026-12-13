@@ -35,16 +35,16 @@ class OrbitalSiege extends Model {
     }
     override public function tick(keys:Map<Int,Bool>):Void {
         if (result!=0) return;
-        if (held(keys,37)) angle-=0.10;
-        if (held(keys,39)) angle+=0.10;
+        if (Model.held(keys,37)) angle-=0.10;
+        if (Model.held(keys,39)) angle+=0.10;
         if (cooldown>0) cooldown--;
-        if (held(keys,32)) fire();
+        if (Model.held(keys,32)) fire();
         if (remaining>0 && --spawnClock<=0) { spawn(); remaining--; spawnClock=75-level*12; }
         var bullets:Array<Shot> = [];
         for (s in shots) {
             s.x+=s.vx; s.y+=s.vy;
             var hit=false;
-            for (d in drones) if (d.hp>0 && distance2(s.x,s.y,d.x,d.y)<15*15) {
+            for (d in drones) if (d.hp>0 && Model.distance2(s.x,s.y,d.x,d.y)<15*15) {
                 d.hp--; hit=true; break;
             }
             if (!hit && s.x>=0 && s.x<640 && s.y>=50 && s.y<420) bullets.push(s);

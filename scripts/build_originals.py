@@ -35,7 +35,7 @@ def build_game(binary, game, output):
         subprocess.run([
             binary, "-cp", str(SOURCE / "shared"),
             "-cp", str(SOURCE / game_id / "src"),
-            "-main", game["main"], "--swf", str(target),
+            "-main", game["main"], "-D", "native_trace", "--swf", str(target),
             "--swf-version", "10", "--swf-header", "640:420:30:10151d",
         ], cwd=ROOT, check=True)
         payload = target.read_bytes()

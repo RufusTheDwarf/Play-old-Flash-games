@@ -37,7 +37,7 @@ class StaticDefense extends Model {
         if (key==32) wave();
     }
     override public function click(x:Float,y:Float):Void {
-        for (i in 0...towers.length) if (distance2(x,y,towers[i].x,towers[i].y)<30*30) build(i);
+        for (i in 0...towers.length) if (Model.distance2(x,y,towers[i].x,towers[i].y)<30*30) build(i);
     }
     override public function tick(keys:Map<Int,Bool>):Void {
         if (result!=0 || !running) return;
@@ -49,7 +49,7 @@ class StaticDefense extends Model {
             if (t.cooldown>0) t.cooldown--;
             if (t.cooldown==0) {
                 var target:Null<Invader> = null;
-                for (e in enemies) if (e.hp>0 && distance2(e.x,225,t.x,t.y)<130*130 && (target==null || e.x>target.x)) target=e;
+                for (e in enemies) if (e.hp>0 && Model.distance2(e.x,225,t.x,t.y)<130*130 && (target==null || e.x>target.x)) target=e;
                 if (target!=null) { target.hp-=3; t.cooldown=12; }
             }
         }
@@ -79,7 +79,7 @@ class StaticDefense extends Model {
             if (t.built) {
                 c.line(t.x,t.y,t.x, t.y<225 ? t.y+24 : t.y-24,0xE1E8BF,7);
                 if (t.cooldown>=10) {
-                    for (e in enemies) if (distance2(e.x,225,t.x,t.y)<130*130) {
+                    for (e in enemies) if (Model.distance2(e.x,225,t.x,t.y)<130*130) {
                         c.line(t.x,t.y,e.x,225,accent,2); break;
                     }
                 }

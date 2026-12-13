@@ -45,9 +45,9 @@ class EmberDepths extends Model {
     override public function tick(keys:Map<Int,Bool>):Void {
         if (result != 0) return;
         if (invulnerable > 0) invulnerable--;
-        if (held(keys,37)) x -= 4.8;
-        if (held(keys,39)) x += 4.8;
-        x = clamp(x, 9, 631);
+        if (Model.held(keys,37)) x -= 4.8;
+        if (Model.held(keys,39)) x += 4.8;
+        x = Model.clamp(x, 9, 631);
         var old = y;
         vy = Math.min(vy+0.62, 12);
         y += vy;
@@ -58,7 +58,7 @@ class EmberDepths extends Model {
         if (y >= 392) { die(); return; }
         for (i in 0...3) {
             var p = ledges[i+1];
-            if (!gems[i] && distance2(x,y-13,p.x+p.w/2,p.y-18) < 24*24) {
+            if (!gems[i] && Model.distance2(x,y-13,p.x+p.w/2,p.y-18) < 24*24) {
                 gems[i] = true; score += 100;
             }
         }
