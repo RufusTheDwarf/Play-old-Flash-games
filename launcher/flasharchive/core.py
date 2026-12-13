@@ -22,7 +22,7 @@ from uuid import uuid4
 from jsonschema import Draft202012Validator, ValidationError
 from packaging.version import Version
 
-from . import REPO, VERSION
+from . import REPO, VERSION, platforms
 from .state import atomic_json, read_json
 from .swf import inspect_swf, validate_movie
 from .storage import movie_file, verify_read_access
@@ -30,7 +30,7 @@ from .storage import movie_file, verify_read_access
 ASSETS = Path(__file__).resolve().parent / 'assets'
 SOURCE_ROOT = ASSETS.parents[2]
 BASE = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else ASSETS.parents[1]
-DATA = Path(os.environ.get('LOCALAPPDATA', Path.home() / '.local' / 'share')) / 'FlashArchive'
+DATA = platforms.data_path()
 RUFFLE = 'ruffle-rs/ruffle'
 HOSTS = {
     'github.com', 'api.github.com', 'raw.githubusercontent.com',
