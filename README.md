@@ -42,6 +42,8 @@ An independent digital preservation project for the games we grew up with.
 
 [Web Edition / Phase 12 development preview](web/README.md): browser-based play and local SWF loading. No public deployment yet.
 
+[User Accounts / Phase 13 development preview](services/accounts/README.md): optional email-based accounts and a private synchronized library. Separate account origin; no public service yet.
+
 Flash games were once a part of everyday life on the Internet. A browser was all you needed to discover a new adventure, play a tower defense game or spend an afternoon trying to beat a high score.
 
 Flash Archive is a personal project created to preserve that experience and make classic browser games easier to access on modern computers, without installing Adobe Flash Player.

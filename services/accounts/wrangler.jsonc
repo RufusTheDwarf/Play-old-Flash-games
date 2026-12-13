@@ -1,0 +1,31 @@
+{
+  "name": "flash-archive-accounts",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flash-archive-accounts-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "http://127.0.0.1:8787",
+    "APP_MODE": "local"
+  },
+  "triggers": {"crons": ["0 4 * * *"]},
+  "observability": {
+    "enabled": false
+  }
+}

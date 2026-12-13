@@ -1,0 +1,2 @@
+# Generate a unique random secret locally; never commit .dev.vars.
+# BETTER_AUTH_SECRET is required (at least 32 characters).
