@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { renderSocial } from "./social.js";
 const main=document.querySelector("main"),status=document.querySelector("#status"),lang=document.querySelector("#language");
-let fr=false, account=null,busy=false;
+let fr=false, account=null,busy=false, socialOpen=false;
 const t=(a,b)=>fr?b:a;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 const msg=x=>{status.textContent=x;};
@@ -21,13 +22,14 @@ function render(){
   const s=section(t("Email access / Recovery","Accès par email / Récupération")),email=field(s,"Email","email"),otp=field(s,t("Eight-digit code","Code à huit chiffres"),"text");otp.inputMode="numeric";otp.autocomplete="one-time-code";otp.maxLength=8;
   s.append(button(t("Send code","Envoyer le code"),async()=>{await api("/auth/request","POST",{email:email.value});msg(t("Check your inbox. Code expires in five minutes.","Consultez votre boîte mail. Le code expire dans cinq minutes."));}),button(t("Verify and sign in","Vérifier et se connecter"),async()=>{await api("/auth/verify","POST",{email:email.value,otp:otp.value});await refresh();},true));return;
  }
- main.append(el("h1",t("My account","Mon compte")),el("p",account.email),button(t("Sign out","Déconnexion"),async()=>{await api("/auth/logout","POST",{});await refresh();}));
+ main.append(el("h1",t("My account","Mon compte")),el("p",account.email),button(t("Sign out","Déconnexion"),async()=>{await api("/auth/logout","POST",{});socialOpen=false;await refresh();}),button(socialOpen?t("Account settings","Paramètres du compte"):t("Friends","Amis"),()=>{socialOpen=!socialOpen;render();}));
+ if(socialOpen){renderSocial(main,api,t,account);return;}
  const s=section(t("Profile and privacy","Profil et confidentialité")),p=account.profile||{};
  const username=field(s,t("Username (a-z, 0-9, _)","Pseudonyme (a-z, 0-9, _)"),"text",p.username||"");username.maxLength=24;
  const display=field(s,t("Display name","Nom affiché"),"text",p.display_name||"");display.maxLength=60;
  const bio=field(s,t("Short biography","Biographie courte"),"text",p.biography||"");bio.maxLength=280;
  const avatar=select(s,"Avatar",[["orange","Orange"],["blue",t("Blue","Bleu")],["violet","Violet"]],p.avatar||"orange");
- const visibility=select(s,t("Visibility (public sharing not enabled yet)","Visibilité (partage public pas encore actif)"),[["private",t("Private","Privé")],["public","Public"]],p.visibility||"private");
+ const visibility=select(s,t("Public profile permission (also requires social opt-in)","Autorisation de profil public (option sociale aussi requise)"),[["private",t("Private","Privé")],["public","Public"]],p.visibility||"private");
  s.append(button(t("Save profile","Enregistrer le profil"),async()=>{await api("/account/profile","PUT",{username:username.value,display_name:display.value,biography:bio.value,avatar:avatar.value,visibility:visibility.value});await refresh();},true));
  const l=section(t("My library / Preferences","Ma bibliothèque / Préférences")),snapshot=account.library, data=structuredClone(snapshot.data);
  const favorites=new Set(data.favorites),checks=[];
