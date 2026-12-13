@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from packaging.version import Version
 
-from . import core
+from . import core, performance
 from .storage import staging_directory
 from .releases import engine_zip
 
@@ -169,14 +169,15 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
     return dest
 
 
-def play(game):
+def play(game, *, profile=None):
     movie = core.game_path(game['id'])
     core.swf_check(movie)
     if core.digest(movie) != game['sha256']:
         raise ValueError('Local game checksum mismatch')
-    folder, _ = current_engine(verify=True)
+    folder, tag = current_engine(verify=True)
     if folder is None:
         raise ValueError('Ruffle is missing or damaged. Open Settings and choose Find Ruffle versions.')
+    overrides = performance.launch_args(profile, tag)
     for directory in ('saves', 'ruffle-config', 'ruffle-cache'):
         (core.DATA / directory).mkdir(parents=True, exist_ok=True)
     # Ruffle enables a Cisco codec download by default. Preserve explicit Ruffle preferences.
@@ -191,5 +192,5 @@ def play(game):
         '--filesystem-access-mode', 'deny', '--tcp-connections', 'deny',
         '--save-directory', str(core.DATA / 'saves'),
         '--config', str(core.DATA / 'ruffle-config'),
-        '--cache-directory', str(core.DATA / 'ruffle-cache'), str(movie),
+        '--cache-directory', str(core.DATA / 'ruffle-cache'), *overrides, str(movie),
     ], cwd=folder, shell=False)

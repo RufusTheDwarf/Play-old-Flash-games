@@ -1,0 +1,50 @@
+name: Performance validation
+
+on:
+  push:
+    branches: [phase-08-performance-optimization]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - 'docs/PERFORMANCE.md'
+      - '.github/workflows/performance.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r launcher/requirements.txt
+      - run: python scripts/validate_catalog.py
+      - run: python -m unittest discover -s tests -v
+      - working-directory: launcher
+        run: python -m unittest discover -s tests -v
+      - name: Check out benchmark baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 797aef92326566840686358e929d3ce76af64cbf
+          path: benchmark-baseline
+          persist-credentials: false
+      - name: Compare library results and timings
+        shell: bash
+        run: |
+          python launcher/tools/benchmark_library.py --launcher benchmark-baseline/launcher > before.json
+          python launcher/tools/benchmark_library.py > after.json
+          cat before.json after.json
+          python -c "import json; a=json.load(open('before.json'))['cases']; b=json.load(open('after.json'))['cases']; assert all((a[k]['count'],a[k]['order_sha256'])==(b[k]['count'],b[k]['order_sha256']) for k in a)"
