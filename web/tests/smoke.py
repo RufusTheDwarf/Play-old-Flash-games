@@ -27,13 +27,17 @@ with sync_playwright() as p:
     page.get_by_role("link", name=game["title"], exact=True).click()
     page.get_by_role("button", name="Play / restart").click()
     expect(page.get_by_text("Player loaded.", exact=False)).to_be_visible(timeout=90000)
+    page.wait_for_function("document.querySelector('ruffle-player')?.ruffle().metadata !== null && !!document.querySelector('ruffle-player')?.ruffle().metadata", timeout=90000)
     page.screenshot(path=str(captures / "game.png"))
     page.get_by_role("link", name="Recently played").click()
     expect(page.get_by_role("link", name=game["title"], exact=True)).to_be_visible()
     page.get_by_role("link", name="Local player").click()
+    requests = []
+    page.on("request", lambda request: requests.append((request.method, request.url)))
     page.locator("input[type=file]").set_input_files(ROOT / "dist/assets" / game["id"] / "game.swf")
     page.get_by_role("button", name="Play / restart").click()
     expect(page.get_by_text("Player loaded.", exact=False)).to_be_visible(timeout=90000)
+    assert all(method == "GET" and url.startswith("http://127.0.0.1:8080/") for method, url in requests), requests
     page.get_by_role("link", name="Settings").click()
     page.get_by_label("Language").select_option("fr")
     expect(page.get_by_role("heading", name="Paramètres")).to_be_visible()

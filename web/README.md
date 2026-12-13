@@ -28,7 +28,7 @@ The build reads catalog/games.json and the existing root validator. It verifies 
 
 ## 02 // Run locally
 
-Python 3.12 and network access to GitHub are required for the build. From the repository root:
+Python 3.12 and the existing catalog validator dependencies (pinned to the desktop versions), plus network access to GitHub are required for the build. From the repository root:
 
 ```sh
 python -m pip install -r web/requirements-build.txt

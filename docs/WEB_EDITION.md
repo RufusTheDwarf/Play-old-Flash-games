@@ -8,7 +8,7 @@ Static ES modules and Python build, no Node dependency or Worker. Canonical cata
 
 Browser URL fragments use canonical IDs. Safe text nodes render metadata; no raw HTML injection. CSP limits connections to the same origin, Ruffle disables script access and external URL navigation; internal mode blocks browser interaction APIs. The v0.8.0 source explicitly states that allowNetworking none is not implemented. Same-origin network requests may still occur; do not claim full network denial or absolute local-file privacy against a malicious movie. Only open trusted local SWFs until isolation has been validated. These protections are not a proof of isolation against emulator vulnerabilities. Before a public release, assess a dedicated isolated player origin, malicious SWFs, network requests, resource exhaustion and decompression. Review CSP with actual WASM and browser engines. Local file bytes are never uploaded by the app.
 
-Local state is separated into storage.js with a versioned key, not a profile service. Future accounts and friends can use IDs without changing the catalog or requiring login. Ruffle's native saves are separate. No phase 13 code.
+Local state is separated into storage.js with a versioned key, not a profile service. Future accounts and friends can use IDs without changing the catalog or requiring login. Ruffle's native saves are separate. No phase 13 code. Build dependencies match the non-GUI pins in launcher/requirements.txt.
 
 ## Acceptance and remaining work
 
