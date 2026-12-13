@@ -1,0 +1,5 @@
+-r requirements.txt
+altgraph==0.17.5
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+setuptools==84.2.1
