@@ -5,8 +5,8 @@ import { record } from "./library";
 const games = new Map(catalog.games.filter(g=>g.rights.status==="authorized"&&g.distribution==="github_release").map(g=>[g.id,g.title]));
 const scopes = ["private","friends","public"];
 const flags = ["enabled","discoverable","presence_enabled","activity_enabled","notify_requests","notify_shares"] as const;
-const scopeKeys = ["profile_scope","favorites_scope","recent_scope"] as const;
-const defaults = {enabled:0,discoverable:0,presence_enabled:0,activity_enabled:0,notify_requests:1,notify_shares:1,profile_scope:"private",favorites_scope:"private",recent_scope:"private",public_id:null,suspended:0};
+const scopeKeys = ["profile_scope","favorites_scope","recent_scope","friends_scope"] as const;
+const defaults = {enabled:0,discoverable:0,presence_enabled:0,activity_enabled:0,notify_requests:1,notify_shares:1,profile_scope:"private",favorites_scope:"private",recent_scope:"private",friends_scope:"private",public_id:null,suspended:0};
 type Value = string|number|null;
 type Reply = (data:unknown,status?:number)=>Response;
 const available = (g:unknown):g is string => typeof g==="string"&&games.has(g);
@@ -19,7 +19,7 @@ const listGames=(v:unknown)=>Array.isArray(v)?v.filter(available).slice(0,50).ma
 const asRow=(v:unknown)=>record(v);
 export async function socialExport(db:D1Database,id:string){
  const rows=await db.batch([
-  db.prepare("SELECT public_id,enabled,discoverable,profile_scope,favorites_scope,recent_scope,presence_enabled,activity_enabled,notify_requests,notify_shares FROM social_preferences WHERE user_id=?").bind(id),
+  db.prepare("SELECT public_id,enabled,discoverable,profile_scope,favorites_scope,recent_scope,friends_scope,presence_enabled,activity_enabled,notify_requests,notify_shares FROM social_preferences WHERE user_id=?").bind(id),
   db.prepare("SELECT p.public_id,e.state,e.created_at,CASE WHEN e.sender_id=e.owner_id THEN 'outgoing' ELSE 'incoming' END AS direction FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id WHERE e.owner_id=?").bind(id),
   db.prepare("SELECT game_id,created_at FROM social_activity WHERE user_id=? AND created_at>unixepoch()-2592000 ORDER BY created_at DESC LIMIT 1000").bind(id),
   db.prepare("SELECT p.public_id FROM social_blocks b JOIN social_preferences p ON p.user_id=b.target_id WHERE b.owner_id=?").bind(id),
@@ -54,7 +54,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  if(p==="/preferences"&&method==="PUT"){
   if(flags.some(k=>typeof body[k]!=="boolean")||scopeKeys.some(k=>typeof body[k]!=="string"||!scopes.includes(String(body[k]))))return err("invalid_preferences",400);
   if(body.enabled===true&&!await first("SELECT 1 FROM profiles WHERE user_id=?",id))return err("profile_required",409);
-  await sql("INSERT INTO social_preferences(user_id,enabled,discoverable,presence_enabled,activity_enabled,notify_requests,notify_shares,profile_scope,favorites_scope,recent_scope) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=excluded.enabled,discoverable=excluded.discoverable,presence_enabled=excluded.presence_enabled,activity_enabled=excluded.activity_enabled,notify_requests=excluded.notify_requests,notify_shares=excluded.notify_shares,profile_scope=excluded.profile_scope,favorites_scope=excluded.favorites_scope,recent_scope=excluded.recent_scope",id,...flags.map(k=>Number(body[k])),...scopeKeys.map(k=>String(body[k]))).run();return ok();
+  await sql("INSERT INTO social_preferences(user_id,enabled,discoverable,presence_enabled,activity_enabled,notify_requests,notify_shares,profile_scope,favorites_scope,recent_scope,friends_scope) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=excluded.enabled,discoverable=excluded.discoverable,presence_enabled=excluded.presence_enabled,activity_enabled=excluded.activity_enabled,notify_requests=excluded.notify_requests,notify_shares=excluded.notify_shares,profile_scope=excluded.profile_scope,favorites_scope=excluded.favorites_scope,recent_scope=excluded.recent_scope,friends_scope=excluded.friends_scope",id,...flags.map(k=>Number(body[k])),...scopeKeys.map(k=>String(body[k]))).run();return ok();
  }
  // Blocking remains accessible even after disabling social features.
  if(p==="/blocks"&&method==="GET")return page(await all("SELECT p.public_id FROM social_blocks b JOIN social_preferences p ON p.user_id=b.target_id WHERE b.owner_id=? ORDER BY p.public_id LIMIT 21 OFFSET ?",id,offset));
@@ -65,6 +65,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  if(p==="/blocks"&&method==="POST"){
   if(!identifier(body.target))return err("invalid_target",400);
   // A known random public ID can be blocked even if discovery was disabled. No disclosure on miss.
+  if(await first("SELECT 1 FROM social_blocks WHERE owner_id=? GROUP BY owner_id HAVING count(*)>=500",id))return err("interaction_limited",409);
   await sql("INSERT OR IGNORE INTO social_blocks(owner_id,target_id) SELECT ?,user_id FROM social_preferences WHERE public_id=? AND user_id<>? AND (SELECT count(*) FROM social_blocks WHERE owner_id=?)<500",id,body.target,id,id).run();return ok();
  }
  const me=await first("SELECT public_id FROM social_people WHERE user_id=?",id);
@@ -76,18 +77,24 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  }
  if(p==="/friends"&&method==="GET"){
   const kind=url.searchParams.get("kind")??"friends";
+  const order=url.searchParams.get("sort")==="display"?"p.display_name COLLATE NOCASE,p.username":"p.username";
   if(!["friends","incoming","outgoing"].includes(kind))return err("invalid_kind",400);
-  return page(await all("SELECT "+publicFields+",e.state,CASE WHEN e.sender_id=? THEN 'outgoing' ELSE 'incoming' END AS direction,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.status END AS presence,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.game_id END AS game_id FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE e.owner_id=? AND e.state=? AND (?='friends' OR (?='outgoing')=(e.sender_id=?)) ORDER BY p.username LIMIT 21 OFFSET ?",id,id,kind==="friends"?"friends":"pending",kind,kind,id,offset));
+  return page(await all("SELECT "+publicFields+",e.state,CASE WHEN e.sender_id=? THEN 'outgoing' ELSE 'incoming' END AS direction,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.status END AS presence,CASE WHEN e.state='friends' AND p.presence_enabled=1 AND z.updated_at>unixepoch()-300 THEN z.game_id END AS game_id FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE e.owner_id=? AND e.state=? AND (?='friends' OR (?='outgoing')=(e.sender_id=?)) ORDER BY "+order+" LIMIT 21 OFFSET ?",id,id,kind==="friends"?"friends":"pending",kind,kind,id,offset));
  }
  if(p==="/profile"&&method==="GET"){
   const target=url.searchParams.get("id");
   if(!identifier(target))return err("invalid_target",400);
-  const row=await first("SELECT "+publicFields+",p.biography,p.visibility,p.profile_scope,p.favorites_scope,p.recent_scope,p.presence_enabled,e.state,l.data,z.status,z.game_id,z.updated_at,z.started_at FROM social_people p LEFT JOIN social_contacts e ON e.owner_id=? AND e.peer_id=p.user_id LEFT JOIN libraries l ON l.user_id=p.user_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE p.public_id=? AND p.user_id<>? AND (e.peer_id IS NOT NULL OR ("+searchable+")) AND "+notBlocked,id,target,id,id,id);
+  const row=await first("SELECT "+publicFields+",p.biography,p.visibility,p.profile_scope,p.favorites_scope,p.recent_scope,p.friends_scope,p.presence_enabled,e.state,l.data,z.status,z.game_id,z.updated_at,z.started_at FROM social_people p LEFT JOIN social_contacts e ON e.owner_id=? AND e.peer_id=p.user_id LEFT JOIN libraries l ON l.user_id=p.user_id LEFT JOIN social_presence z ON z.user_id=p.user_id WHERE p.public_id=? AND p.user_id<>? AND (e.peer_id IS NOT NULL OR ("+searchable+")) AND "+notBlocked,id,target,id,id,id);
   if(!row)return unavailable();
   const friend=row.state==="friends", result:Record<string,unknown>={public_id:row.public_id,username:row.username,display_name:row.display_name,avatar:row.avatar,state:row.state};
   if(allowScope(row.profile_scope,row.visibility,friend))result.biography=row.biography;
   const library=typeof row.data==="string"?asRow(JSON.parse(row.data)):{};
-  if(allowScope(row.favorites_scope,row.visibility,friend))result.favorites=listGames(library.favorites);
+  if(allowScope(row.favorites_scope,row.visibility,friend)){
+   result.favorites=listGames(library.favorites);
+   const originals=new Set(catalog.games.filter(g=>g.creator==="Flash Archive").map(g=>g.id));
+   result.originals=(result.favorites as {id:string}[]).filter(g=>originals.has(g.id));
+  }
+  if(allowScope(row.friends_scope,row.visibility,friend))result.mutual_friends=await all("SELECT "+publicFields+" FROM social_contacts e JOIN social_people p ON p.user_id=e.peer_id JOIN social_preferences owner ON owner.user_id=e.owner_id WHERE owner.public_id=? AND e.state='friends' AND EXISTS(SELECT 1 FROM social_contacts v WHERE v.owner_id=? AND v.peer_id=e.peer_id AND v.state='friends') ORDER BY p.username LIMIT 20",target,id);
   if(library.historyEnabled===true&&allowScope(row.recent_scope,row.visibility,friend))result.recent=listGames(library.recent);
   if(friend&&row.presence_enabled===1&&typeof row.updated_at==="number"&&row.updated_at>Math.floor(Date.now()/1000)-300){
    result.presence={status:row.status,...(available(row.game_id)?{game_id:row.game_id,title:games.get(row.game_id),started_at:Math.floor(Number(row.started_at)/60)*60}:{})};
@@ -120,7 +127,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  }
  if(p==="/presence"&&method==="PUT"){
   if(!["online","away","busy","invisible","playing"].includes(String(body.status))||(body.status==="playing"&&!available(body.game_id)))return err("invalid_presence",400);
-  if(body.status==="invisible"){await sql("DELETE FROM social_presence WHERE user_id=?",id).run();return ok();}
+  if(body.status==="invisible"){await sql("UPDATE social_preferences SET presence_enabled=0 WHERE user_id=?",id).run();return ok();}
   const g=body.status==="playing"?String(body.game_id):null;
   const result=await sql("INSERT INTO social_presence(user_id,status,game_id,updated_at,started_at) SELECT user_id,?,?,unixepoch(),unixepoch() FROM social_people WHERE user_id=? AND presence_enabled=1 ON CONFLICT(user_id) DO UPDATE SET status=excluded.status,game_id=excluded.game_id,updated_at=excluded.updated_at,started_at=CASE WHEN social_presence.status=excluded.status AND social_presence.game_id IS excluded.game_id AND social_presence.updated_at>unixepoch()-300 THEN social_presence.started_at ELSE excluded.started_at END WHERE social_presence.updated_at<=unixepoch()-60 OR social_presence.status<>excluded.status OR social_presence.game_id IS NOT excluded.game_id",String(body.status),g,id).run();
   return result.meta.changes?ok():err("presence_disabled_or_limited",409);
@@ -132,7 +139,7 @@ export async function socialRoute(db:D1Database,id:string,url:URL,method:string,
  }
  if(p==="/activity"&&method==="GET"){
   const own=url.searchParams.get("own")==="1";
-  const rows=await all("SELECT a.id,a.game_id,a.created_at,"+publicFields+" FROM social_activity a JOIN social_people p ON p.user_id=a.user_id WHERE p.activity_enabled=1 AND a.created_at>unixepoch()-2592000 AND "+(own?"a.user_id=?":"EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=? AND peer_id=a.user_id AND state='friends' AND created_at<=a.created_at)")+" ORDER BY a.created_at DESC,a.id LIMIT 21 OFFSET ?",id,offset);
+  const rows=await all("SELECT a.id,a.game_id,a.created_at,"+publicFields+" FROM social_activity a JOIN social_people p ON p.user_id=a.user_id WHERE p.activity_enabled=1 AND a.created_at>unixepoch()-2592000 AND "+(own?"a.user_id=?":"EXISTS(SELECT 1 FROM social_contacts WHERE owner_id=? AND peer_id=a.user_id AND state='friends' AND created_at<a.created_at)")+" ORDER BY a.created_at DESC,a.id LIMIT 21 OFFSET ?",id,offset);
   return page(rows.filter(r=>available(r.game_id)));
  }
  if(p==="/activity"&&method==="DELETE"){

@@ -12,7 +12,7 @@ export function renderSocial(main,api,t,account){
  const panel=el("section"),nav=el("nav"),content=el("div"),status=el("p");
  panel.className="social-panel";nav.className="social-nav";nav.setAttribute("aria-label",t("Social navigation","Navigation sociale"));status.className="social-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  panel.append(nav,status,content);main.append(panel);
- let tab="settings",generation=0,pending=false,profileId=null,searchText="",heartbeat=null;
+ let tab="settings",generation=0,pending=false,profileId=null,searchText="",heartbeat=null,sort="username";
  const msg=x=>{status.textContent=x;};
  const report=e=>{const labels=errors[e.message];msg(labels?t(...labels):t("Request failed. Refresh and try again.","Échec de la requête. Actualisez et réessayez."));};
  const route=(path,method="GET",body)=>api("/social"+path,method,body);
@@ -62,12 +62,12 @@ export function renderSocial(main,api,t,account){
    if(p.suspended)content.append(el("p",t("Social access suspended.","Accès social suspendu.")));
    const fields={};for(const [k,label] of [["enabled",t("Enable social features","Activer les fonctions sociales")],["discoverable",t("Allow exact search (public profile required)","Autoriser la recherche exacte (profil public requis)")],["presence_enabled",t("Share presence with friends","Partager la présence avec mes amis")],["activity_enabled",t("Allow explicit activity posts","Autoriser les publications volontaires")],["notify_requests",t("Friend request notifications","Notifications des demandes d’amis")],["notify_shares",t("Game sharing notifications","Notifications de partage")]])fields[k]=check(content,label,p[k]);
    const opts=[["private",t("Private","Privé")],["friends",t("Friends","Amis")],["public","Public"]],scopes={};
-   for(const [k,label] of [["profile_scope",t("Biography visibility","Visibilité de la biographie")],["favorites_scope",t("Favorites visibility","Visibilité des favoris")],["recent_scope",t("Recent games visibility","Visibilité des jeux récents")]])scopes[k]=select(content,label,opts,p[k]);
+   for(const [k,label] of [["profile_scope",t("Biography visibility","Visibilité de la biographie")],["favorites_scope",t("Favorites visibility","Visibilité des favoris")],["recent_scope",t("Recent games visibility","Visibilité des jeux récents")],["friends_scope",t("Mutual friends visibility","Visibilité des amis communs")]])scopes[k]=select(content,label,opts,p[k]);
    content.append(el("p",t("Public sharing also requires public profile permission in Account settings. Existing contacts can see your username, display name and avatar; other fields are restricted separately.","Le partage public exige aussi l’autorisation de profil public dans les paramètres du compte. Les contacts voient votre pseudonyme, nom affiché et avatar ; les autres champs sont restreints séparément.")));
    content.append(btn(t("Save social settings","Enregistrer les paramètres sociaux"),async()=>{if(p.enabled&&!fields.enabled.checked&&!confirm(t("Disable and remove relationships?","Désactiver et supprimer les relations ?")))return;const body={};for(const [k,v] of Object.entries(fields))body[k]=v.checked;for(const [k,v] of Object.entries(scopes))body[k]=v.value;await route("/preferences","PUT",body);if(!body.enabled||!body.presence_enabled)stopPresence();await open("settings");}));
    const presence=el("section");presence.append(el("h3",t("Presence","Présence")));content.append(presence);
    const choice=select(presence,t("Status","Statut"),["invisible","online","away","busy","playing"].map(v=>[v,presenceLabel(v)]),"invisible"),game=select(presence,t("Declared game","Jeu déclaré"),games,games[0]?.[0]||"");
-   presence.append(el("p",t("Expires after five minutes; refreshes every two minutes only in a visible portal after choosing a status. Not verified gameplay.","Expire après cinq minutes ; renouvelée toutes les deux minutes uniquement dans le portail visible après choix du statut. Jeu non vérifié.")),btn(t("Apply presence","Appliquer la présence"),async()=>{stopPresence();const body={status:choice.value,...(choice.value==="playing"?{game_id:game.value}:{})};await route("/presence","PUT",body);if(body.status!=="invisible")heartbeat=setInterval(async()=>{if(!panel.isConnected){stopPresence();return;}if(document.visibilityState==="visible")try{await route("/presence","PUT",body);}catch{stopPresence();}},120000);msg(t("Presence updated.","Présence actualisée."));}));
+   presence.append(el("p",t("Expires after five minutes; refreshes every two minutes only in a visible portal after choosing a status. Invisible disables presence on every device. Not verified gameplay.","Expire après cinq minutes ; renouvelée toutes les deux minutes uniquement dans le portail visible après choix du statut. Invisible désactive la présence sur tous les appareils. Jeu non vérifié.")),btn(t("Apply presence","Appliquer la présence"),async()=>{stopPresence();const body={status:choice.value,...(choice.value==="playing"?{game_id:game.value}:{})};await route("/presence","PUT",body);if(body.status==="invisible"){await open("settings");return;}heartbeat=setInterval(async()=>{if(!panel.isConnected){stopPresence();return;}if(document.visibilityState==="visible")try{await route("/presence","PUT",body);}catch{stopPresence();}},120000);msg(t("Presence updated.","Présence actualisée."));}));
    const blocks=el("section");blocks.append(el("h3",t("Blocked accounts","Comptes bloqués")));content.append(blocks);
    await paged("/blocks",(r,parent)=>{const line=el("div");line.className="social-row";line.append(el("code",r.public_id),btn(t("Unblock","Débloquer"),async()=>{await route("/blocks","DELETE",{target:r.public_id});await open(tab);}));parent.append(line);},blocks);
   }else if(tab==="find"){
@@ -77,9 +77,10 @@ export function renderSocial(main,api,t,account){
   }else if(tab==="friends"||tab==="requests"){
    heading(tab==="friends"?"Friends":"Friend requests",tab==="friends"?"Amis":"Demandes d’amis");
    const filter=tab==="friends"?field(content,t("Filter loaded contacts","Filtrer les contacts chargés")):null;
+   if(filter){const order=select(content,t("Sort","Tri"),[["username",t("Username","Pseudonyme")],["display",t("Display name","Nom affiché")]],sort);order.onchange=()=>{sort=order.value;open(tab);};}
    for(const kind of tab==="friends"?["friends"]:["incoming","outgoing"]){
     const group=el("div");content.append(group);if(tab==="requests")group.append(el("h3",kind==="incoming"?t("Received","Reçues"):t("Sent","Envoyées")));
-    await paged("/friends?kind="+kind,(r,parent)=>{const box=person(r,parent);actions(r,box);if(kind==="friends"){
+    await paged("/friends?kind="+kind+"&sort="+sort,(r,parent)=>{const box=person(r,parent);actions(r,box);if(kind==="friends"){
      const game=select(box,t("Game","Jeu"),games,games[0]?.[0]||"");
      for(const [k,label] of [["recommendation",t("Recommend","Recommander")],["invitation",t("Invite to play","Inviter à jouer")]])box.append(btn(label,async()=>{await route("/shares","POST",{target:r.public_id,game_id:game.value,kind:k});msg(t("Sent.","Envoyé."));}));
     }if(filter)box.hidden=!box.textContent.toLowerCase().includes(filter.value.toLowerCase());},group);
@@ -87,7 +88,7 @@ export function renderSocial(main,api,t,account){
    if(filter)filter.oninput=()=>{for(const row of content.querySelectorAll(".social-row"))row.hidden=!row.textContent.toLowerCase().includes(filter.value.toLowerCase());};
   }else if(tab==="profile"){
    heading("Friend profile","Profil communautaire");const r=await route("/profile?id="+encodeURIComponent(profileId));if(token!==generation)return;
-   const box=person(r);if(r.biography!==undefined)box.append(el("p",r.biography));for(const [k,label] of [["favorites",t("Favorites","Favoris")],["recent",t("Recent games","Jeux récents")]])if(r[k]){box.append(el("h3",label));for(const g of r[k])box.append(gameLink(g.id));}
+   const box=person(r);if(r.biography!==undefined)box.append(el("p",r.biography));for(const [k,label] of [["favorites",t("Favorites","Favoris")],["recent",t("Recent games","Jeux récents")],["originals",t("Favorite Originals","Originaux favoris")]])if(r[k]){box.append(el("h3",label));for(const g of r[k])box.append(gameLink(g.id));}
    if(r.presence?.game_id)box.append(gameLink(r.presence.game_id),el("p",t("Declared start: ","Début déclaré : ")+time(r.presence.started_at)));
    const reason=select(box,t("Report reason","Motif de signalement"),reasonOptions(),"spam");
    box.append(btn(t("Report profile","Signaler le profil"),async()=>{await route("/reports","POST",{target:r.public_id,reason:reason.value});msg(t("Report submitted.","Signalement transmis."));}),btn(t("Block","Bloquer"),()=>block(r.public_id)));

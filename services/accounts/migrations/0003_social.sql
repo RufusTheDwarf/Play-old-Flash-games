@@ -8,6 +8,7 @@ CREATE TABLE social_preferences (
  profile_scope TEXT NOT NULL DEFAULT 'private' CHECK(profile_scope IN ('private','friends','public')),
  favorites_scope TEXT NOT NULL DEFAULT 'private' CHECK(favorites_scope IN ('private','friends','public')),
  recent_scope TEXT NOT NULL DEFAULT 'private' CHECK(recent_scope IN ('private','friends','public')),
+ friends_scope TEXT NOT NULL DEFAULT 'private' CHECK(friends_scope IN ('private','friends','public')),
  presence_enabled INTEGER NOT NULL DEFAULT 0 CHECK(presence_enabled IN (0,1)),
  activity_enabled INTEGER NOT NULL DEFAULT 0 CHECK(activity_enabled IN (0,1)),
  notify_requests INTEGER NOT NULL DEFAULT 1 CHECK(notify_requests IN (0,1)),

@@ -1,0 +1,67 @@
+name: Friends System / local verification
+on:
+  push:
+    branches: [phase-14-friends-system]
+  pull_request:
+    branches: [main, phase-13-user-accounts]
+    paths: ['services/accounts/**', 'docs/SOCIAL*', 'docs/FRIENDS_SYSTEM.md', '.github/workflows/friends-system.yml']
+permissions:
+  contents: read
+jobs:
+  social:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/accounts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm run build
+      - run: node --check public/social.js && node --check public/app.js
+      - run: npm run migrate && npm run migrate
+      - run: node --test tests/social.test.mjs
+  authenticated:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/accounts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci && npm run migrate
+      - run: pip install playwright==1.65.3 && python -m playwright install --with-deps chromium
+      - name: Account regression and real authenticated social API
+        run: |
+          set -eu
+          printf 'BETTER_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+          npm run mail >/tmp/archive-mail.log 2>&1 &
+          npm run dev >/tmp/archive-worker.log 2>&1 &
+          trap 'rm -f .dev.vars; jobs -p | xargs -r kill' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node --test tests/api.test.mjs
+          node tests/social-http.mjs
+          python tests/browser.py
+          python tests/social-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: friends-browser-captures
+          path: services/accounts/captures/*.png
+          if-no-files-found: warn
