@@ -8,8 +8,11 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
+from .performance import normalize_settings
+
 LOG = logging.getLogger(__name__)
 DEFAULTS = {
+    'performance': {},
     'check_launcher': True,
     'check_ruffle': True,
     'prereleases': False,
@@ -63,6 +66,7 @@ def load_settings(path: Path) -> tuple[dict, str]:
         if key in ('check_launcher', 'check_ruffle') and value is None:
             value = raw.get('auto_check')
         result[key] = value if type(value) is type(default) else default
+    result['performance'] = normalize_settings(result['performance'])
     result['interval_hours'] = max(1, min(result['interval_hours'], 48))
     result['favorites'] = sorted({value for value in result['favorites'] if isinstance(value, str)})
     return result, warning
