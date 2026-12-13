@@ -1,0 +1,37 @@
+name: Internationalization validation
+
+on:
+  push:
+    branches: [phase-07-internationalization]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - 'docs/INTERNATIONALIZATION.md'
+      - '.github/workflows/internationalization.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i18n-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r launcher/requirements.txt
+      - run: python scripts/validate_catalog.py
+      - run: python -m unittest discover -s tests -v
+      - working-directory: launcher
+        run: python -m unittest discover -s tests -v
