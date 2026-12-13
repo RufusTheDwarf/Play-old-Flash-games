@@ -61,7 +61,7 @@ Build the games first. On Linux install Xvfb, xauth, xdotool, ImageMagick and Ru
 xvfb-run -a -s '-screen 0 1024x768x24' python scripts/test_originals_ruffle.py --ruffle /path/to/ruffle
 ~~~
 
-The script uses disposable save/config/cache directories, the launcher deny flags, disabled OpenH264, and a failing HTTP proxy. It reads actual AVM trace messages, opens a real desktop window, uses keyboard input, captures menu and gameplay PNGs and checks native save persistence for Signal Lost. The CI invokes the script inside a fresh Linux network namespace with only loopback and passes --offline. A local invocation without --offline uses a failing proxy but is not a network sandbox. The test has bounded waits and cleans up its own child process. It does not use the real launcher profile.
+The script uses disposable save/config/cache directories, the launcher deny flags, disabled OpenH264, and a failing HTTP proxy. It reads actual AVM trace messages, opens a real desktop window, uses keyboard input, captures menu and gameplay PNGs and checks native save persistence for Signal Lost. The CI invokes the script inside a fresh Linux network namespace with only loopback and passes --offline; run 49159221192 passed this check for all six games. A local invocation without --offline uses a failing proxy but is not a network sandbox. The test has bounded waits and cleans up its own child process. It does not use the real launcher profile.
 
 Use the Ruffle conformance harness for deeper VM-level regression cases if required; the current test uses official desktop binaries instead of rebuilding a large engine workspace. Complete a manual normal-user playthrough on Windows and Linux, verify keyboard/mouse input, focus loss, resize, timing, game art and end/retry screens. Check every game-specific .sol across the phase 05 save backup/restore flow. The runtime test covers one SharedObject round trip, not all games. AVM1 and AVM2 native save serialization and movie-path identity can differ; no universal snapshots are required.
 
@@ -73,7 +73,7 @@ Use the Ruffle conformance harness for deeper VM-level regression cases if requi
 4. After explicit approval, stage real assets through scripts/prepare_collection.py and the existing catalog release workflow. Use original source evidence and actual compatibility results. Publish under a versioned catalog-X.Y.Z tag and record exact URL, size, digest and asset ID if available. Keep game IDs unchanged.
 5. Only after assets exist, update catalog/games.json with verified schema 2 records and increment catalog_version. Run scripts/validate_catalog.py. Preserve the existing entries and all transactional cache rules.
 
-No publication, release tag, fake asset URL or binary commit is part of this phase.
+The checked-in [draft build record](../catalog/originals-draft.json) stores the verified movies' sizes, digests and technical fields plus actual captured PNG metadata. This private preparation format is distinct from the public schema: do not copy it into games.json verbatim. It intentionally lacks download URLs and asset IDs. No publication, release tag, fake asset URL or SWF commit is part of this phase.
 
 ## Licensing
 

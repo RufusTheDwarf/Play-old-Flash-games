@@ -20,18 +20,18 @@ Each new game uses a native Flash display list, original vector geometry and a s
 
 ## 02 / Collection
 
-The images below are original cover illustrations, not gameplay screenshots. Actual screenshots are produced by the Ruffle integration script and stored with the CI validation artifacts when the runtime tests succeed.
+Original cover illustrations are available in each game folder. The gallery below shows actual gameplay captured from Ruffle v0.8.0 in the offline [CI run 49159221192](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49159221192), after sending ordinary keyboard input. Each game folder also includes its captured title screen.
 
 <table>
 <tr>
-<td align="center" width="33%"><a href="neon-circuit/README.md"><img src="neon-circuit/assets/cover.svg" width="100%" alt="Neon Circuit cover"/><br/>Neon Circuit</a><br/><sub>PUZZLE</sub></td>
-<td align="center" width="33%"><a href="ember-depths/README.md"><img src="ember-depths/assets/cover.svg" width="100%" alt="Ember Depths cover"/><br/>Ember Depths</a><br/><sub>PLATFORMER</sub></td>
-<td align="center" width="33%"><a href="static-defense/README.md"><img src="static-defense/assets/cover.svg" width="100%" alt="Static Defense cover"/><br/>Static Defense</a><br/><sub>TOWER DEFENSE</sub></td>
+<td align="center" width="33%"><a href="neon-circuit/README.md"><img src="neon-circuit/assets/gameplay.png" width="100%" alt="Neon Circuit gameplay"/><br/>Neon Circuit</a><br/><sub>PUZZLE</sub></td>
+<td align="center" width="33%"><a href="ember-depths/README.md"><img src="ember-depths/assets/gameplay.png" width="100%" alt="Ember Depths gameplay"/><br/>Ember Depths</a><br/><sub>PLATFORMER</sub></td>
+<td align="center" width="33%"><a href="static-defense/README.md"><img src="static-defense/assets/gameplay.png" width="100%" alt="Static Defense gameplay"/><br/>Static Defense</a><br/><sub>TOWER DEFENSE</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="vector-drift/README.md"><img src="vector-drift/assets/cover.svg" width="100%" alt="Vector Drift cover"/><br/>Vector Drift</a><br/><sub>RACING</sub></td>
-<td align="center"><a href="signal-lost/README.md"><img src="signal-lost/assets/cover.svg" width="100%" alt="Signal Lost cover"/><br/>Signal Lost</a><br/><sub>ADVENTURE / PUZZLE</sub></td>
-<td align="center"><a href="orbital-siege/README.md"><img src="orbital-siege/assets/cover.svg" width="100%" alt="Orbital Siege cover"/><br/>Orbital Siege</a><br/><sub>ARCADE</sub></td>
+<td align="center"><a href="vector-drift/README.md"><img src="vector-drift/assets/gameplay.png" width="100%" alt="Vector Drift gameplay"/><br/>Vector Drift</a><br/><sub>RACING</sub></td>
+<td align="center"><a href="signal-lost/README.md"><img src="signal-lost/assets/gameplay.png" width="100%" alt="Signal Lost gameplay"/><br/>Signal Lost</a><br/><sub>ADVENTURE / PUZZLE</sub></td>
+<td align="center"><a href="orbital-siege/README.md"><img src="orbital-siege/assets/gameplay.png" width="100%" alt="Orbital Siege gameplay"/><br/>Orbital Siege</a><br/><sub>ARCADE</sub></td>
 </tr>
 </table>
 
@@ -84,7 +84,7 @@ games/originals/
   neon-circuit/
     README.md
     game.json
-    assets/cover.svg
+    assets/cover.svg, menu.png, gameplay.png
     src/NeonCircuit.hx
   ember-depths/
   static-defense/
@@ -95,6 +95,7 @@ scripts/
   build_originals.py
   validate_originals.py
   test_originals_ruffle.py
+catalog/originals-draft.json
 docs/ORIGINALS.md
 .github/workflows/phase-11-originals.yml
 ~~~
@@ -112,6 +113,10 @@ Every game directory uses the same four-file pattern. Models contain the actual 
 | Runtime | Pinned Linux Ruffle, Xvfb, actual window captures, menu/start/pause/resume traces |
 | Persistence | Signal Lost scripted input, native .sol and reopen check |
 | Public catalog | Existing validator; no unpublished asset added |
+
+**Verified CI:** six independent SWFs, identical across two builds, six complete model campaigns, six Ruffle start/input/pause/resume checks inside an isolated network namespace. Signal Lost was completed using real keyboard input and reopened with its saved best score of 1575. Public catalog validation passed with two unchanged entries; the existing root suite reported 14 tests (4 optional image tests skipped). The full Windows/Linux manual playthrough and launcher save integration remain pending.
+
+[Unpublished build and artwork records](../../catalog/originals-draft.json) include the exact SHA-256 and sizes of the movies and captured PNGs. This is not a download manifest.
 
 The current results and remaining manual acceptance tasks are tracked in [CODEX_HANDOFF.md](CODEX_HANDOFF.md) and the [Actions workflow](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/workflows/phase-11-originals.yml). A successful model simulation is not a manual playthrough or a complete Ruffle compatibility report.
 

@@ -119,15 +119,53 @@ def validate(output, compare=None, game_id=None):
         print(f"Validated {game_id} ({len(payload)} bytes, AVM2)")
 
 
+def verify_record(output, record_path):
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    if record.get("format") != "flasharchive-originals-build-record/1" or record.get("public_download_manifest") is not False:
+        raise ValueError("Expected unpublished build record")
+    games = record.get("games", [])
+    if len(games) != len(IDS) or {item["id"] for item in games} != set(IDS):
+        raise ValueError("Build record game identities differ")
+    for item in games:
+        game_id = item["id"]
+        fresh = json.loads((output / f"{game_id}.json").read_text(encoding="utf-8"))
+        if any(item[key] != fresh[key] for key in ("size_bytes", "sha256", "filename")):
+            raise ValueError(f"Recorded SWF changed: {game_id}; capture and review again")
+        technical = dict(fresh["technical"])
+        vm = technical.pop("virtual_machine")
+        if technical != item["technical"] or vm != item["virtual_machine"]:
+            raise ValueError(f"Recorded SWF technical fields changed: {game_id}")
+        for role, name in (("thumbnail", "menu.png"), ("gameplay", "gameplay.png")):
+            image = item["artwork"][role]
+            path = SOURCE / game_id / "assets" / name
+            if image["path"] != path.relative_to(ROOT).as_posix() or not 0 < image["size_bytes"] <= MAX_SIZE:
+                raise ValueError(f"Invalid artwork descriptor: {game_id}/{role}")
+            if path.stat().st_size != image["size_bytes"]:
+                raise ValueError(f"Artwork size mismatch: {game_id}/{role}")
+            data = path.read_bytes()
+            if (data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR"
+                    or struct.unpack_from(">II", data, 16) != (640, 420)
+                    or hashlib.sha256(data).hexdigest() != image["sha256"]):
+                raise ValueError(f"Artwork integrity mismatch: {game_id}/{role}")
+        if "download_url" in item or "asset_id" in item:
+            raise ValueError(f"Unpublished record carries release references: {game_id}")
+    print("Checked recorded SWF identities and twelve genuine PNGs.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "originals")
     parser.add_argument("--compare", type=Path)
     parser.add_argument("--game", choices=IDS)
+    parser.add_argument("--record", type=Path, help="verify the reviewed build record and committed artwork")
     args = parser.parse_args()
     try:
         validate(args.output, args.compare, args.game)
-    except (OSError, ValueError, zlib.error, struct.error) as error:
+        if args.record:
+            if args.game:
+                parser.error('--record requires a complete collection build')
+            verify_record(args.output, args.record)
+    except (OSError, ValueError, KeyError, TypeError, zlib.error, struct.error) as error:
         parser.exit(1, f"Originals validation failed: {error}\n")
 
 

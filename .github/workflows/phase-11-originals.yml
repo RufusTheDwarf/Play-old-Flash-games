@@ -6,11 +6,13 @@ on:
     paths:
       - 'games/originals/**'
       - 'scripts/*originals*.py'
+      - 'catalog/originals-draft.json'
       - '.github/workflows/phase-11-originals.yml'
   pull_request:
     paths:
       - 'games/originals/**'
       - 'scripts/*originals*.py'
+      - 'catalog/originals-draft.json'
       - '.github/workflows/phase-11-originals.yml'
   workflow_dispatch:
 
@@ -40,7 +42,7 @@ jobs:
         run: |
           python3 scripts/build_originals.py --all
           python3 scripts/build_originals.py --all --output build/originals-repeat
-          python3 scripts/validate_originals.py --compare build/originals-repeat
+          python3 scripts/validate_originals.py --compare build/originals-repeat --record catalog/originals-draft.json
       - name: Solve all campaigns and test failure conditions
         if: success() || failure()
         run: python3 scripts/build_originals.py --test
@@ -68,24 +70,6 @@ jobs:
         shell: bash
         run: |
           sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --init-groups env HOME="$HOME" PATH="$PATH" xvfb-run -a -s '-screen 0 1024x768x24' python3 scripts/test_originals_ruffle.py --offline --ruffle "$RUNNER_TEMP/ruffle/ruffle"
-      - name: Record reviewed build inputs and actual capture bytes
-        if: success()
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import base64, hashlib, json
-          from pathlib import Path
-          for path in sorted(Path("build/originals").glob("*.json")):
-              print("ORIGINAL_RECORD " + path.read_text().replace("\n", " "))
-          for path in sorted(Path("build/originals-captures").glob("*.png")):
-              data = path.read_bytes()
-              print("ORIGINAL_IMAGE_START " + path.name + " " + hashlib.sha256(data).hexdigest())
-              encoded = base64.b64encode(data).decode("ascii")
-              for i in range(0, len(encoded), 120):
-                  print(encoded[i:i+120])
-              print("ORIGINAL_IMAGE_END")
-          print("ORIGINAL_RUNTIME " + Path("build/originals-captures/runtime-report.json").read_text().replace("\n", " "))
-          PY
       - name: Keep validation artifacts (not a release)
         if: always()
         uses: actions/upload-artifact@v4

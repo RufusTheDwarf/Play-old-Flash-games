@@ -1,0 +1,370 @@
+{
+  "format": "flasharchive-originals-build-record/1",
+  "publication_status": "unpublished",
+  "public_download_manifest": false,
+  "source_commit": "eb56460cfe560ce14d558b148d4243727bac8bbe",
+  "ci_run": "https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49159221192",
+  "build": {
+    "compiler": "Haxe 4.3.7",
+    "target": "AVM2 / SWF 10",
+    "platform": "Ubuntu 24.04 x86_64",
+    "compiler_archive_sha256": "a156b3d039daa572f1f9329870ee753e3c39b7514fe8c818069323579659acca",
+    "identical_builds": 2
+  },
+  "runtime": {
+    "version": "Ruffle 0.8.0-stable (cd4cb8f45f144d5a9209f496ee09b60ad136b5b3 2026-11-19)",
+    "network_namespace": true,
+    "platform": "Linux x86_64 / Xvfb",
+    "checks": "Menu, start, normal input, pause/resume; Signal Lost full campaign and SharedObject reopen."
+  },
+  "games": [
+    {
+      "id": "ember-depths",
+      "title": "Ember Depths",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Platformer",
+      "summary": "Collect embers and cross three lava chambers.",
+      "description": "Jump across fractured ledges, collect three embers per room and reach the lift. Preserve your three lives through progressively tighter jumps.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/ember-depths",
+      "filename": "ember-depths.swf",
+      "size_bytes": 9293,
+      "sha256": "ece679574b6c62dde5e258b34cc2ad52fd0a540985bb722aa59966a2c63df40b",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "ember-depths",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": null
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/ember-depths/assets/gameplay.png",
+          "size_bytes": 6372,
+          "sha256": "16536f8ac49904535b1338e291f275e600b5bfb841f43979b30aeb0c298741a3",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/ember-depths/assets/menu.png",
+          "size_bytes": 11654,
+          "sha256": "0d737c32ff8596922ab607ef218c6ca88f3d69e4856e780f2dd2ab55b5270580",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    },
+    {
+      "id": "neon-circuit",
+      "title": "Neon Circuit",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Puzzle",
+      "summary": "Restore a broken copper circuit before the clock runs out.",
+      "description": "Rotate the links on three increasingly intricate boards to connect the input to the output. Earn points for speed and efficient turns.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/neon-circuit",
+      "filename": "neon-circuit.swf",
+      "size_bytes": 9462,
+      "sha256": "d33612015ff86508c3e46ffb4ef1524ca0ba0cba8e4bdb780219b7047a8b2927",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "neon-circuit",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": null
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/neon-circuit/assets/gameplay.png",
+          "size_bytes": 4147,
+          "sha256": "3abedd9a9eccd8b07795a9c084679f60cc99bfbcf21f9e5e67fe7b86f964bb04",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/neon-circuit/assets/menu.png",
+          "size_bytes": 11227,
+          "sha256": "a0a277106b774a52261153844b87b0731247de687e825cbaef973a5d40d4a54a",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    },
+    {
+      "id": "orbital-siege",
+      "title": "Orbital Siege",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Arcade",
+      "summary": "Defend a station against three drone formations.",
+      "description": "Rotate a central turret and fire at approaching drones. Survive three progressively faster waves with the station shield intact.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/orbital-siege",
+      "filename": "orbital-siege.swf",
+      "size_bytes": 9299,
+      "sha256": "f878d3ea54c6c4044b42d380c12acbab88aec015d2d36332dfaa299e3a4471c7",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "orbital-siege",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": null
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/orbital-siege/assets/gameplay.png",
+          "size_bytes": 5007,
+          "sha256": "ff3fc73f0d1ccf1adb714e50ff3f1900e7933c46929e2b04ce84643945931a5b",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/orbital-siege/assets/menu.png",
+          "size_bytes": 11637,
+          "sha256": "6b76b319d1c11be2ededa5c69d0c4baaee6c281cc056cadf26f8d27d1de0058f",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    },
+    {
+      "id": "signal-lost",
+      "title": "Signal Lost",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Adventure / Puzzle",
+      "summary": "Restore power to an abandoned facility.",
+      "description": "Navigate three grid-based sectors, recover two cells, activate the control panel and reach the exit before the battery runs out.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/signal-lost",
+      "filename": "signal-lost.swf",
+      "size_bytes": 9285,
+      "sha256": "5a9bc6108e304bfeebc58fd077f4fce0abe99eb4a44e88a95f00233118310501",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "signal-lost",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": 1575
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/signal-lost/assets/gameplay.png",
+          "size_bytes": 4306,
+          "sha256": "c7f945b289784cec954d59f4b432284babc82fa314ce61a34b92b12002631ff0",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/signal-lost/assets/menu.png",
+          "size_bytes": 11699,
+          "sha256": "86dd0c1e7deb0e2fa63d9b93fbf598ef899ef03253142681a63c69706378ce54",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    },
+    {
+      "id": "static-defense",
+      "title": "Static Defense",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Tower Defense",
+      "summary": "Build pulse turrets to protect a reactor.",
+      "description": "Place turrets on six foundations, earn credits from destroyed invaders and survive three waves without losing all reactor shields.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/static-defense",
+      "filename": "static-defense.swf",
+      "size_bytes": 9516,
+      "sha256": "c7358118e6532acbb7bdff14e45c8f6322764db06521fd37e0b2e0dc62427c7f",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "static-defense",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": null
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/static-defense/assets/gameplay.png",
+          "size_bytes": 5362,
+          "sha256": "da64bed18f52e7d5d3483d253cb9442bb56fbdca82a8e86eb9cde30a31956a6b",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/static-defense/assets/menu.png",
+          "size_bytes": 11672,
+          "sha256": "15146d19468663a9e2a7553c65e2c580c3f895efa2ba8cff615ca7cfe6c0637d",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    },
+    {
+      "id": "vector-drift",
+      "title": "Vector Drift",
+      "creator": "Flash Archive",
+      "publisher": "Onlyrutsuu",
+      "series": "Flash Archive Originals",
+      "year": 2026,
+      "category": "Racing",
+      "summary": "Race winding courses against the clock.",
+      "description": "Steer through marked gates on three circuits, avoid the shoulders and preserve time. Faster clean runs yield more points.",
+      "game_version": "1.0.0",
+      "license": "GPL-3.0-or-later",
+      "source_path": "games/originals/vector-drift",
+      "filename": "vector-drift.swf",
+      "size_bytes": 9122,
+      "sha256": "73be64713a31291aa30b45f0e2a6bd217aba987a0f6d3f27cfb4aae88a7d62cc",
+      "technical": {
+        "swf_version": 10,
+        "width": 640,
+        "height": 420,
+        "frame_rate": 30
+      },
+      "virtual_machine": "AVM2",
+      "rights": {
+        "status": "authorized",
+        "evidence": "Original Flash Archive source and artwork, GPL-3.0-or-later."
+      },
+      "compatibility_review": {
+        "status": "runtime-smoke-passed",
+        "model_campaign": "passed",
+        "id": "vector-drift",
+        "menu": "passed",
+        "start": "passed",
+        "pause_resume": "passed",
+        "input_exercised": true,
+        "shared_object_score": null
+      },
+      "artwork": {
+        "gameplay": {
+          "path": "games/originals/vector-drift/assets/gameplay.png",
+          "size_bytes": 4087,
+          "sha256": "c5bc032570e4f3bd8a846d378836ad28aba19025eb555bba4ecc20b9e5c696d7",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        },
+        "thumbnail": {
+          "path": "games/originals/vector-drift/assets/menu.png",
+          "size_bytes": 11655,
+          "sha256": "c69ccb9e9e2f4dfcf74fb9054148c8d8a7ca9395a154bc8bf440e09770ef0f35",
+          "width": 640,
+          "height": 420,
+          "source": "Actual Ruffle desktop window captured in offline CI run 49159221192",
+          "rights_evidence": "Original Flash Archive game visuals, GPL-3.0-or-later."
+        }
+      }
+    }
+  ]
+}

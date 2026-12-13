@@ -27,7 +27,15 @@ python scripts/validate_originals.py --game signal-lost
 
 Open `build/originals/signal-lost.swf` in the pinned Ruffle desktop player. The movie is AVM2, 640 x 420 at 30 frames per second. No external assets, services or audio are required. See the [collection guide](../README.md) and [runtime test instructions](../../../docs/ORIGINALS.md).
 
-The cover is original vector artwork, not a gameplay capture. Generated draft metadata accompanies the SWF. No release asset or public catalog entry is claimed.
+## Actual Ruffle captures
+
+<p align="center"><img src="assets/menu.png" width="48%" alt="Signal Lost menu in Ruffle"/> <img src="assets/gameplay.png" width="48%" alt="Signal Lost gameplay in Ruffle"/></p>
+
+Captured from the actual SWF in [offline CI run 49159221192](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49159221192), using ordinary controls. The SVG cover is an illustration, not a screenshot. The checked build is 9285 bytes; SHA-256:
+
+`5a9bc6108e304bfeebc58fd077f4fce0abe99eb4a44e88a95f00233118310501`
+
+The pure model campaign passed; the Ruffle smoke verified menu, start, ordinary input and pause/resume. The full campaign also completed in Ruffle and the saved score of 1575 survived a restart. Manual desktop acceptance remains pending. No release asset or public catalog entry is claimed.
 
 ## License
 
