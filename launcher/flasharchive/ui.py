@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, artwork_pack, collections, core, library_view, releases, runtime
+from . import artwork, artwork_pack, collections, core, library_view, platforms, releases, runtime
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
@@ -132,6 +132,9 @@ class Window(QMainWindow):
             self.install_selected_engine, self.activate_selected_engine, self.update_app, self.open_storage,
         )
         self.settings.current_launcher.setText(VERSION)
+        if platforms.linux():
+            self.settings.latest_launcher.setText('Manual updates via GitHub')
+            self.settings.update.setToolTip('Install a new Linux build manually from GitHub.')
         self.settings.changed.connect(self.save_setting)
         self.pages.addWidget(self.settings)
         self.nav.currentRowChanged.connect(self.navigate)
@@ -363,7 +366,7 @@ class Window(QMainWindow):
             self.engine_offers = []
             self.settings.available.clear()
             self.settings.latest_engine.setText('Not checked')
-            self.settings.latest_launcher.setText('Not checked')
+            self.settings.latest_launcher.setText('Manual updates via GitHub' if platforms.linux() else 'Not checked')
             self.update_controls()
         elif key == 'favorites':
             self.refresh()
@@ -910,7 +913,7 @@ class Window(QMainWindow):
 
     def check_updates(self, checked=False, *, manual=False, engine_only=False):
         check_engine = manual or engine_only or self.values['check_ruffle']
-        check_app = not engine_only and (manual or self.values['check_launcher'])
+        check_app = not platforms.linux() and not engine_only and (manual or self.values['check_launcher'])
         include_pre = self.values['prereleases']
 
         def task(_, cancel):
@@ -1052,7 +1055,10 @@ def main():
     app.setApplicationVersion(VERSION)
     app.setOrganizationName(PUBLISHER)
     app.setStyle('Fusion')
-    app.setFont(QFont('Tahoma', 9))
+    app.setFont(QFont('Sans Serif' if platforms.linux() else 'Tahoma', 9))
+    if not platforms.supported():
+        QMessageBox.critical(None, NAME, 'This build supports Windows and Linux x86_64 only.')
+        return 1
     try:
         core.DATA.mkdir(parents=True, exist_ok=True)
         log_dir = core.DATA / 'logs'
