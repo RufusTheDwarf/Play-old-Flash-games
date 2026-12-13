@@ -11,7 +11,7 @@ from threading import Event
 from unittest.mock import patch
 
 from flasharchive.storage import staging_directory
-from flasharchive import core, releases, runtime, state
+from flasharchive import core, platforms, releases, runtime, state
 
 
 class Reply(io.BytesIO):
@@ -94,7 +94,8 @@ class DesktopCoreTests(unittest.TestCase):
 
     def test_release_api_malformed_and_prerelease(self):
         bad = {'tag_name': [1, 2], 'draft': False, 'assets': [None]}
-        with patch.object(core, 'get_json', return_value={'error': 'not an array'}):
+        with patch.object(releases.sys, 'platform', 'win32'), \
+             patch.object(core, 'get_json', return_value={'error': 'not an array'}):
             with self.assertRaises(ValueError):
                 releases.launcher_release()
         self.assertIsNone(releases.release_asset(core.REPO, bad, lambda name: True))
@@ -127,15 +128,17 @@ class DesktopCoreTests(unittest.TestCase):
             tag = 'v' + number
             folder = root / 'versions' / (tag + '-' + 'a' * 16)
             folder.mkdir(parents=True)
-            exe = folder / 'ruffle.exe'
+            exe = folder / platforms.executable_name()
             exe.write_bytes(b'executable fixture')
+            if platforms.linux():
+                exe.chmod(0o755)
             core.atomic_json(folder / 'engine.json', {'tag': tag, 'exe_sha256': core.digest(exe)})
             engines.append(folder)
         runtime.activate_engine(engines[1])
         self.assertEqual(runtime.current_engine()[0], engines[1])
         runtime.activate_engine(engines[0])
         self.assertEqual(runtime.current_engine()[0], engines[0])
-        (engines[1] / 'ruffle.exe').write_bytes(b'corrupt')
+        (engines[1] / platforms.executable_name()).write_bytes(b'corrupt')
         with self.assertRaises(ValueError):
             runtime.activate_engine(engines[1])
         self.assertEqual(runtime.current_engine()[0], engines[0])
@@ -155,8 +158,10 @@ class DesktopCoreTests(unittest.TestCase):
                 runtime.play(game)
             folder = core.BASE / 'runtime'
             folder.mkdir(parents=True)
-            player = folder / 'ruffle.exe'
+            player = folder / platforms.executable_name()
             player.write_bytes(b'fixture')
+            if platforms.linux():
+                player.chmod(0o755)
             core.atomic_json(folder / 'engine.json', {'tag': 'v0.8.0', 'exe_sha256': core.digest(player)})
             with patch.object(runtime.subprocess, 'Popen') as launch:
                 runtime.play(game)

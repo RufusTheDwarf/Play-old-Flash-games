@@ -11,7 +11,7 @@ from pathlib import Path
 from packaging.version import InvalidVersion, Version
 
 from . import REPO
-from . import core
+from . import core, platforms
 
 # Populate with SHA-256 fingerprints of real publisher leaf certificates at release time.
 UPDATE_SIGNERS: frozenset[str] = frozenset()
@@ -80,6 +80,9 @@ def release_pages(repo: str, limit=10, *, fetch=None, complete=False):
 
 
 def launcher_release(include_pre=False):
+    # Authenticode protects Windows installers only. Linux updates are manual.
+    if sys.platform != 'win32':
+        return None
     releases = [release for page in release_pages(REPO) for release in page]
     return newest(releases, REPO, lambda name: name == 'FlashArchive-Setup.exe', include_pre)
 
@@ -93,9 +96,9 @@ def engine_release(tag=None):
         raise ValueError('Expected an official stable Ruffle tag')
     endpoint = 'latest' if tag is None else f'tags/{tag}'
     release = core.get_json(f'https://api.github.com/repos/{core.RUFFLE}/releases/{endpoint}')
-    asset = release_asset(core.RUFFLE, release, engine_zip)
+    asset = release_asset(core.RUFFLE, release, platforms.engine_asset)
     if not asset or (tag is not None and asset['tag'] != tag):
-        raise ValueError('No matching stable Ruffle Windows x64 ZIP with SHA-256')
+        raise ValueError('No matching stable Ruffle archive for this platform with SHA-256')
     return asset
 
 
@@ -106,7 +109,7 @@ def engine_versions(include_pre=False, fetch_history=False):
     # Nightlies use nightly-YYYY-MM-DD. The versioned preview channel uses semantic tags.
     for page in release_pages(core.RUFFLE, limit=2):
         for release in page:
-            asset = release_asset(core.RUFFLE, release, engine_zip, include_pre=include_pre)
+            asset = release_asset(core.RUFFLE, release, platforms.engine_asset, include_pre=include_pre)
             if asset:
                 by_tag[asset['tag']] = asset
     stable = engine_release()

@@ -5,21 +5,23 @@ import os
 import re
 import stat
 import subprocess
+import tarfile
 import zipfile
 from pathlib import Path
 from uuid import uuid4
 
 from packaging.version import Version
 
-from . import core
+from . import core, platforms
 from .storage import staging_directory
-from .releases import engine_zip
 
 ENGINE_DIR = re.compile(rf'(v{core.VERSION_TAG}(?:-(?:alpha|beta|rc)\.?\d+)?)-[0-9a-f]{{12,64}}(?:-[0-9a-f]{{8}})?\Z')
 
 
 def extract_engine(archive: Path, target: Path, cancel=None) -> Path:
     """Validate every member before writing and keep upstream notices."""
+    if archive.name.endswith('.tar.gz'):
+        return extract_linux_engine(archive, target, cancel)
     with zipfile.ZipFile(archive) as source:
         entries = source.infolist()
         if len(entries) > 2000 or sum(entry.file_size for entry in entries) > 512 * 1024**2:
@@ -55,6 +57,65 @@ def extract_engine(archive: Path, target: Path, cancel=None) -> Path:
     return matches[0].parent
 
 
+def extract_linux_engine(archive: Path, target: Path, cancel=None) -> Path:
+    """Extract regular files only. Never restore archive permissions or links."""
+    with tarfile.open(archive, 'r:gz') as source:
+        entries = []
+        spellings = {}
+        seen = set()
+        total = 0
+        for entry in source:
+            core.check_cancel(cancel)
+            name = entry.name.removeprefix('./').rstrip('/')
+            if name in ('', '.') and entry.isdir():
+                continue
+            parts = name.split('/')
+            if (not all(core.safe_filename(part) for part in parts) or len(parts) > 16
+                    or not (entry.isdir() or entry.isfile()) or entry.issparse()
+                    or entry.size < 0 or (entry.isdir() and entry.size)):
+                raise ValueError('Unsafe Ruffle archive member')
+            key = name.casefold()
+            if key in seen:
+                raise ValueError('Duplicate Ruffle archive member')
+            seen.add(key)
+            for index in range(1, len(parts) + 1):
+                spelling = '/'.join(parts[:index])
+                folder = index < len(parts) or entry.isdir()
+                previous = spellings.setdefault(spelling.casefold(), (spelling, folder))
+                if previous != (spelling, folder):
+                    raise ValueError('Conflicting Ruffle archive paths')
+            total += entry.size
+            entries.append((entry, parts))
+            if len(entries) > 2000 or total > 512 * 1024**2:
+                raise ValueError('Oversized Ruffle archive')
+        matches = [parts for entry, parts in entries if entry.isfile() and parts[-1] == 'ruffle']
+        if len(matches) != 1:
+            raise ValueError('Unexpected Ruffle archive structure')
+        executable = matches[0]
+        if not any(entry.isfile() and parts == [*executable[:-1], 'LICENSE.md']
+                   for entry, parts in entries):
+            raise ValueError('Missing Ruffle license')
+        for entry, parts in entries:
+            core.check_cancel(cancel)
+            destination = target.joinpath(*parts)
+            if entry.isdir():
+                destination.mkdir(parents=True, exist_ok=True)
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with source.extractfile(entry) as original, destination.open('xb') as output:
+                remaining = entry.size
+                while remaining:
+                    core.check_cancel(cancel)
+                    chunk = original.read(min(remaining, 1024**2))
+                    if not chunk:
+                        raise ValueError('Truncated Ruffle archive')
+                    output.write(chunk)
+                    remaining -= len(chunk)
+        binary = target.joinpath(*executable)
+        binary.chmod(0o755)
+        return binary.parent
+
+
 def runtime_root() -> Path:
     return core.DATA / 'runtime' / 'ruffle'
 
@@ -63,10 +124,11 @@ def engine_info(folder: Path, verify=False) -> str | None:
     meta = core.read_json(folder / 'engine.json', {})
     if not isinstance(meta, dict):
         return None
-    exe = folder / 'ruffle.exe'
+    exe = folder / platforms.executable_name()
     tag = meta.get('tag')
     if (isinstance(tag, str) and core.TAG.fullmatch(tag) and exe.is_file()
-            and core.SHA.fullmatch(str(meta.get('exe_sha256', '')))):
+            and core.SHA.fullmatch(str(meta.get('exe_sha256', '')))
+            and (not platforms.linux() or os.access(exe, os.X_OK))):
         if not verify:
             return tag
         try:
@@ -136,7 +198,7 @@ def activate_engine(folder: Path, root=None) -> str:
 
 def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activate=True):
     tag, sha, name = asset['tag'], asset['sha'], asset['name']
-    if (not core.TAG.fullmatch(tag) or not core.SHA.fullmatch(sha) or not engine_zip(name)
+    if (not core.TAG.fullmatch(tag) or not core.SHA.fullmatch(sha) or not platforms.engine_asset(name)
             or asset['url'] != f'https://github.com/{core.RUFFLE}/releases/download/{tag}/{name}'):
         raise ValueError('Invalid official Ruffle asset')
     versions = root / 'versions'
@@ -151,13 +213,13 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
                 activate_engine(folder, root)
             return folder
     with staging_directory(root) as temp:
-        archive = temp / 'engine.zip'
+        archive = temp / ('engine.tar.gz' if platforms.linux() else 'engine.zip')
         core.fetch_asset(asset, archive, core.MAX_ENGINE, progress, cancel)
         unpacked = temp / 'unpacked'
         unpacked.mkdir()
         folder = extract_engine(archive, unpacked, cancel)
         core.atomic_json(folder / 'engine.json', {
-            'tag': tag, 'sha256': sha, 'exe_sha256': core.digest(folder / 'ruffle.exe'),
+            'tag': tag, 'sha256': sha, 'exe_sha256': core.digest(folder / platforms.executable_name()),
             'source': asset['url'],
         })
         # A previously damaged directory or a running engine is never overwritten.
@@ -187,9 +249,9 @@ def play(game):
     except FileExistsError:
         pass
     return subprocess.Popen([
-        str(folder / 'ruffle.exe'), '--open-url-mode', 'deny',
+        str(folder / platforms.executable_name()), '--open-url-mode', 'deny',
         '--filesystem-access-mode', 'deny', '--tcp-connections', 'deny',
         '--save-directory', str(core.DATA / 'saves'),
         '--config', str(core.DATA / 'ruffle-config'),
         '--cache-directory', str(core.DATA / 'ruffle-cache'), str(movie),
-    ], cwd=folder, shell=False)
+    ], cwd=folder, shell=False, env=platforms.external_environment())
