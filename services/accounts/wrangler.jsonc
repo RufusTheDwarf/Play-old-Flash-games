@@ -24,6 +24,7 @@
     "APP_ORIGIN": "http://127.0.0.1:8787",
     "APP_MODE": "local"
   },
+  "triggers": {"crons": ["0 4 * * *"]},
   "observability": {
     "enabled": false
   }

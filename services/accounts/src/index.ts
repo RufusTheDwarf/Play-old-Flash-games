@@ -52,7 +52,7 @@ export default {
    body:JSON.stringify(send?{email,type:"sign-in"}:{email,otp:body.otp,name:"Player"})}));
   if(!res.ok)return error(send?"email_unavailable":"invalid_code",send?503:401);
   // Never return the library's session token or user object to the browser.
-  const headers=new Headers(security);for(const cookie of res.headers.getSetCookie())headers.append("Set-Cookie",cookie);
+  const headers=new Headers(security);for(const cookie of res.headers.getAll("Set-Cookie"))headers.append("Set-Cookie",cookie);
   headers.set("Content-Type","application/json");return new Response('{"ok":true}',{headers});
  }
  // No generic Better Auth router is exposed.

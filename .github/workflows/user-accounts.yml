@@ -1,0 +1,53 @@
+name: User Accounts / local verification
+on:
+  pull_request:
+    branches: [main, phase-12-web-edition]
+    paths: ['services/accounts/**', 'web/**', 'catalog/**', '.github/workflows/user-accounts.yml']
+  push:
+    branches: [phase-13-user-accounts]
+permissions:
+  contents: read
+jobs:
+  accounts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/accounts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if test -f package-lock.json; then npm ci; else npm install; fi
+          npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm run build
+      - run: npm run migrate
+      - run: npm run migrate
+      - run: pip install playwright==1.65.3
+      - run: python -m playwright install --with-deps chromium
+      - name: Local Worker, email sink and browser checks
+        run: |
+          set -eu
+          printf 'BETTER_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+          npm run mail > /tmp/archive-mail.log 2>&1 &
+          npm run dev > /tmp/archive-worker.log 2>&1 &
+          trap 'rm -f .dev.vars; jobs -p | xargs -r kill' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm test
+          python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accounts-validation
+          path: |
+            services/accounts/package-lock.json
+            services/accounts/captures/*.png
+          if-no-files-found: warn

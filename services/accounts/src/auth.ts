@@ -53,6 +53,7 @@ export function makeAuth(env: Bindings) {
   advanced: {useSecureCookies:env.APP_MODE !== "local", defaultCookieAttributes:{httpOnly:true,sameSite:"strict"}, ipAddress:{disableIpTracking:true}},
   rateLimit:{enabled:false}, // Durable application limits are applied before dispatch.
   logger:{disabled:true},
+  telemetry:{enabled:false},
   plugins:[emailOTP({
    otpLength:8, expiresIn:300, allowedAttempts:3, storeOTP:"encrypted",
    async sendVerificationOTP({email,otp,type}) {
