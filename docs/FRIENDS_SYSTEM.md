@@ -142,6 +142,25 @@ The [first social workflow](https://github.com/RufusTheDwarf/Play-old-Flash-game
 
 The inherited phase 13 OTP inbox retrieval failure is a release blocker. A separate signed-fixture job uses Better Auth's documented test utilities with a disposable local D1 database. It can exercise the unmodified production Worker authentication middleware and real Chromium UI without claiming that OTP delivery works. The fixture generator is never bundled into the Worker or exposed as a route. The separate authenticated job is deliberately not marked optional. Browser capture files are produced by actual Playwright sessions only when authentication succeeds. No fabricated screenshots are included. See [workflow runs and captures](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/workflows/friends-system.yml).
 
+
+
+Validation evidence: [run 49165115937](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49165115937) passed seven direct service tests and Chromium, Firefox and WebKit regressions. [Run 49165744113](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49165744113) passed signed-fixture HTTP integration and the complete Playwright social flow; its social typecheck failed on the newly expanded export, fixed by commit 3dbb4ac. Firefox also hit a GitHub API 403 while downloading upstream Ruffle. [Run 49165925254](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49165925254) passed the social job after that correction (locked install, dependency audit, TypeScript, bundle, syntax, migrations twice and direct suite). The independent OTP job remains a release gate.
+
+## Browser captures
+
+Actual Chromium screenshots from the successful signed-fixture integration at f1d0244, with fictitious accounts only. [Download the six-image gallery](https://github.com/RufusTheDwarf/Play-old-Flash-games/actions/runs/49165744113/artifacts/16697018608) (GitHub Actions artifact, expires March 13, 2027). Re-run the workflow to regenerate after expiration.
+
+| Screen | File |
+|---|---|
+| Social settings | friends-settings.png |
+| Find friends | friends-search.png |
+| Incoming request | friends-request.png |
+| Friends and game sharing | friends-list.png |
+| Notifications | friends-notifications.png |
+| French mobile view | friends-fr-mobile.png |
+
+These captures verify the running application with signed fixture sessions, not the inherited OTP delivery path.
+
 ## 07 // Security and cost
 
 All social routes reuse the session and CSRF middleware. D1 uses bound queries, sorted pairs, foreign keys, guarded writes and live authorization. No WebSocket or Durable Object is needed. Presence expires after five minutes; a visible portal may send one heartbeat every two minutes, after explicit activation. No background notifications or emails are sent.
