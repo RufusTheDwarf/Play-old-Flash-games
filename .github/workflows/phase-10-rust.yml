@@ -29,10 +29,21 @@ jobs:
         working-directory: launcher-rust
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install stable Rust
         run: rustup update stable
       - name: Install checks
         run: rustup component add --toolchain stable rustfmt clippy
+      - name: Resolve dependencies
+        run: cargo +stable generate-lockfile
+      - name: Record resolved dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          echo LOCKFILE_START
+          cat Cargo.lock
+          echo LOCKFILE_END
       - name: Format
         run: cargo +stable fmt --all --check
       - name: Clippy
@@ -47,3 +58,9 @@ jobs:
       - name: Catalog smoke test
         if: success() || failure()
         run: cargo +stable run --release -- catalog ../catalog/games.json
+      - name: Benchmark smoke test (Linux)
+        if: (success() || failure()) && runner.os == 'Linux'
+        run: python benchmarks/compare.py target/release/flasharchive-preview ../catalog/games.json ../catalog/games.json --iterations 10
+      - name: Benchmark smoke test (Windows)
+        if: (success() || failure()) && runner.os == 'Windows'
+        run: python benchmarks/compare.py target/release/flasharchive-preview.exe ../catalog/games.json ../catalog/games.json --iterations 10

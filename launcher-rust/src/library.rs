@@ -48,7 +48,9 @@ pub fn game(root: &Path, id: &str) -> Result<Game> {
     let folder = storage::directory(&root.join("games").join(id))?;
     let metadata = storage::read_json(&folder.join("game.json"))?;
     if metadata["id"] != id
-        || ["title", "creator", "origin"].iter().any(|key| !metadata[*key].is_string())
+        || ["title", "creator", "origin"]
+            .iter()
+            .any(|key| !metadata[*key].is_string())
     {
         return Err("Invalid local game metadata".into());
     }
@@ -83,8 +85,13 @@ pub fn load(root: &Path) -> Result<Vec<Game>> {
     let mut result = Vec::new();
     for entry in fs::read_dir(games)? {
         let entry = entry?;
-        let id = entry.file_name().into_string().map_err(|_| "Non-UTF-8 game ID")?;
-        if catalog::safe_id(&id) && storage::optional_path(&entry.path().join("game.json"))?.is_some() {
+        let id = entry
+            .file_name()
+            .into_string()
+            .map_err(|_| "Non-UTF-8 game ID")?;
+        if catalog::safe_id(&id)
+            && storage::optional_path(&entry.path().join("game.json"))?.is_some()
+        {
             result.push(game(&root, &id)?);
         }
     }
@@ -97,7 +104,10 @@ pub fn field<'a>(value: &'a Value, key: &str) -> &'a str {
 
 pub fn matches_query(value: &Value, query: &str) -> bool {
     let haystack = format!("{} {}", field(value, "title"), field(value, "creator")).to_lowercase();
-    query.to_lowercase().split_whitespace().all(|term| haystack.contains(term))
+    query
+        .to_lowercase()
+        .split_whitespace()
+        .all(|term| haystack.contains(term))
 }
 
 pub fn sort_rows(rows: &mut [&Value], key: &str) -> Result<()> {
@@ -115,13 +125,20 @@ pub fn sort_rows(rows: &mut [&Value], key: &str) -> Result<()> {
     Ok(())
 }
 
-pub fn select<'a>(rows: impl Iterator<Item = &'a Value>, query: &str, sort: &str, category: &str) -> Result<Vec<&'a Value>> {
+pub fn select<'a>(
+    rows: impl Iterator<Item = &'a Value>,
+    query: &str,
+    sort: &str,
+    category: &str,
+) -> Result<Vec<&'a Value>> {
     let mut visible: Vec<_> = rows
         .filter(|row| matches_query(row, query))
         .filter(|row| {
             category.is_empty()
                 || row["category"] == category
-                || row["categories"].as_array().is_some_and(|items| items.iter().any(|item| item == category))
+                || row["categories"]
+                    .as_array()
+                    .is_some_and(|items| items.iter().any(|item| item == category))
         })
         .collect();
     sort_rows(&mut visible, sort)?;
@@ -162,7 +179,10 @@ mod tests {
 
     #[test]
     fn search_sort_and_category() -> Result<()> {
-        let rows = [json!({"id":"b","title":"Beta","creator":"Author","category":"Puzzle"}), json!({"id":"a","title":"Alpha","creator":"Author","categories":["Puzzle"]})];
+        let rows = [
+            json!({"id":"b","title":"Beta","creator":"Author","category":"Puzzle"}),
+            json!({"id":"a","title":"Alpha","creator":"Author","categories":["Puzzle"]}),
+        ];
         let found = select(rows.iter(), "AUTHOR", "title", "Puzzle")?;
         assert_eq!(found[0]["id"], "a");
         assert_eq!(found.len(), 2);

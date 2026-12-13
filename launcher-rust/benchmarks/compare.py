@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import stat
 import subprocess
@@ -21,14 +22,14 @@ def digest(path):
     # Match the preview's regular-file and ancestor checks, without following links.
     for part in (path, *path.parents):
         info = part.lstat()
-        if part.is_symlink() or getattr(info, "st_file_attributes", 0) & 0x400:
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
             raise ValueError("Linked path")
     if not stat.S_ISREG(path.stat().st_mode):
         raise ValueError("Not a regular file")
     count = 0
     sha = hashlib.sha256()
     with path.open("rb") as stream:
-        if not stat.S_ISREG(__import__("os").fstat(stream.fileno()).st_mode):
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
             raise ValueError("Not a regular file")
         while chunk := stream.read(64 * 1024):
             count += len(chunk)
@@ -61,11 +62,11 @@ def main():
         parser.error("benchmark requires ASCII identity/search fields for equal case handling")
 
     def search():
-        return sum(
-            all(term in (row["title"] + " " + row["creator"]).lower()
-                for term in args.query.lower().split())
-            for row in rows
-        )
+        def matches(row):
+            haystack = (row["title"] + " " + row["creator"]).lower()
+            return all(term in haystack for term in args.query.lower().split())
+
+        return sum(matches(row) for row in rows)
 
     def sort():
         return sorted(rows, key=lambda row: (

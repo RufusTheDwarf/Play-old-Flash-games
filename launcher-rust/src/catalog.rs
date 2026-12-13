@@ -17,19 +17,33 @@ static TAG: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^catalog-[0-9]+\.[0-9]+\.[0-9]+\z").expect("static regex"));
 
 pub fn safe_filename(name: &str) -> bool {
-    let stem = name.split('.').next().unwrap_or("").trim_end().to_ascii_uppercase();
+    let stem = name
+        .split('.')
+        .next()
+        .unwrap_or("")
+        .trim_end()
+        .to_ascii_uppercase();
     let numbered_device = ["COM", "LPT"].iter().any(|prefix| {
-        stem.strip_prefix(*prefix)
-            .is_some_and(|suffix| matches!(suffix, "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"))
+        stem.strip_prefix(*prefix).is_some_and(|suffix| {
+            matches!(
+                suffix,
+                "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
+            )
+        })
     });
     !name.is_empty()
         && name.chars().count() <= 200
         && name != "."
         && name != ".."
         && !name.ends_with([' ', '.'])
-        && !matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$")
+        && !matches!(
+            stem.as_str(),
+            "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$"
+        )
         && !numbered_device
-        && !name.chars().any(|c| c.is_control() || "<>:\"/\\|?*".contains(c))
+        && !name
+            .chars()
+            .any(|c| c.is_control() || "<>:\"/\\|?*".contains(c))
 }
 
 pub fn safe_id(value: &str) -> bool {
@@ -65,13 +79,18 @@ fn swf_name(name: &str) -> Result<()> {
 }
 
 fn payload(value: &Value) -> Result<()> {
-    let raw = value["download_url"].as_str().ok_or("Missing download URL")?;
+    let raw = value["download_url"]
+        .as_str()
+        .ok_or("Missing download URL")?;
     let url = checked_url(raw)?;
-    if value["size_bytes"].as_u64().unwrap_or(0) > storage::MAX_GAME {
+    let size = value["size_bytes"].as_u64().ok_or("Invalid game size")?;
+    if !(1..=storage::MAX_GAME).contains(&size) {
         return Err("Game exceeds size limit".into());
     }
     if value["distribution"] == "github_release" {
-        let tail = raw.strip_prefix(RELEASE_PREFIX).ok_or("Wrong release repository")?;
+        let tail = raw
+            .strip_prefix(RELEASE_PREFIX)
+            .ok_or("Wrong release repository")?;
         let (tag, name) = tail.split_once('/').ok_or("Missing release filename")?;
         if !TAG.is_match(tag) || url.query().is_some() || name.contains('/') {
             return Err("Invalid versioned release path".into());
@@ -95,9 +114,7 @@ pub fn validate(data: &Value) -> Result<()> {
     let mut urls = HashSet::new();
     for game in data["games"].as_array().ok_or("Missing games")? {
         let id = game["id"].as_str().ok_or("Missing game ID")?;
-        if !safe_id(id)
-            || id.strip_prefix("local-").is_some_and(storage::is_sha)
-            || !ids.insert(id)
+        if !safe_id(id) || id.strip_prefix("local-").is_some_and(storage::is_sha) || !ids.insert(id)
         {
             return Err(format!("Invalid, reserved or duplicate ID: {id}").into());
         }
@@ -106,10 +123,18 @@ pub fn validate(data: &Value) -> Result<()> {
             checked_url(url)?;
         }
         let media = game["media"].as_array().into_iter().flatten();
-        for image in game.get("thumbnail").into_iter().chain(game.get("screenshot")).chain(media) {
+        for image in game
+            .get("thumbnail")
+            .into_iter()
+            .chain(game.get("screenshot"))
+            .chain(media)
+        {
             let url = checked_url(image["url"].as_str().ok_or("Missing image URL")?)?;
             let path = url.path().to_ascii_lowercase();
-            if ![".png", ".jpg", ".jpeg"].iter().any(|ext| path.ends_with(*ext)) {
+            if ![".png", ".jpg", ".jpeg"]
+                .iter()
+                .any(|ext| path.ends_with(*ext))
+            {
                 return Err("Invalid image URL".into());
             }
         }

@@ -34,14 +34,21 @@ fn bench(catalog_path: &Path, file: &Path, count: u32, query: &str) -> Result<Va
     let rows = data["games"].as_array().ok_or("Missing games")?;
     let (sha, size) = storage::sha256(file, storage::MAX_GAME)?;
     let parse = elapsed(count, || Ok(serde_json::from_slice::<Value>(&bytes)?))?;
-    let search = elapsed(count, || Ok(rows.iter().filter(|row| library::matches_query(row, query)).count()))?;
+    let search = elapsed(count, || {
+        Ok(rows
+            .iter()
+            .filter(|row| library::matches_query(row, query))
+            .count())
+    })?;
     let sort = elapsed(count, || {
         let mut copy: Vec<_> = rows.iter().collect();
         library::sort_rows(&mut copy, "title")?;
         Ok(copy)
     })?;
     let hash = elapsed(count, || storage::sha256(file, storage::MAX_GAME))?;
-    Ok(json!({"iterations":count,"rows":rows.len(),"matches":rows.iter().filter(|row| library::matches_query(row, query)).count(),"sha256":sha,"bytes":size,"parse_ms":parse,"search_ms":search,"sort_ms":sort,"sha256_ms":hash}))
+    Ok(
+        json!({"iterations":count,"rows":rows.len(),"matches":rows.iter().filter(|row| library::matches_query(row, query)).count(),"sha256":sha,"bytes":size,"parse_ms":parse,"search_ms":search,"sort_ms":sort,"sha256_ms":hash}),
+    )
 }
 
 fn run(args: &[String]) -> Result<Value> {
@@ -52,8 +59,15 @@ fn run(args: &[String]) -> Result<Value> {
         "catalog" if (2..=5).contains(&args.len()) => {
             let data = catalog::load(path(1))?;
             let sort = args.get(3).map_or("title", String::as_str);
-            let rows = library::select(data["games"].as_array().ok_or("Missing games")?.iter(), get(2), sort, get(4))?;
-            Ok(json!({"catalog_version":data["catalog_version"],"download_eligibility_checked":false,"games":rows}))
+            let rows = library::select(
+                data["games"].as_array().ok_or("Missing games")?.iter(),
+                get(2),
+                sort,
+                get(4),
+            )?;
+            Ok(
+                json!({"catalog_version":data["catalog_version"],"download_eligibility_checked":false,"games":rows}),
+            )
         }
         "library" if (2..=6).contains(&args.len()) => {
             let games = library::load(path(1))?;
@@ -63,7 +77,10 @@ fn run(args: &[String]) -> Result<Value> {
             if !["all", "favorites"].contains(&filter) {
                 return Err("Filter must be all or favorites".into());
             }
-            let rows = games.iter().map(|game| &game.metadata).filter(|row| filter == "all" || favorites.contains(library::field(row, "id")));
+            let rows = games
+                .iter()
+                .map(|game| &game.metadata)
+                .filter(|row| filter == "all" || favorites.contains(library::field(row, "id")));
             let sort = args.get(3).map_or("title", String::as_str);
             let rows = library::select(rows, get(2), sort, get(4))?;
             Ok(json!({"integrity_checked":false,"games":rows}))
@@ -74,20 +91,33 @@ fn run(args: &[String]) -> Result<Value> {
             Ok(json!({"id":get(2),"verified":true}))
         }
         "engine" if (2..=3).contains(&args.len()) => {
-            let folder = if args.len() == 3 { path(2).to_path_buf() } else { runtime::active_folder(path(1))? };
+            let folder = if args.len() == 3 {
+                path(2).to_path_buf()
+            } else {
+                runtime::active_folder(path(1))?
+            };
             runtime::inspect(&folder)
         }
         "plan" if (3..=4).contains(&args.len()) => {
-            let folder = if args.len() == 4 { path(3).to_path_buf() } else { runtime::active_folder(path(1))? };
+            let folder = if args.len() == 4 {
+                path(3).to_path_buf()
+            } else {
+                runtime::active_folder(path(1))?
+            };
             runtime::plan(path(1), get(2), &folder)
         }
-        "bench" if (4..=5).contains(&args.len()) => bench(path(1), path(2), get(3).parse()?, get(4)),
+        "bench" if (4..=5).contains(&args.len()) => {
+            bench(path(1), path(2), get(3).parse()?, get(4))
+        }
         _ => Err(HELP.into()),
     }
 }
 
 fn main() -> std::process::ExitCode {
-    let args: std::result::Result<Vec<_>, _> = std::env::args_os().skip(1).map(|arg| arg.into_string()).collect();
+    let args: std::result::Result<Vec<_>, _> = std::env::args_os()
+        .skip(1)
+        .map(|arg| arg.into_string())
+        .collect();
     let Ok(args) = args else {
         eprintln!("Arguments must be valid UTF-8");
         return std::process::ExitCode::FAILURE;

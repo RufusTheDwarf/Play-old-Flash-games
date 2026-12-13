@@ -4,7 +4,7 @@ use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::fs::{self, File, Metadata};
 use std::io::{Read, Seek};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 
 pub const MAX_JSON: u64 = 16 * 1024 * 1024;
 pub const MAX_GAME: u64 = 128 * 1024 * 1024;
@@ -24,9 +24,8 @@ fn is_link(meta: &Metadata) -> bool {
 
 pub fn checked_path(path: &Path) -> Result<PathBuf> {
     let path = std::path::absolute(path)?;
-    if path.components().any(|part| part == Component::ParentDir) {
-        return Err("Parent path components are not accepted".into());
-    }
+    // Explicit user-selected paths may contain parent components. Metadata
+    // identifiers and movie names are validated before they become paths.
     for ancestor in path.ancestors() {
         if is_link(&fs::symlink_metadata(ancestor)?) {
             return Err("Symbolic link or reparse point is not accepted".into());
@@ -146,6 +145,9 @@ mod tests {
             )
         );
         assert!(sha256(&path, 2).is_err());
+        fs::create_dir(dir.path().join("sub"))?;
+        let relative = dir.path().join("sub/../file");
+        assert_eq!(sha256(&relative, 3)?, sha256(&path, 3)?);
         Ok(())
     }
 
