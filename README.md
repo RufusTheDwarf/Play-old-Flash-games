@@ -51,6 +51,10 @@ This project has no commercial purpose. There are no plans for advertising, subs
 > [!NOTE]
 > Desktop Edition 0.1.0 can be built locally. The original manual archive and its bundled Ruffle files are preserved as part of the project history. The launcher uses its own pinned upstream Ruffle release.
 
+### Phase 07 / Internationalization
+
+The launcher offers an English and French interface, with a language preference stored locally. See [Phase 07 // Internationalization](docs/INTERNATIONALIZATION.md) for the implementation and test instructions.
+
 ### The Flash era
 
 Flash made it possible for independent creators to publish interactive experiences directly in a browser. Small games could spread across portals and communities without requiring a conventional installation. Racing, strategy, puzzle, platform and tower defense games were only a few examples of the variety of projects that emerged during this period.
