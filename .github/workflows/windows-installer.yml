@@ -42,8 +42,9 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          $python = (Get-Command python.exe -CommandType Application).Source
-          & powershell.exe -NoProfile -File .\launcher\build.ps1 -PythonPath $python -BuildOnly -NoPause
+          $python = Join-Path $env:pythonLocation 'python.exe'
+          if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Pinned Python executable not found.' }
+          & .\launcher\build.ps1 -PythonPath $python -BuildOnly -NoPause
           if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
       - name: Install, verify, reinstall and uninstall
         shell: powershell
