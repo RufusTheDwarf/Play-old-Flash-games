@@ -1,0 +1,37 @@
+name: "Bug report"
+description: "Report a reproducible launcher or Web defect."
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities request a private channel via SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: "Edition and exact version or commit"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "OS / architecture / browser if relevant"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected result"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual result and redacted evidence"
+    validations:
+      required: true

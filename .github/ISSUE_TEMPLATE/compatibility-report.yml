@@ -1,0 +1,37 @@
+name: "Compatibility report"
+description: "Report a game test without redistributing the game."
+title: "Compatibility: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities request a private channel via SECURITY.md."
+  - type: input
+    id: game
+    attributes:
+      label: "Game title and revision or SHA-256"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: "Exact Ruffle version"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Edition, OS, browser and graphics backend"
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: "Controls, audio, rendering, progression, saves and network tests"
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: "Proposed status and reproducible limitations"
+    validations:
+      required: true

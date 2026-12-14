@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security reporting
+    url: https://github.com/RufusTheDwarf/Play-old-Flash-games/security
+    about: Report vulnerabilities privately when enabled; do not disclose details in public.
+  - name: Rights and removal requests
+    url: https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/main/TAKEDOWN.md
+    about: Review the rights holder procedure.

@@ -1,0 +1,25 @@
+name: "Translation report"
+description: "Report an inaccurate or missing translation."
+title: "Translation: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities request a private channel via SECURITY.md."
+  - type: input
+    id: locale
+    attributes:
+      label: "Language, edition and version"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "Screen or string key"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current text and suggested wording"
+    validations:
+      required: true
