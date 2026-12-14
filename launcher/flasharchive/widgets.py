@@ -129,6 +129,24 @@ class Settings(QWidget):
         language_note.setWordWrap(True)
         language_form.addRow(language_note)
         layout.addWidget(language_group)
+        catalog = QGroupBox(self.t('Catalog refresh'))
+        catalog_form = QFormLayout(catalog)
+        self.catalog_interval = QComboBox()
+        self.catalog_interval.setAccessibleName(self.t('Refresh the catalog in the background'))
+        for minutes in (5, 10, 15, 30, 60, 0):
+            text = self.t('Manual only after startup') if not minutes else self.t('{minutes} min', minutes=minutes)
+            self.catalog_interval.addItem(text, minutes)
+        minutes = values['catalog_refresh_minutes']
+        if self.catalog_interval.findData(minutes) < 0:
+            self.catalog_interval.addItem(self.t('{minutes} min', minutes=minutes), minutes)
+        self.catalog_interval.setCurrentIndex(self.catalog_interval.findData(minutes))
+        self.catalog_interval.currentIndexChanged.connect(
+            lambda _: self.changed.emit('catalog_refresh_minutes', self.catalog_interval.currentData()))
+        catalog_form.addRow(self.t('Refresh the catalog in the background'), self.catalog_interval)
+        catalog_note = label(self.t('Metadata refreshes automatically. Game updates require confirmation.'))
+        catalog_note.setWordWrap(True)
+        catalog_form.addRow(catalog_note)
+        layout.addWidget(catalog)
         versions = QGroupBox(self.t('Installed software and updates'))
         form = QFormLayout(versions)
         self.current_launcher = label()

@@ -61,6 +61,9 @@ class Job(QRunnable):
             result = self.task(self.progress, self.cancel)
         except core.Cancelled as exc:
             self.signals.complete.emit(None, 'Cancelled', str(exc))
+        except collections.RateLimited as exc:
+            self.signals.complete.emit(exc.delay, 'RateLimited', str(exc))
+            LOG.warning('Catalog refresh deferred after GitHub rate limit')
         except OPERATION_ERRORS as exc:
             self.signals.complete.emit(None, 'Failed', str(exc))
             LOG.warning('Background operation failed (%s)', type(exc).__name__)
@@ -72,7 +75,7 @@ class Job(QRunnable):
 
 
 class Window(QMainWindow):
-    def __init__(self):
+    def __init__(self, *, start_services=True):
         super().__init__()
         self.setWindowIcon(QIcon(str(core.ASSETS / 'flasharchive.ico')))
         self.resize(1100, 700)
@@ -81,6 +84,9 @@ class Window(QMainWindow):
         self.pool.setMaxThreadCount(4)
         self.jobs = {}
         self.closing = False
+        self.catalog_not_before = 0.0
+        self.catalog_failures = 0
+        self.start_services = start_services
         self.artwork_cache = OrderedDict()
         self.artwork_misses = set()
         self.artwork_retry = None
@@ -146,17 +152,25 @@ class Window(QMainWindow):
         self.count = label('', 'statusText')
         for widget in (self.count, self.network, label(f'v{VERSION}', 'statusText')):
             self.statusBar().addPermanentWidget(widget)
+        self.nav.blockSignals(True)
+        self.nav.setCurrentRow(ALL)
+        self.nav.blockSignals(False)
         self.load_library()
         self.load_engines()
-        self.nav.setCurrentRow(0)
         self.statusBar().showMessage(warning or self.t('Ready'))
         self.poll_timer = QTimer(self)
         self.poll_timer.timeout.connect(self.poll_games)
         self.poll_timer.start(700)
         self.check_timer = QTimer(self)
         self.check_timer.timeout.connect(self.check_updates)
-        self.set_check_interval()
-        QTimer.singleShot(0, self.startup)
+        self.catalog_timer = QTimer(self)
+        self.catalog_timer.setSingleShot(True)
+        self.catalog_timer.timeout.connect(self.background_sync)
+        if self.start_services:
+            self.set_check_interval()
+            QTimer.singleShot(0, self.startup)
+        else:
+            self.poll_timer.stop()
 
     def make_header(self):
         header = QFrame()
@@ -363,6 +377,9 @@ class Window(QMainWindow):
     def save_setting(self, key, value):
         if key == 'language':
             value = normalize_language(value)
+        if key == 'catalog_refresh_minutes' and (
+                type(value) is not int or value != 0 and not 5 <= value <= 60):
+            return
         updated = {**self.values, key: value}
         try:
             atomic_json(self.settings_path, updated)
@@ -371,6 +388,11 @@ class Window(QMainWindow):
                 self.settings.language.blockSignals(True)
                 self.settings.language.setCurrentIndex(self.settings.language.findData(self.values['language']))
                 self.settings.language.blockSignals(False)
+            elif key == 'catalog_refresh_minutes':
+                self.settings.catalog_interval.blockSignals(True)
+                self.settings.catalog_interval.setCurrentIndex(
+                    self.settings.catalog_interval.findData(self.values[key]))
+                self.settings.catalog_interval.blockSignals(False)
             self.warn(self.t('Could not save settings: {error}', error=exc))
             return
         self.values = updated
@@ -378,6 +400,8 @@ class Window(QMainWindow):
             self.statusBar().showMessage(self.t('Restart Flash Archive to apply the language change.'), 12000)
         elif key == 'interval_hours':
             self.set_check_interval()
+        elif key == 'catalog_refresh_minutes':
+            self.schedule_catalog()
         elif key == 'prereleases':
             self.app_offer = None
             self.engine_offers = []
@@ -391,9 +415,28 @@ class Window(QMainWindow):
     def set_check_interval(self):
         self.check_timer.start(self.values['interval_hours'] * 3600 * 1000)
 
-    def startup(self):
+    def schedule_catalog(self, *, delay=0):
+        self.catalog_timer.stop()
+        minutes = self.values['catalog_refresh_minutes']
+        if self.closing or not self.start_services or not minutes or 'catalog' in self.jobs:
+            return
+        seconds = max(minutes * 60, delay, self.catalog_not_before - time.monotonic())
+        # QTimer uses a signed millisecond interval; a longer quota deadline is
+        # checked again before sending any request.
+        self.catalog_timer.start(min(86_400_000, int(seconds * 1000) + 1))
+
+    def background_sync(self):
+        if not self.values['catalog_refresh_minutes'] or self.closing:
+            return
+        if self.mutation_busy():
+            self.catalog_timer.start(60_000)
+            return
         self.sync(quiet=True)
-        self.check_updates()
+
+    def startup(self):
+        if not self.closing:
+            self.sync(quiet=True)
+            self.check_updates()
 
     def run_job(self, key, task, done=lambda result: None, quiet=False):
         if self.closing or key in self.jobs:
@@ -428,10 +471,22 @@ class Window(QMainWindow):
             if key == 'catalog':
                 self.artwork_online = False
                 self.network.setText(self.t('Catalog offline · cached' if self.remote.complete else 'Catalog offline'))
-                self.selection()
+                if not self.rows:
+                    self.selection()
             self.statusBar().showMessage(self.t(error) if error else self.t(status), 15000)
-            if status == 'Failed' and not job.quiet and not self.closing:
+            if status in ('Failed', 'RateLimited') and not job.quiet and not self.closing:
                 self.warn(self.t(error))
+        if key == 'catalog':
+            if status == 'Complete':
+                self.catalog_failures = 0
+                self.catalog_not_before = 0.0
+                self.schedule_catalog()
+            elif status == 'RateLimited':
+                self.catalog_not_before = time.monotonic() + result
+                self.schedule_catalog()
+            else:
+                self.catalog_failures = min(self.catalog_failures + 1, 3)
+                self.schedule_catalog(delay=900 * 2 ** (self.catalog_failures - 1))
         self.update_controls()
         if self.closing and not self.jobs:
             QTimer.singleShot(0, self.close)
@@ -453,21 +508,44 @@ class Window(QMainWindow):
         box.exec()
 
     def sync(self, checked=False, *, quiet=False):
+        if self.closing or 'catalog' in self.jobs:
+            return
+        if time.monotonic() < self.catalog_not_before:
+            if not quiet:
+                self.statusBar().showMessage(self.t('GitHub request limit reached. Refresh deferred.'), 8000)
+            self.schedule_catalog()
+            return
+
         def done(data):
+            changed = (data.catalog, data.assets, data.complete, data.review) != (
+                self.remote.catalog, self.remote.assets, self.remote.complete, self.remote.review)
+            reconnecting = not self.artwork_online
             self.remote = data
             self.review = data.review
             self.artwork_online = True
-            self.artwork_misses.clear()
             self.network.setText(self.t('Catalog · {version}', version=data.catalog['catalog_version']))
-            self.load_library()
-            self.statusBar().showMessage(
-                self.t('{count} approved games · {assets} published SWF files',
-                       count=len(data.catalog['games']), assets=len(data.assets)), 8000,
-            )
+            if changed or reconnecting:
+                self.artwork_misses.clear()
+            if changed:
+                self.load_library()
+                count = sum(bool(game['_update']) for game in self.library_entries)
+                if count:
+                    self.statusBar().showMessage(
+                        self.t('Catalog updated · {count} game update(s) available', count=count), 8000)
+                else:
+                    self.statusBar().showMessage(
+                        self.t('{count} approved games · {assets} published SWF files',
+                               count=len(data.catalog['games']), assets=len(data.assets)), 8000)
+            elif reconnecting:
+                self.selection()
+            if reconnecting or changed:
+                self.schedule_artwork()
 
         if self.run_job('catalog', lambda _, cancel: collections.synchronize(cancel), done, quiet):
+            self.catalog_timer.stop()
             self.network.setText(self.t('Catalog · connecting'))
-            self.selection()
+            if not self.rows:
+                self.selection()
 
     def load_library(self):
         self.local = {game['id']: game for game in core.library()}
@@ -525,6 +603,7 @@ class Window(QMainWindow):
             available=section == AVAILABLE, imports=section == IMPORTS,
         )
         self.rows = rows
+        scroll = self.table.verticalScrollBar().value()
         self.table.blockSignals(True)
         self.table.clearContents()
         self.table.setRowCount(len(rows))
@@ -545,6 +624,8 @@ class Window(QMainWindow):
         if rows:
             self.table.selectRow(select)
         self.table.blockSignals(False)
+        if previous and any(game['id'] == previous for game in rows):
+            self.table.verticalScrollBar().setValue(scroll)
         self.count.setText(self.t('{shown} shown · {installed} installed', shown=len(rows), installed=len(self.local)))
         self.selection()
 
@@ -1154,6 +1235,8 @@ class Window(QMainWindow):
             self.statusBar().showMessage('Close running games before exiting Flash Archive.', 12000)
             event.ignore()
             return
+        self.catalog_timer.stop()
+        self.check_timer.stop()
         if self.jobs:
             self.closing = True
             for job in self.jobs.values():
@@ -1162,6 +1245,9 @@ class Window(QMainWindow):
             self.update_controls()
             event.ignore()
         else:
+            self.closing = True
+            self.poll_timer.stop()
+            self.artwork_timer.stop()
             event.accept()
 
 

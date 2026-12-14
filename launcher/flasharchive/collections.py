@@ -18,6 +18,17 @@ API = f'https://api.github.com/repos/{core.REPO}/releases'
 SNAPSHOT_FORMAT = 1
 
 
+class RateLimited(OSError):
+    """Keep the previous catalog and defer requests after a quota response."""
+
+    def __init__(self, retry_after=None, reset=None):
+        def number(value):
+            return int(value) if isinstance(value, str) and value.isascii() and value.isdecimal() and len(value) <= 12 else 0
+
+        self.delay = max(3600, number(retry_after), number(reset) - int(time.time()) + 1)
+        super().__init__('GitHub request limit reached. Refresh deferred.')
+
+
 @dataclass
 class LibrarySnapshot:
     catalog: dict
@@ -46,13 +57,13 @@ def conditional_json(url, old_pages, pages, cancel=None):
             code = exc.code
             retry_after = exc.headers.get('Retry-After') if exc.headers else None
             remaining = exc.headers.get('X-RateLimit-Remaining') if exc.headers else None
+            reset = exc.headers.get('X-RateLimit-Reset') if exc.headers else None
             exc.close()
             if code == 304 and headers:
                 pages[url] = cached
                 return cached['body']
             if code == 429 or code == 403 and (retry_after or remaining == '0'):
-                delay = f' (retry after {retry_after} seconds)' if retry_after and retry_after.isdecimal() else ''
-                raise OSError(f'GitHub request limit reached{delay}. The cached library is available.') from exc
+                raise RateLimited(retry_after, reset) from exc
             if attempt or not 500 <= code <= 599 or retry_after:
                 raise OSError(f'GitHub returned HTTP {code}. The cached library is available.') from exc
             if cancel:
@@ -188,14 +199,16 @@ def synchronize(cancel=None) -> LibrarySnapshot:
     review = validate_review(review_data['games'])
     assets = discover(fetch)
     core.check_cancel(cancel)
-    core.atomic_json(snapshot_path(), {
-        'format': SNAPSHOT_FORMAT,
-        'catalog': catalog,
-        'assets': assets,
-        'pages': pages,
-        'review': review,
-    })
-    return LibrarySnapshot(catalog, assets, pages, complete=True, review=review)
+    current = LibrarySnapshot(catalog, assets, pages, complete=True, review=review)
+    if current != previous:
+        core.atomic_json(snapshot_path(), {
+            'format': SNAPSHOT_FORMAT,
+            'catalog': catalog,
+            'assets': assets,
+            'pages': pages,
+            'review': review,
+        })
+    return current
 
 
 def download_state(payload, by_url, complete):

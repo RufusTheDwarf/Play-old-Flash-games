@@ -5,6 +5,13 @@ LANGUAGES = {'en': 'English', 'fr': 'Français'}
 DEFAULT_LANGUAGE = 'en'
 
 FR = {
+    "Catalog refresh": "Actualisation du catalogue",
+    "Refresh the catalog in the background": "Actualiser le catalogue en arrière-plan",
+    "Manual only after startup": "Manuelle après le démarrage",
+    "{minutes} min": "{minutes} min",
+    "Metadata refreshes automatically. Game updates require confirmation.": "Les métadonnées sont actualisées automatiquement. Les mises à jour des jeux nécessitent une confirmation.",
+    "GitHub request limit reached. Refresh deferred.": "Limite de requêtes GitHub atteinte. Actualisation reportée.",
+    "Catalog updated · {count} game update(s) available": "Catalogue actualisé · {count} mise(s) à jour de jeu disponible(s)",
     "Saved progress": "Progression sauvegardée",
     "Open save folder": "Ouvrir le dossier des sauvegardes",
     "Export backup...": "Exporter une sauvegarde...",
