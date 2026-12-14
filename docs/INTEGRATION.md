@@ -19,3 +19,7 @@ Fresh integrated CI and manual native-save tests remain mandatory. No subsequent
 07, 08 and 09 share launcher UI/runtime/state files. Resolve each merge against the current integration tree and run its relevant tests before proceeding. Phase 11 adds original games, but its draft catalog must not become an approved distribution manifest. Phase 12, 13 and 14 form a stacked chain; integrate only once, preserving separate gates. Phase 13 email OTP and Phase 14 overall CI failures block release. Keep phases 06 and 10 experimental and out of the production launcher.
 
 No merge to main, release, deployment, tag or signature assertion is authorized.
+
+## Checkpoint 02 / Internationalization
+
+Phase 07: 4084bb9829f2b815c2b09c5e31e9472dcd97bdb9, PR #6. The preceding integrated push CI 49230565931 completed successfully. Resolved the single overlapping library-menu hunk by keeping translated artwork actions and all save actions. Added French save labels, formatted messages and localized confirmation buttons without changing internal action keys. The offscreen regression now checks the save menu in both languages. Fresh integrated CI remains required.
