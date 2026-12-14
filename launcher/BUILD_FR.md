@@ -1,5 +1,9 @@
 # Flash Archive Desktop Edition / Build Windows
 
+## Actualisation automatique du Store
+
+Le catalogue GitHub se met à jour au démarrage puis, par défaut, toutes les cinq minutes après la précédente synchronisation. Dans Paramètres, choisir une fréquence de 5 à 60 minutes ou une actualisation manuelle après le démarrage. F5 actualise manuellement le Store hors période de limitation GitHub. Le cache et les jeux installés restent intacts en cas de panne. Une nouvelle révision de SWF nécessite une confirmation. Voir [Windows Desktop // Dynamic Store & Installer](../docs/WINDOWS_DESKTOP.md) pour la recette de la VM et le workflow de compilation, réinstallation et désinstallation.
+
 ## Accès aux jeux sur NTFS
 
 Lancer Flash Archive en session normale. Les SWF sont préparés à côté de leur destination, puis rouverts avant l'enregistrement du jeu. Si le processus possède un jeton élevé scindé, Windows vérifie aussi la lecture avec le jeton standard lié. Les caches, images et JSON sont écrits dans leurs dossiers de destination. L'extraction temporaire du moteur hérite des droits du dossier du profil. Voir le [signalement CPython 157876](https://github.com/python/cpython/issues/157876).
@@ -36,7 +40,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ~~~
 
-Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir **Orbit Scout** ou **Summit Sums**, puis **Download** et **Play**. Le manifeste de secours 0.1.1 contient les fiches des deux démos. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
+Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir **Orbit Scout** ou **Summit Sums**, puis **Download** et **Play**. Le catalogue public et la file de révision sont récupérés depuis GitHub. Un profil neuf hors ligne ne contient pas de catalogue préchargé. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
 
 ## Artefacts et diagnostics
 
@@ -66,7 +70,7 @@ L’empreinte publiée par GitHub protège contre les transferts corrompus. Une 
 
 Le programme par défaut se trouve dans %LOCALAPPDATA%\Programs\FlashArchive. Le dossier %LOCALAPPDATA%\FlashArchive contient games, runtime, catalog, downloads, saves, ruffle-config, ruffle-cache, logs et settings.json. Le launcher lit les anciens emplacements de cache et moteur du pack. Une configuration JSON illisible est conservée sous un nouveau nom et signalée. Les mises à niveau et la désinstallation ne retirent que les fichiers du programme enregistrés par Inno Setup et ses raccourcis.
 
-Ruffle utilise le dossier saves pour ses objets partagés locaux sur disque. La clé de sauvegarde peut dépendre de l’URL ou du chemin du jeu et du comportement du SWF. La réactivation d’un moteur conserve les arguments de stockage. La portabilité entre un navigateur, un emplacement SWF différent et une autre machine reste à vérifier jeu par jeu. Le launcher demande à Ruffle de refuser les liens externes, les connexions TCP Flash et les accès locaux non interactifs. Les accès réseau HTTP des SWF restent possibles. Le profil Ruffle initial désactive OpenH264, ce qui évite le téléchargement automatique du codec. Les préférences existantes de Ruffle sont conservées. La compatibilité hors ligne est confirmée seulement lorsqu’elle a été testée.
+Ruffle utilise un dossier de sauvegardes isolé par identifiant de jeu et une URL locale stable. Le menu **Library → Saved progress** permet d’ouvrir, exporter, importer et réinitialiser la progression. La réactivation d’un moteur conserve les arguments de stockage. La compatibilité des sauvegardes dépend toujours du SWF. Voir [le système de sauvegardes](../docs/SAVES.md). Le launcher demande à Ruffle de refuser les liens externes, les connexions TCP Flash et les accès locaux non interactifs. Les accès réseau HTTP des SWF restent possibles. Le profil Ruffle initial désactive OpenH264, ce qui évite le téléchargement automatique du codec. Les préférences existantes de Ruffle sont conservées. La compatibilité hors ligne est confirmée seulement lorsqu’elle a été testée.
 
 ## Vérifier et distribuer
 
@@ -82,7 +86,7 @@ Depuis la racine du clone, lancer un build de distribution pour conserver l’in
 powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
 ~~~
 
-Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le catalogue de secours et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
+Distribuer **launcher/dist/FlashArchive-Setup.exe** et ses empreintes après autorisation. Le setup installe Python embarqué, Qt, les ressources, le schéma du catalogue et Ruffle vérifié. Le clone et les outils de compilation sont utilisés pour le build. Le programme installé se lance depuis le menu Démarrer.
 
 À l’ouverture, le launcher actualise les métadonnées de GitHub. Une panne de réseau conserve la bibliothèque et sa dernière image de synchronisation. Les nouveaux jeux approuvés apparaissent sans recompilation dès que le catalogue et les assets correspondants sont publiés.
 

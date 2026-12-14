@@ -102,8 +102,6 @@ try {
         '--icon', (Join-Path $PSScriptRoot 'flasharchive\assets\flasharchive.ico'),
         '--version-file', (Join-Path $PSScriptRoot 'installer\version.txt'),
         '--add-data', ((Join-Path $PSScriptRoot 'flasharchive\assets') + ':flasharchive/assets'),
-        '--add-data', ((Join-Path (Split-Path -Parent $PSScriptRoot) 'catalog\games.json') + ':flasharchive/assets'),
-        '--add-data', ((Join-Path (Split-Path -Parent $PSScriptRoot) 'catalog\review-queue.json') + ':flasharchive/assets'),
         (Join-Path $PSScriptRoot 'main.py')
     )
     $appDir = Join-Path $dist 'FlashArchive'

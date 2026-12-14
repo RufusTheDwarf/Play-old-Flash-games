@@ -1,0 +1,69 @@
+name: Windows installer acceptance
+
+on:
+  push:
+    branches: [phase-15-integration-release]
+    paths:
+      - 'launcher/**'
+      - 'catalog/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/windows-installer.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'launcher/**'
+      - 'catalog/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/windows-installer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Build standalone Windows installer and portable package
+        shell: powershell
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $python = Join-Path $env:pythonLocation 'python.exe'
+          if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Pinned Python executable not found.' }
+          & .\launcher\build.ps1 -PythonPath $python -BuildOnly -NoPause
+          if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
+      - name: Install, verify, reinstall and uninstall
+        shell: powershell
+        run: .\launcher\tools\test-setup.ps1
+      - name: Show build report
+        if: always()
+        shell: powershell
+        run: |
+          if (Test-Path launcher/dist/BUILD_REPORT.txt) {
+            Get-Content launcher/dist/BUILD_REPORT.txt
+            Get-Content launcher/dist/SHA256SUMS.txt
+          }
+          if (Test-Path launcher/logs/dernier-build.txt) {
+            $log = Get-Content launcher/logs/dernier-build.txt
+            if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 80 }
+          }
+          $dir = Join-Path $env:RUNNER_TEMP 'flash-archive-setup-test'
+          if (Test-Path $dir) {
+            Get-ChildItem $dir -Filter 'verification-*.json' | ForEach-Object {
+              Get-Content -LiteralPath $_.FullName
+            }
+          }

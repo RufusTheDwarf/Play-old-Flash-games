@@ -1,5 +1,13 @@
 # Flash Archive / Reprise du launcher
 
+## Windows Desktop / Dynamic Store & Installer
+
+Priorité actuelle : terminer Windows avant Linux et Web. Consulter [WINDOWS_DESKTOP.md](../docs/WINDOWS_DESKTOP.md). Utiliser la branche phase-15-integration-release. Le nouveau timer de catalogue est indépendant des mises à jour Ruffle et launcher. Les tests synthétiques couvrent le Store; le workflow Windows installer acceptance vérifie le paquet et une installation sur runner jetable. Vérifier le résultat exact de CI, puis exécuter la recette Windows 11 standard-user avec les deux jeux approuvés. Aucun binaire publié ni signature fictive. Les phases suivantes restent séparées.
+
+## Phases 04.1 et 05 / branche de développement
+
+Le catalogue public et la file de révision proviennent de GitHub. Le build n’embarque plus les manifestes. Le module saves.py isole les SharedObjects par jeu et gère leur migration, export, import et réinitialisation avec copie de récupération. Voir [les critères de recette](../docs/SAVES.md). Les tests synthétiques ne remplacent pas une recette Ruffle et Windows. Ne pas publier sans validation et autorisation.
+
 ## Phase 04 / 12 décembre 2026
 
 La collection stable 0.1.1 est en ligne et le manifeste GitHub approuve Orbit Scout et Summit Sums. Le commit public 4d6e028 est limité à ce manifeste. Le reste de la phase 04 est local. La publication du launcher attend l'autorisation du mainteneur. Consulter le [rapport de recette](TEST_REPORT.md) et la [procédure par lots](../docs/RELEASES.md). Utiliser un profil NTFS vierge et un jeton Windows normal pour la prochaine recette. Les tests isolent leur catalogue de référence pour rester indépendants des versions publiées.
@@ -25,3 +33,7 @@ Le build Windows produit ensemble le setup et le portable de la version 0.1.0. L
 Pour ajouter des images, lire [Packs privés](../docs/RELEASES.md#packs-privés), puis utiliser `scripts/prepare_artwork.py` et **Library → Import artwork pack…**. Continuer à employer `scripts/prepare_game.py` pour les jeux. La vérification visuelle d'une image reste indépendante de la preuve des droits de diffusion.
 
 Le [rapport de phase 03](TEST_REPORT.md#phase-03--12-décembre-2026) donne les résultats et limites. Les [notes anglaises](../docs/RELEASE-v0.1.0.md) et la [procédure de publication](../docs/RELEASES.md) sont préparées. Toute nouvelle compilation nécessite de réactualiser les sources jointes et leurs empreintes. L'autorisation de publication reste à obtenir.
+
+## Phase 15
+
+Continue from [the integration record](../docs/INTEGRATION.md). The combined historical tree is only a conflict-resolution reference; the original independent phase commits remain the merge parents. Do not release before fresh CI and real playback acceptance.
