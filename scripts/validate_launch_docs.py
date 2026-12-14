@@ -32,7 +32,7 @@ for path in paths:
 forms = ROOT / ".github/ISSUE_TEMPLATE"
 expected = {"bug-report.yml", "compatibility-report.yml", "game-suggestion.yml",
             "metadata-correction.yml", "feature-request.yml", "translation-report.yml",
-            "documentation-issue.yml"}
+            "documentation-issue.yml", "private-contact.yml"}
 for name in sorted(expected | {"config.yml"}):
     path = forms / name
     try:
@@ -53,6 +53,8 @@ for name in sorted(expected | {"config.yml"}):
             if key in ids or not re.fullmatch(r"[A-Za-z0-9_-]+", key):
                 raise ValueError(f"invalid or duplicate field ID {key}")
             ids.add(key)
+            if field["type"] not in {"input", "textarea", "dropdown", "checkboxes"}:
+                raise ValueError(f"unsupported type for {key}")
             if not field["attributes"].get("label"):
                 raise ValueError(f"missing label for {key}")
     except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
