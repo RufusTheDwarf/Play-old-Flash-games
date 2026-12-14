@@ -1,6 +1,6 @@
 # Cloudflare operations / draft
 
-No production resources created. Inspect the actual phase 12/13/14 Wrangler configuration after integration; the current base does not contain the integrated Web Edition. Do not invent binding names or deploy commands before inspection.
+No production resources created. Inspect the actual phase 12/13/14 Wrangler configuration after integration; the current base does not contain the integrated Web Edition. Historical phase 14 source at `5f488fb8c994a51cabc96ec0baa81d3f964d6241` was inspected. The following commands and names are from that draft, not an integrated production configuration. Recheck against the final merged tree.
 
 | Environment | State | Data and access |
 | --- | --- | --- |
@@ -29,3 +29,25 @@ At 100k users, 60m writes exceed the 50m allowance by 10m. Daily peaks, indexing
 Set alerts at 50/80/95% of quotas, use per-invocation CPU limits and approved account spending controls if applicable; limits may affect all Workers. Free-only by default; do not enable paid plans or R2 without approval. Disable optional dynamic services before reaching quotas.
 
 Sources: https://developers.cloudflare.com/workers/platform/pricing/ ; https://developers.cloudflare.com/d1/platform/pricing/ ; https://developers.cloudflare.com/r2/pricing/ ; https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/ .
+
+## Concrete staging procedure (historical configuration, not executed)
+Phase 12 is a static Python build with no Node or Worker required. From the integrated repository root, use Python 3.12 in a clean development environment:
+```sh
+python -m pip install -r web/requirements-build.txt
+python web/build.py
+python web/serve.py
+```
+Test localhost:8080 with real Chromium, Firefox and WebKit, using web/tests/smoke.py and the documented BROWSER variable. Inspect generated web/dist, its _headers/CSP and upstream notices; each asset must fit the Pages 25 MiB limit. Proposed Pages root is repository root, build command `python -m pip install -r web/requirements-build.txt && python web/build.py`, output web/dist, Python 3.12. No account services are required. Only after staging approval, create an isolated preview with no production domain, test anonymous play and rights removals; then approve production promotion. Review older deployments when removing assets.
+
+Historical phase 14 has services/accounts/package-lock.json, Wrangler 4.171.1, Better Auth 1.7.30, TypeScript 5.9.3, local D1 binding DB, ASSETS binding and placeholder database UUID. APP_ORIGIN is http://127.0.0.1:8787, APP_MODE is local. Production routes are not configured. With Node 22 or a supported newer LTS, after reviewing the final lock:
+```sh
+cd services/accounts
+npm ci
+npm run migrate
+npm run check
+npm run build
+npm test
+```
+The migrate command applies local migrations only; build uses Wrangler dry-run. Prepare an ignored .dev.vars file with a unique random BETTER_AUTH_SECRET. For local browser tests, run npm run mail and npm run dev in separate terminals, using fictional accounts only; verify actual OTP flow rather than bypassing failures. Keep the mail sink on loopback. Migrations 0001_auth.sql, 0002_library.sql and 0003_social.sql must pass both empty-database and upgrade tests.
+
+Production account portal must be on a separate HTTPS origin from the SWF player; no shared cookies, CORS or authenticated postMessage bridge. This matters because Ruffle v0.8.0 does not fully implement allowNetworking none; same-origin requests remain possible. Before any approved deployment, configure actual staging/production database IDs, APP_ORIGIN, APP_MODE, verified MAIL_FROM, restricted BETTER_AUTH_SECRET and RESEND_API_KEY, and set PRODUCTION_APPROVED only after acceptance. Keep workers_dev and preview URLs disabled for production account routes. Audit privacy, email deliverability, rate limits and Turnstile or equivalent controls before enabling optional services. Never commit secrets or enable live billing automatically. Refer to [historical Web guide](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/5f488fb8c994a51cabc96ec0baa81d3f964d6241/web/README.md) and [accounts handoff](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/5f488fb8c994a51cabc96ec0baa81d3f964d6241/docs/ACCOUNTS_HANDOFF.md).

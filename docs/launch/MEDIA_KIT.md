@@ -11,7 +11,7 @@ Developer: RufusTheDwarf. Publisher metadata: Onlyrutsuu. Code: GPL-3.0-or-later
 - Existing project header: [header.svg](../art/header.svg).
 - Existing project footer: [footer.svg](../art/footer.svg).
 - Historical screenshots: [launcher](../screenshots/launcher.png), [setup](../screenshots/setup.png), [discoveries](../screenshots/discoveries.png). These are not final release captures.
-- Dedicated logo: select an existing approved brand asset with maintainer; no new logo is asserted here.
+- Existing project logo: [SVG](../../launcher/flasharchive/assets/logo.svg), [PNG](../../launcher/flasharchive/assets/logo.png) and [Windows icon](../../launcher/flasharchive/assets/flasharchive.ico). Preserve the cartridge and lightning bolt identity. Confirm the final media use with the maintainer.
 - Public contact: repository support and security procedures; no personal email approved.
 
 Before use, confirm rights for every image, remove incidental private information, record source commit, capture date and edition. New screenshots must be obtained from actual approved builds, never mockups. Current scope and availability: [launch README](README.md).

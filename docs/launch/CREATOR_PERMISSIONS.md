@@ -12,7 +12,7 @@ I'm RufusTheDwarf, the developer of Flash Archive, an independent open source pr
 
 Would you permit us to preserve [title, year, version/hash] and, separately, to offer the original SWF for free download through GitHub Releases and/or browser playback on our website? Please specify which channels are acceptable, whether screenshots and original artwork may be used, and any attribution, territorial, modification or other restrictions. We would keep your credits and link to your preferred official page.
 
-The launcher source is GPL-3.0-or-later; your game would retain its own rights and would not be relicensed by this request. No response will be treated as permission. You may decline or propose narrower terms.
+The launcher source is GPL-3.0-or-later; your game would retain its own rights and would not be relicensed by this request. Silence does not grant permission. You may decline or propose narrower terms.
 
 Thank you for your work.
 RufusTheDwarf / Onlyrutsuu
