@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, artwork_pack, collections, core, library_view, releases, runtime
+from . import artwork, artwork_pack, collections, core, library_view, releases, runtime, saves
 from .state import atomic_json, load_settings
 from .widgets import Downloads, Settings, button, format_size, label
 
@@ -317,6 +317,11 @@ class Window(QMainWindow):
             self.local_artwork_menu.addAction(kind.capitalize() + '...', partial(self.set_local_artwork, kind))
         self.pack_action = library.addAction('Import artwork pack...', self.import_artwork_pack)
         library.addAction('Uninstall game...', self.remove_game)
+        self.saves_menu = library.addMenu('Saved progress')
+        self.saves_menu.addAction('Open save folder', partial(self.manage_saves, 'open'))
+        self.saves_menu.addAction('Export backup...', partial(self.manage_saves, 'export'))
+        self.saves_menu.addAction('Import backup...', partial(self.manage_saves, 'import'))
+        self.saves_menu.addAction('Reset progress...', partial(self.manage_saves, 'reset'))
         library.addSeparator()
         library.addAction('Refresh catalog', self.sync, 'F5')
         tools = self.menuBar().addMenu('&Tools')
@@ -753,7 +758,7 @@ class Window(QMainWindow):
         dialog.exec()
 
     def mutation_busy(self):
-        return any(key in self.jobs for key in ('library', 'transfer', 'activate'))
+        return any(key in self.jobs for key in ('library', 'transfer', 'activate', 'saves'))
 
     def update_controls(self):
         game = self.selected
@@ -768,7 +773,7 @@ class Window(QMainWindow):
         self.remove_button.setEnabled(bool(game and game['_installed']) and not mutating and not playing and not launching)
         if game and game['_installed']:
             play_text = 'Running' if playing else 'Play'
-            runnable = not launching and not playing
+            runnable = not launching and not playing and 'saves' not in self.jobs
         else:
             play_text = 'Download' if game and game['_remote'] else 'Unavailable'
             runnable = bool(game and game['_remote']) and not mutating
@@ -779,6 +784,8 @@ class Window(QMainWindow):
         self.preview_button.setEnabled('artwork' not in self.jobs and not self.closing)
         editable = 'attach-artwork' not in self.jobs and not self.closing
         self.pack_action.setEnabled(editable)
+        self.saves_menu.setEnabled(bool(game and game['_aliases']) and not mutating
+                                   and not self.processes and not launching and not self.closing)
         self.local_artwork_menu.setEnabled(bool(game and core.SHA.fullmatch(game['sha256'])) and editable)
         checking = 'updates' in self.jobs
         self.settings.check.setEnabled(not checking and not self.closing)
@@ -786,6 +793,69 @@ class Window(QMainWindow):
         self.settings.install_engine.setEnabled(bool(self.engine_offers) and not mutating and not self.closing)
         self.settings.activate.setEnabled(self.settings.installed.count() > 0 and not mutating and not self.closing)
         self.cancel_action.setEnabled(self.downloads.active)
+
+    def manage_saves(self, action):
+        game = self.selected
+        if not game or not self.saves_menu.isEnabled():
+            return
+        game_id = game['id']
+        filename = None
+        if action == 'export':
+            filename, _ = QFileDialog.getSaveFileName(
+                self, 'Export saved progress', game_id + '.zip', 'Save backups (*.zip)')
+            if not filename:
+                return
+            if not filename.lower().endswith('.zip'):
+                filename += '.zip'
+        elif action == 'import':
+            filename, _ = QFileDialog.getOpenFileName(
+                self, 'Import saved progress', '', 'Save backups (*.zip)')
+            if not filename:
+                return
+        if action in ('import', 'reset'):
+            question = ('Replace saved progress with this backup?' if action == 'import'
+                        else 'Reset saved progress for this game?')
+            if QMessageBox.question(
+                self, 'Saved progress', question + '\nA recovery backup of current progress is kept.',
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            ) != QMessageBox.StandardButton.Yes:
+                return
+
+        def task(_, cancel):
+            core.check_cancel(cancel)
+            local = game['_local']
+            if local:
+                saves.prepare(game_id, core.game_path(local['id']), aliases=(local['id'],))
+            if action == 'open':
+                folder = saves.directory(game_id)
+                folder.mkdir(parents=True, exist_ok=True)
+                return folder
+            if action == 'export':
+                return saves.export_backup(game_id, Path(filename))
+            if action == 'import':
+                return saves.import_backup(game_id, Path(filename))
+            return saves.reset(game_id)
+
+        def done(result):
+            if action == 'open':
+                QDesktopServices.openUrl(QUrl.fromLocalFile(str(result)))
+                return
+            if action == 'export':
+                message = f'Exported {result} save file(s).'
+            elif action == 'import':
+                count, backup = result
+                message = f'Imported {count} save file(s).'
+                if backup:
+                    message += f'\nRecovery backup: {backup}'
+            else:
+                message = 'Saved progress reset.'
+                if result:
+                    message += f'\nRecovery backup: {result}'
+            self.statusBar().showMessage(message.split('\n')[0], 10000)
+            QMessageBox.information(self, 'Saved progress', message)
+
+        self.run_job('saves', task, done)
 
     def toggle_favorite(self):
         if self.selected and self.favorite_button.isEnabled():
@@ -840,7 +910,7 @@ class Window(QMainWindow):
                 self.refresh()
                 self.statusBar().showMessage(f'Playing {game["title"]}', 5000)
 
-            self.run_job('launch', lambda *_: runtime.play(game['_local']), started)
+            self.run_job('launch', lambda *_: runtime.play(game['_local'], save_id=game['id']), started)
         elif game['_remote']:
             self.install_entry(game)
 
@@ -1036,6 +1106,12 @@ class Window(QMainWindow):
         return box
 
     def closeEvent(self, event):
+        if any(process.poll() is None for process in self.processes.values()) or 'launch' in self.jobs:
+            self.closing = False
+            self.update_controls()
+            self.statusBar().showMessage('Close running games before exiting Flash Archive.', 12000)
+            event.ignore()
+            return
         if self.jobs:
             self.closing = True
             for job in self.jobs.values():
