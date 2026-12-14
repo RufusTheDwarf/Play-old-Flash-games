@@ -1,5 +1,9 @@
 # Phase 15 // Integration handoff and release gates
 
+## Current Windows-only checkpoint
+
+The maintainer has prioritized the Windows launcher, dynamic store and standalone setup before Linux and Web. See [WINDOWS_DESKTOP.md](WINDOWS_DESKTOP.md). Periodic conditional synchronization and the isolated frozen store/installer acceptance tests supersede the immediate Phase 08 merge recommendation below. Review the exact current CI results and finish Windows 11 standard-user acceptance before further integrations. No new release approval is granted; the overall release remains NO-GO.
+
 Snapshot: 2026-12-14. Maintainer: RufusTheDwarf. Publisher: Onlyrutsuu.
 License: GPL-3.0-or-later for project code; archived works retain their own rights.
 **Release decision: NO-GO.** This is an unfinished integration, not a release candidate.

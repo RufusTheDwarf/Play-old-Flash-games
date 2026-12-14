@@ -1,5 +1,9 @@
 # Flash Archive / Reprise du launcher
 
+## Windows Desktop / Dynamic Store & Installer
+
+Priorité actuelle : terminer Windows avant Linux et Web. Consulter [WINDOWS_DESKTOP.md](../docs/WINDOWS_DESKTOP.md). Utiliser la branche phase-15-integration-release. Le nouveau timer de catalogue est indépendant des mises à jour Ruffle et launcher. Les tests synthétiques couvrent le Store; le workflow Windows installer acceptance vérifie le paquet et une installation sur runner jetable. Vérifier le résultat exact de CI, puis exécuter la recette Windows 11 standard-user avec les deux jeux approuvés. Aucun binaire publié ni signature fictive. Les phases suivantes restent séparées.
+
 ## Phases 04.1 et 05 / branche de développement
 
 Le catalogue public et la file de révision proviennent de GitHub. Le build n’embarque plus les manifestes. Le module saves.py isole les SharedObjects par jeu et gère leur migration, export, import et réinitialisation avec copie de récupération. Voir [les critères de recette](../docs/SAVES.md). Les tests synthétiques ne remplacent pas une recette Ruffle et Windows. Ne pas publier sans validation et autorisation.

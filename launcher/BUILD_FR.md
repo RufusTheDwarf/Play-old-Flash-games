@@ -1,5 +1,9 @@
 # Flash Archive Desktop Edition / Build Windows
 
+## Actualisation automatique du Store
+
+Le catalogue GitHub se met à jour au démarrage puis, par défaut, toutes les cinq minutes après la précédente synchronisation. Dans Paramètres, choisir une fréquence de 5 à 60 minutes ou une actualisation manuelle après le démarrage. F5 actualise manuellement le Store hors période de limitation GitHub. Le cache et les jeux installés restent intacts en cas de panne. Une nouvelle révision de SWF nécessite une confirmation. Voir [Windows Desktop // Dynamic Store & Installer](../docs/WINDOWS_DESKTOP.md) pour la recette de la VM et le workflow de compilation, réinstallation et désinstallation.
+
 ## Accès aux jeux sur NTFS
 
 Lancer Flash Archive en session normale. Les SWF sont préparés à côté de leur destination, puis rouverts avant l'enregistrement du jeu. Si le processus possède un jeton élevé scindé, Windows vérifie aussi la lecture avec le jeton standard lié. Les caches, images et JSON sont écrits dans leurs dossiers de destination. L'extraction temporaire du moteur hérite des droits du dossier du profil. Voir le [signalement CPython 157876](https://github.com/python/cpython/issues/157876).

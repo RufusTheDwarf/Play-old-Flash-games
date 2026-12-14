@@ -59,6 +59,10 @@ The launcher offers an English and French interface, with a language preference 
 
 The [language settings](docs/i18n/README.md) add an English and French interface. The selected language is applied on restart, independently of the game catalog.
 
+### Windows Desktop / Dynamic Store & Installer
+
+The Windows launcher refreshes the approved GitHub catalog in the background without replacing installed games or saves. See [Windows Desktop finalization](docs/WINDOWS_DESKTOP.md) for the store architecture, setup build and acceptance checklist. The current integration branch is not a new published release.
+
 ### The Flash era
 
 Flash made it possible for independent creators to publish interactive experiences directly in a browser. Small games could spread across portals and communities without requiring a conventional installation. Racing, strategy, puzzle, platform and tower defense games were only a few examples of the variety of projects that emerged during this period.
