@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from PySide6.QtWidgets import QApplication
 
-from flasharchive import collections, core, state, ui
+from flasharchive import collections, core, saves, state, ui
 from test_collections import ORIGINAL_SWF, SHA, TAG, HTTPReply, approved, asset, release
 
 
@@ -126,7 +126,8 @@ class StoreTests(unittest.TestCase):
                         asset(13, 'updated.swf', sha=sha))
                     movies[revised['download_url']] = updated_bytes
                     old_path = core.game_path(original['id'])
-                    marker = core.DATA / 'saves' / 'fixture.sol'
+                    saved = saves.prepare(original['id'], old_path)
+                    marker = saved / saves.key_path(saves.movie_url(original['id'])) / 'fixture.sol'
                     marker.parent.mkdir(parents=True)
                     marker.write_bytes(b'fixture-save')
                     window.background_sync()
@@ -138,6 +139,7 @@ class StoreTests(unittest.TestCase):
                         wait_for_jobs()
                     self.assertEqual(core.game_path(original['id']).read_bytes(), updated_bytes)
                     self.assertEqual(old_path.read_bytes(), ORIGINAL_SWF)
+                    self.assertEqual(saves.prepare(original['id'], core.game_path(original['id'])), saved)
                     self.assertEqual(marker.read_bytes(), b'fixture-save')
 
                     before = collections.snapshot_path().read_bytes()
