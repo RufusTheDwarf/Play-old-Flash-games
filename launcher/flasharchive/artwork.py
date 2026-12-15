@@ -49,7 +49,7 @@ def validate_bytes(content: bytes, name: str = '') -> tuple[int, int]:
 
 
 def attach(game_sha: str, source: Path, kind='thumbnail') -> dict:
-    with source.open('rb') as stream:
+    with core.external_path(source).open('rb') as stream:
         content = stream.read(core.MAX_IMAGE + 1)
     validate_bytes(content)
     return core.save_local_artwork(game_sha, content, kind)

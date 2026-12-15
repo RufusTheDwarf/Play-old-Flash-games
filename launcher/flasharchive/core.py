@@ -23,9 +23,9 @@ from jsonschema import Draft202012Validator, ValidationError
 from packaging.version import Version
 
 from . import REPO, VERSION
-from .state import atomic_json, read_json
+from .state import atomic_json as write_json, read_json
 from .swf import inspect_swf, validate_movie
-from .storage import movie_file, verify_read_access
+from .storage import check_length, check_tree, movie_file, verify_read_access, windows_length
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 SOURCE_ROOT = ASSETS.parents[2]
@@ -61,11 +61,28 @@ def check_cancel(cancel: Event | None) -> None:
 
 def safe_filename(name: str) -> bool:
     return (
-        0 < len(name) <= 200 and name not in {'.', '..'}
+        0 < windows_length(name) <= 200 and name not in {'.', '..'}
         and not name.endswith((' ', '.'))
         and not RESERVED.fullmatch(name.split('.')[0].rstrip(' '))
         and not any(ord(char) < 32 or char in '<>:"/\\|?*' for char in name)
     )
+
+
+def external_path(path: Path) -> Path:
+    if os.name == 'nt' and any(not safe_filename(part) for part in path.absolute().parts[1:]):
+        raise ValueError('Invalid Windows file name. Choose a different path.')
+    return check_length(path)
+
+
+def profile_path(path: Path) -> Path:
+    """Guard application-owned paths without restricting explicit external files."""
+    if path.is_relative_to(DATA):
+        check_tree(DATA, path)
+    return check_length(path)
+
+
+def atomic_json(path, data):
+    write_json(profile_path(path), data)
 
 
 def checked_url(url: str, hosts: set[str] | None = HOSTS) -> str:
@@ -131,6 +148,7 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
     if not isinstance(sha, str) or not SHA.fullmatch(sha) or type(size) is not int or not 0 < size <= limit:
         raise ValueError('Invalid expected size or SHA-256')
     checked_url(url, hosts)
+    profile_path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + 300
     for attempt in range(attempts):
@@ -225,25 +243,27 @@ def swf_check(path: Path) -> None:
 
 
 def game_path(game_id: str) -> Path:
-    if not ID.fullmatch(game_id) or len(game_id) > 100:
+    if not isinstance(game_id, str) or not ID.fullmatch(game_id) or len(game_id) > 100 or not safe_filename(game_id):
         raise ValueError('Invalid game identifier')
     folder = DATA / 'games' / game_id
-    metadata = read_json(folder / 'game.json', {})
+    metadata = read_json(profile_path(folder / 'game.json'), {})
     movie = metadata.get('movie') if isinstance(metadata, dict) else None
     if isinstance(movie, str) and re.fullmatch(r'[0-9a-f]{64}\.swf', movie):
-        return folder / movie
-    return folder / 'game.swf'
+        return profile_path(folder / movie)
+    return profile_path(folder / 'game.swf')
 
 
 def library() -> list[dict]:
     result = []
     for path in sorted((DATA / 'games').glob('*/game.json')):
-        game = read_json(path, {})
-        if (isinstance(game, dict) and ID.fullmatch(path.parent.name) and len(path.parent.name) <= 100
-                and game.get('id') == path.parent.name
-                and all(isinstance(game.get(key), str) for key in ('title', 'creator', 'origin'))
-                and SHA.fullmatch(str(game.get('sha256', ''))) and game_path(game['id']).is_file()):
-            result.append(game)
+        try:
+            game = read_json(profile_path(path), {})
+            if (isinstance(game, dict) and game.get('id') == path.parent.name
+                    and all(isinstance(game.get(key), str) for key in ('title', 'creator', 'origin'))
+                    and SHA.fullmatch(str(game.get('sha256', ''))) and game_path(game['id']).is_file()):
+                result.append(game)
+        except ValueError as exc:
+            LOG.warning('Ignoring unsafe library entry: %s', exc)
     return result
 
 
@@ -252,6 +272,7 @@ def save_movie(temp: Path, game: dict, cancel=None) -> None:
     sha = game['sha256']
     changed = old.is_file() and digest(old) != sha
     target = old.with_name(f'{sha}.swf') if changed or old.name != 'game.swf' else old
+    profile_path(target)
     if target.name != 'game.swf':
         game['movie'] = target.name
     if temp.parent != target.parent or digest(temp) != sha or temp.stat().st_size != game['size_bytes']:
@@ -304,11 +325,16 @@ def install_game(game, progress=lambda n, t: None, cancel=None, *, collection_as
 
 
 def import_game(source: Path) -> str:
+    external_path(source)
     swf_check(source)
     sha = digest(source)
     game_id = 'local-' + sha
     dest = game_path(game_id)
-    if dest.is_file() and digest(dest) == sha and (dest.parent / 'game.json').is_file():
+    record = read_json(dest.parent / 'game.json', None)
+    if (dest.is_file() and digest(dest) == sha and isinstance(record, dict)
+            and record.get('id') == game_id and record.get('sha256') == sha
+            and record.get('origin') == 'local'
+            and all(isinstance(record.get(key), str) for key in ('title', 'creator'))):
         verify_read_access(dest)
         return game_id
     with movie_file(dest.parent) as temp:
@@ -335,6 +361,7 @@ def remove_game(game_id: str) -> None:
     folder = game_path(game_id).parent
     if folder.exists():
         trash = DATA / 'downloads' / f'removed-{uuid4().hex}'
+        profile_path(trash)
         trash.parent.mkdir(parents=True, exist_ok=True)
         folder.rename(trash)
         try:
@@ -356,7 +383,7 @@ def artwork_key(image: dict) -> tuple[str, int]:
 
 
 def local_artwork_path() -> Path:
-    return DATA / 'catalog' / 'local-artwork'
+    return profile_path(DATA / 'catalog' / 'local-artwork')
 
 
 def local_artworks() -> dict:
@@ -428,7 +455,7 @@ def artwork_file(image: dict, progress=lambda n, t: None, cancel=None, *, allow_
     if not local:
         url = checked_url(image.get('url'), None)
     folder = local_artwork_path() if local else DATA / 'catalog' / 'images'
-    path = folder / f'{sha}.image'
+    path = profile_path(folder / f'{sha}.image')
     check_cancel(cancel)
     if path.is_file() and path.stat().st_size == size and digest(path) == sha:
         return path

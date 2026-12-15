@@ -34,6 +34,7 @@ def extract_engine(archive: Path, target: Path, cancel=None) -> Path:
                     or mode not in (0, stat.S_IFREG, stat.S_IFDIR)
                     or entry.flag_bits & 1):
                 raise ValueError('Unsafe Ruffle archive member')
+            core.profile_path(target.joinpath(*parts))
             key = name.rstrip('/').casefold()
             if key in seen:
                 raise ValueError('Duplicate Ruffle archive member')
@@ -56,11 +57,15 @@ def extract_engine(archive: Path, target: Path, cancel=None) -> Path:
 
 
 def runtime_root() -> Path:
-    return core.DATA / 'runtime' / 'ruffle'
+    return core.profile_path(core.DATA / 'runtime' / 'ruffle')
 
 
 def engine_info(folder: Path, verify=False) -> str | None:
-    meta = core.read_json(folder / 'engine.json', {})
+    try:
+        meta = core.read_json(core.profile_path(folder / 'engine.json'), {})
+        core.profile_path(folder / 'ruffle.exe')
+    except ValueError:
+        return None
     if not isinstance(meta, dict):
         return None
     exe = folder / 'ruffle.exe'
@@ -140,9 +145,11 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
             or asset['url'] != f'https://github.com/{core.RUFFLE}/releases/download/{tag}/{name}'):
         raise ValueError('Invalid official Ruffle asset')
     versions = root / 'versions'
-    versions.mkdir(parents=True, exist_ok=True)
+    core.profile_path(versions).mkdir(parents=True, exist_ok=True)
     stem = f'{tag}-{sha[:16]}'
+    core.profile_path(versions / (stem + '-00000000') / 'ruffle.exe')
     for folder in versions.glob(stem + '*'):
+        core.profile_path(folder)
         meta = core.read_json(folder / 'engine.json', {})
         if (ENGINE_DIR.fullmatch(folder.name) and isinstance(meta, dict)
                 and meta.get('sha256') == sha and engine_info(folder, verify=True) == tag):
@@ -169,7 +176,7 @@ def install_engine(asset, root, progress=lambda n, t: None, cancel=None, activat
     return dest
 
 
-def play(game, *, save_id=None):
+def play(game, *, save_id=None, aliases=()):
     movie = core.game_path(game['id'])
     core.swf_check(movie)
     if core.digest(movie) != game['sha256']:
@@ -178,11 +185,11 @@ def play(game, *, save_id=None):
     if folder is None:
         raise ValueError('Ruffle is missing or damaged. Open Settings and choose Find Ruffle versions.')
     save_id = game['id'] if save_id is None else save_id
-    save_dir = saves.prepare(save_id, movie, aliases=(game['id'],))
+    save_dir = saves.prepare(save_id, movie, aliases=(*aliases, game['id']))
     for directory in ('ruffle-config', 'ruffle-cache'):
-        (core.DATA / directory).mkdir(parents=True, exist_ok=True)
+        core.profile_path(core.DATA / directory).mkdir(parents=True, exist_ok=True)
     # Ruffle enables a Cisco codec download by default. Preserve explicit Ruffle preferences.
-    preferences = core.DATA / 'ruffle-config' / 'preferences.toml'
+    preferences = core.profile_path(core.DATA / 'ruffle-config' / 'preferences.toml')
     try:
         with preferences.open('x', encoding='utf-8') as stream:
             stream.write('enable_openh264 = false\n')

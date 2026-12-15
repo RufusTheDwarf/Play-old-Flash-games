@@ -938,11 +938,9 @@ class Window(QMainWindow):
         def task(_, cancel):
             core.check_cancel(cancel)
             local = game['_local']
-            if local:
-                saves.prepare(game_id, core.game_path(local['id']), aliases=(local['id'],))
+            movie = core.game_path(local['id'] if local else game_id)
+            folder = saves.prepare(game_id, movie, aliases=game['_aliases'])
             if action == 'open':
-                folder = saves.directory(game_id)
-                folder.mkdir(parents=True, exist_ok=True)
                 return folder
             if action == 'export':
                 return saves.export_backup(game_id, Path(filename))
@@ -1027,7 +1025,8 @@ class Window(QMainWindow):
                 self.refresh()
                 self.statusBar().showMessage(self.t('Playing {title}', title=game['title']), 5000)
 
-            self.run_job('launch', lambda *_: runtime.play(game['_local'], save_id=game['id']), started)
+            self.run_job('launch', lambda *_: runtime.play(
+                game['_local'], save_id=game['id'], aliases=game['_aliases']), started)
         elif game['_remote']:
             self.install_entry(game)
 
@@ -1261,8 +1260,9 @@ def main():
     raw = core.read_json(core.DATA / 'settings.json', {})
     t = translator(raw.get('language') if isinstance(raw, dict) else None)
     try:
+        core.profile_path(core.DATA / 'settings.json')
         core.DATA.mkdir(parents=True, exist_ok=True)
-        log_dir = core.DATA / 'logs'
+        log_dir = core.profile_path(core.DATA / 'logs' / 'launcher.log').parent
         log_dir.mkdir(exist_ok=True)
         handler = RotatingFileHandler(log_dir / 'launcher.log', maxBytes=256 * 1024, backupCount=2, encoding='utf-8')
         handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
@@ -1274,7 +1274,7 @@ def main():
             return 1
         app.setStyleSheet((core.ASSETS / 'dark.qss').read_text(encoding='utf-8'))
         window = Window()
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         QMessageBox.critical(None, NAME, t('Could not open local storage: {error}', error=exc))
         return 1
     window.show()

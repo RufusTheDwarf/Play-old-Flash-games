@@ -12,7 +12,25 @@ from PySide6.QtCore import qVersion
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from . import REPO, VERSION, collections, core, runtime
+from . import REPO, VERSION, collections, core, runtime, saves
+
+
+def check_saves():
+    """Exercise migration and portable recovery with the frozen Windows APIs."""
+    local = 'local-' + 'a' * 64
+    movie = core.game_path(local)
+    key = saves.key_path(saves.movie_url(local)) / 'probe.sol'
+    original = saves.prepare(local, movie) / key
+    original.parent.mkdir(parents=True)
+    original.write_bytes(b'package probe')
+    game_id = 'build-check-fixture'
+    current = saves.prepare(game_id, movie, aliases=(local,)) / key
+    backup = saves.reset(game_id)
+    if current.exists() or not backup:
+        raise ValueError('Save recovery archive missing')
+    saves.import_backup(game_id, backup)
+    if original.read_bytes() != b'package probe' or current.read_bytes() != original.read_bytes():
+        raise ValueError('Frozen save migration or restore failed')
 
 
 def check_store(app):
@@ -24,6 +42,7 @@ def check_store(app):
         core.DATA = Path(folder)
         window = None
         try:
+            check_saves()
             if collections.cached_snapshot().catalog['games']:
                 raise ValueError('Fresh package unexpectedly contains a game catalog')
             game = {
@@ -92,7 +111,7 @@ def check_package(report_path: Path) -> int:
         if player.returncode != 0:
             raise ValueError(f'Ruffle exited with {player.returncode}: {player.stderr}')
         check_store(app)
-        report.update(ruffle=tag, ruffle_output=player.stdout.strip(), store='ok', status='ok')
+        report.update(ruffle=tag, ruffle_output=player.stdout.strip(), store='ok', saves='ok', status='ok')
         result = 0
     except Exception:
         report.update(status='error', traceback=traceback.format_exc())

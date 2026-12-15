@@ -4,8 +4,61 @@ from contextlib import contextmanager
 import os
 from pathlib import Path
 import shutil
+import stat
 import tempfile
 from uuid import uuid4
+
+
+def windows_length(path):
+    return len(str(path).encode('utf-16-le', 'surrogatepass')) // 2
+
+
+def check_length(path, *, directory=False):
+    """Keep ordinary paths usable by non-long-path-aware Windows tools."""
+    if os.name == 'nt':
+        full = path.absolute()
+        if (windows_length(full) > (247 if directory else 259)
+                or windows_length(full.parent) > 247):
+            raise ValueError('Path too long for Windows. Choose a shorter folder or file name.')
+    return path
+
+
+def extended(path):
+    """Access existing SOL trees, including those written by Ruffle beyond MAX_PATH."""
+    if os.name != 'nt':
+        return path
+    name = str(path.absolute())
+    if name.startswith('\\\\?\\'):
+        return Path(name)
+    if name.startswith('\\\\'):
+        return Path('\\\\?\\UNC\\' + name[2:])
+    return Path('\\\\?\\' + name)
+
+
+def inspect_path(path):
+    """Unlike Path.exists(), propagate access errors and reject dangling links."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    if (stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400
+            or (stat.S_ISREG(info.st_mode) and info.st_nlink > 1)):
+        raise ValueError(f'Unsafe link in local storage: {path.name}')
+    return info
+
+
+def check_tree(root, path):
+    """Trust the configured profile parent, including redirected Local AppData."""
+    relative = path.relative_to(root)
+    if '..' in relative.parts:
+        raise ValueError('Path outside local storage')
+    current = root
+    inspect_path(root)
+    for part in relative.parts:
+        current /= part
+        if inspect_path(current) is None:
+            break
+    return path
 
 
 @contextmanager
