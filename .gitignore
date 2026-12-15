@@ -10,7 +10,12 @@ build/
 dist/
 
 # Local game downloads
-*.swf
+*.[sS][wW][fF]
+/Flash-Games-Clean/
+/Flash-Games-Clean.zip
+/FLASH/
+/personal-library/
+/personal-inbox/
 /FlashArchive-Image-Pack-Builder/
 /FlashArchive-Image-Pack-Builder.zip
 /FlashArchive-Artwork-*.zip

@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, artwork_pack, collections, core, library_view, releases, runtime, saves
+from . import artwork, artwork_pack, collections, core, library_view, personal, releases, runtime, saves
 from .state import atomic_json, load_settings
 from .i18n import translator, normalize_language
 from .widgets import Downloads, Settings, button, format_size, label
@@ -100,7 +100,18 @@ class Window(QMainWindow):
         self.artwork_timer.timeout.connect(self.update_artwork)
         self.rows = []
         self.selected = None
-        self.remote = collections.cached_snapshot()
+        self.personal_root = personal.configured()
+        self.personal_games = []
+        if self.personal_root:
+            self.remote = collections.LibrarySnapshot(core.EMPTY)
+            try:
+                cached = core.read_json(personal.cache_path(self.personal_root), None)
+                if cached is not None:
+                    self.personal_games = personal.validate(cached)
+            except (ValueError, ValidationError, OSError):
+                LOG.warning('Ignoring invalid personal cache')
+        else:
+            self.remote = collections.cached_snapshot()
         self.review = self.remote.review
         self.library_entries = []
         self.discoveries = []
@@ -510,6 +521,20 @@ class Window(QMainWindow):
     def sync(self, checked=False, *, quiet=False):
         if self.closing or 'catalog' in self.jobs:
             return
+        if self.personal_root:
+            def loaded(games):
+                changed = self.personal_games != games or not self.artwork_online
+                self.personal_games = games
+                self.artwork_online = True
+                self.network.setText(self.t('Personal library · {count}', count=len(games)))
+                if changed:
+                    self.artwork_misses.clear()
+                    self.load_library()
+
+            self.run_job('catalog', lambda _, cancel: personal.synchronize(self.personal_root, cancel),
+                         loaded, quiet)
+            self.catalog_timer.stop()
+            return
         if time.monotonic() < self.catalog_not_before:
             if not quiet:
                 self.statusBar().showMessage(self.t('GitHub request limit reached. Refresh deferred.'), 8000)
@@ -550,6 +575,7 @@ class Window(QMainWindow):
     def load_library(self):
         self.local = {game['id']: game for game in core.library()}
         self.library_entries = library_view.library_rows(self.remote, self.local.values())
+        personal.extend_rows(self.library_entries, self.personal_games)
         self.discoveries = library_view.discovery_rows(self.remote, self.review)
         try:
             locally_saved = core.local_artworks()
@@ -648,6 +674,8 @@ class Window(QMainWindow):
             description = self.t('Choose Favorite on a game to find it here.')
         elif self.nav.currentRow() == INSTALLED:
             description = self.t('Choose a game in Available and click Download.')
+        elif 'catalog' in self.jobs and self.personal_root:
+            description = self.t('Checking the personal library...')
         elif 'catalog' in self.jobs:
             description = self.t('Checking GitHub for published games…')
         elif not self.artwork_online:
@@ -1044,10 +1072,15 @@ class Window(QMainWindow):
                 self.category.setCurrentIndex(0)
                 self.nav.setCurrentRow(INSTALLED)
                 for row, item in enumerate(self.rows):
-                    if item['id'] == entry['id']:
+                    if item['id'] == current['id']:
                         self.table.selectRow(row)
                         break
 
+        if current.get('_personal'):
+            total = entry['size_bytes'] + sum(i['size_bytes'] for i in entry.get('support', []))
+            self.transfer(entry['filename'], total, lambda progress, cancel: personal.install(
+                self.personal_root, entry, progress, cancel), installed)
+            return
         self.transfer(
             core.asset_filename(entry['download_url']), entry['size_bytes'],
             lambda progress, cancel: core.install_game(

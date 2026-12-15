@@ -4,7 +4,7 @@ Pour installer la Desktop Edition, lancer le setup créé par [le build Windows]
 
 ## Premier téléchargement
 
-Au premier lancement, attendre la connexion au catalogue. Dans **Available**, sélectionner Orbit Scout ou Summit Sums, puis **Download**. Après contrôle du jeu, la vue **Installed** affiche **Play**. Les images se chargent automatiquement. Pour vérifier une nouvelle collection, choisir **Refresh catalog** ou F5. **Discoveries** affiche les fichiers encore en révision. **File → Import SWF…** et **Local Imports** concernent les copies personnelles.
+Apr?s synchronisation, les jeux autoris?s apparaissent dans **Available**. Utiliser **Download**, puis **Play** dans **Installed**. F5 actualise les m?tadonn?es. Le menu **File ? Import SWF?** permet aussi de charger une copie personnelle.
 
 ## Archive du pack de préparation
 
@@ -38,4 +38,4 @@ git push
 
 6. Suis [RELEASES.md](RELEASES.md) pour la première release de test.
 
-Le pack ne modifie pas le fichier LICENSE existant. Il ne retire pas les SWF déjà suivis dans Git. Le catalogue public contient les deux démos originales de la collection 0.1.1. Les jeux tiers en attente restent exclus.
+Les fichiers historiques d?j? suivis restent en place. Les jeux en attente restent exclus du catalogue public.

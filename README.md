@@ -156,7 +156,7 @@ The earlier inventory identified each pair as byte-identical. Duplicate copies d
 
 ### Future catalog
 
-[Collection 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) includes **Orbit Scout** and **Summit Sums**. These two original mini-games have separate thumbnails and gameplay images. On a fresh installation, open **All Games** or **Available**, select a title, choose **Download**, then **Play**. No personal SWFs, Flashpoint installation or private artwork packs are needed.
+The public catalog lists games with documented permission and compatibility checks. The [personal library guide](docs/PERSONAL_LIBRARY.md) explains how to index a local collection, keep its artwork and load games from a private synchronized folder.
 
 The collection will grow as games are identified, tested and reviewed. Jacksmith, Rogue Soul, and Fireboy & Watergirl remain candidates for investigation. The historical catalog-0.1.0 release includes Bloons Tower Defense, whose redistribution rights remain under review. The launcher excludes it from public downloads and supports importing a local copy. Commercial titles and other third party games are subject to their respective rights and distribution conditions.
 
@@ -285,7 +285,7 @@ GitHub Releases hosts game files separately from the Git catalog. The launcher u
 | Tag example | Purpose | Planned assets |
 | :--- | :--- | :--- |
 | `v0.1.0` | First launcher version | `FlashArchive-Setup.exe`, `FlashArchive-Portable.zip`, source archives and `SHA256SUMS.txt` |
-| `catalog-0.1.1` | Published demo collection | Two original SWFs, four images, generator and license |
+| `catalog-X.Y.Z` | Reviewed collection | Approved SWFs, media and required notices |
 | `test-0.0.1` | Infrastructure test | Non copyrighted test asset or an original test game |
 
 Launcher releases and catalog releases follow separate version sequences. The public catalog points to specific assets. The Windows launcher release is still pending.
@@ -316,7 +316,7 @@ The catalog references specific published assets. New approved game entries can 
 
 ### First distribution test
 
-A clean Windows installation retrieved collection 0.1.1 from GitHub, displayed remote images, downloaded Orbit Scout and played it with Ruffle without elevation. It reopened the game with the launcher network requests blocked.
+A clean Windows installation retrieved metadata and images from GitHub, downloaded a verified game and played it in Ruffle without elevation. It reopened the installed game while launcher network requests were blocked.
 
 Read [GitHub Releases preparation](docs/RELEASES.md) for the step-by-step instructions.
 

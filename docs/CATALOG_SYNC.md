@@ -16,7 +16,7 @@ Run the root catalog validation and test suite, then the launcher suite using th
     python -m unittest discover -s tests -v
 
 Windows acceptance before publication:
-1. Build and install into a clean standard-user Windows profile; ensure the package contains no games.json or review-queue.json. Disconnect the source checkout. Start offline, reconnect and refresh; install both original demo games and verify public artwork.
+1. Start with a clean standard-user Windows profile and confirm that the package contains neither games.json nor review-queue.json. Disconnect the checkout. Start offline, reconnect and refresh. Use a reviewed test payload to check installation and artwork.
 2. Disconnect network, restart and confirm installed games, cached metadata and images remain usable. Exercise rate limiting and interrupted refresh.
 
 Real Windows installation and offline acceptance remain to be performed.

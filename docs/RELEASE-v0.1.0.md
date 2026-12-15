@@ -14,8 +14,8 @@ Browse the public game library, download a title and press **Play**. The first d
 ### Getting started
 
 1. Download **FlashArchive-Setup.exe** and follow the wizard. For portable use, extract **FlashArchive-Portable.zip** into a new folder and open **FlashArchive.exe** there. Both packages include the player and desktop dependencies.
-2. Open **Available** and select **Orbit Scout** or **Summit Sums**. Choose **Download**. Flash Archive verifies the file and opens the Installed view.
-3. Press **Play**. Both demos work offline after installation. You can also use **File → Import SWF…** and **Library → Import artwork pack…** for your private collection.
+2. Open **Available**. When an approved game is available, choose **Download**. Flash Archive verifies the file before installation.
+3. Press **Play**. For private copies, use **File ? Import SWF?** or **Library ? Import artwork pack?**.
 
 <img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/screenshots/launcher.png" width="100%" alt="Public library in Flash Archive on Windows 11"/>
 
@@ -30,7 +30,7 @@ Browse the public game library, download a title and press **Play**. The first d
 
 ### Compatibility and verification
 
-This build was tested on Windows 11 x64. Windows 10 and native high-DPI installer layouts still need verification. Ruffle compatibility and online requirements vary by game. Games download separately from the [public collection](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1). Third-party games and private artwork require their own permissions.
+This build was tested on Windows 11 x64. Windows 10 and native high-DPI installer layouts still need verification. Compatibility and online requirements vary by game. Games and artwork require separate permissions.
 
 The Windows binaries are **unsigned**. Use PowerShell `Get-FileHash .\FlashArchive-Setup.exe -Algorithm SHA256` and compare the result with **SHA256SUMS.txt**. Launcher updates require manual installation in this release. The installed and portable editions both keep games, artwork, settings and saves in `%LOCALAPPDATA%\FlashArchive`.
 

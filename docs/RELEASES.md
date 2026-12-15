@@ -2,7 +2,7 @@
 
 ## Collection publique et publication par lots
 
-La [collection 0.1.1](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/catalog-0.1.1) contient Orbit Scout et Summit Sums, quatre PNG, leur générateur et le texte de la licence. Les jeux et leurs images résident dans les assets. Le fichier Git `catalog/games.json` contient uniquement les métadonnées approuvées. Le tag de collection désigne le commit préparatoire. Le [commit de catalogue](https://github.com/RufusTheDwarf/Play-old-Flash-games/commit/4d6e028fe34859b3aa5f0a9b09ee037a2ccd2dc1) vient après le contrôle des assets publics.
+Le fichier `catalog/games.json` contient uniquement les m?tadonn?es approuv?es. V?rifier les assets publics avant toute mise ? jour du catalogue. Garder les [collections personnelles](PERSONAL_LIBRARY.md) s?par?es.
 
 ### Préparer une nouvelle collection
 
@@ -26,7 +26,7 @@ New-Item -ItemType Directory -Path $work
 Get-ChildItem "$work\ready\assets" -File
 ```
 
-Le générateur des deux démos s'exécute avec `& $py scripts\build_demo.py "$work\demo"`. Il produit une fiche batch JSON unique et des SWF et PNG originaux. La compatibilité initiale est inconnue. Documenter les essais, le lien de provenance et les contributeurs avant d'utiliser le batch avec `stage` et `--demo`. Cette option inclut le générateur et la licence. Un rendu de police différent peut changer les empreintes. Ne jamais remplacer les octets d'une collection existante.
+Ne jamais remplacer les octets d?une collection existante.
 
 ### Publier la collection après autorisation explicite
 

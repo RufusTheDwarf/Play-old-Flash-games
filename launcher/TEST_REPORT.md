@@ -10,7 +10,7 @@
 
 ### Recette de l'installateur
 
-1. Windows 11 x64, NTFS, jeton utilisateur non élevé, dossier de données neuf défini par LOCALAPPDATA. Aucun jeu, cache, réglage ni média privé. Aucune consultation d'une base Flashpoint. Assistant anglais lancé depuis le setup final. Les deux jeux et leurs miniatures sont apparus avant installation. La capture de gameplay et la description d'Orbit Scout ont été affichées.
+1. Windows 11 x64, NTFS, jeton utilisateur non élevé, dossier de données neuf défini par LOCALAPPDATA. Aucun jeu, cache, réglage ni média privé. Aucune consultation d'une base Flashpoint. Assistant anglais lancé depuis le setup final. Les deux jeux et leurs miniatures sont apparus avant installation. La capture de gameplay et la description du jeu de test ont été affichées.
 2. Téléchargement réel depuis GitHub Releases en cliquant sur **Download**. L'asset 871882698 mesure 168 912 octets. SHA-256 du fichier installé `22b75dd1189e92f79bb2d8bd5d8bb62308237ded2e7018d387d7876e89217d8d`. Lecture et empreinte vérifiées en session normale. Aucun fichier partiel.
 3. **Play** a ouvert Ruffle. Vérification des chemins et jetons non élevés des deux processus. Le jeu a atteint le deuxième niveau. Comparaison du rendu du titre et de ce niveau avec les deux PNG publiés.
 4. Fermeture puis réouverture du programme avec un proxy HTTP et HTTPS inaccessible pour ce processus. Les échecs réseau ont été journalisés. Le cache et l'empreinte du jeu sont restés intacts. Même parcours jusqu'au deuxième niveau. Le test simule la panne réseau au redémarrage, sans désactiver le réseau Windows. Le téléchargement initial utilisait les véritables serveurs GitHub.

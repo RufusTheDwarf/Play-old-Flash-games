@@ -181,6 +181,14 @@ def play(game, *, save_id=None, aliases=()):
     core.swf_check(movie)
     if core.digest(movie) != game['sha256']:
         raise ValueError('Local game checksum mismatch')
+    extra = []
+    if game.get('private_file'):
+        from . import personal
+        for item in game.get('support', []):
+            path = personal.location(movie.parent, item['path'])
+            if path.stat().st_size != item['size_bytes'] or core.digest(path) != item['sha256']:
+                raise ValueError('Personal resource checksum mismatch')
+        extra = ['--base', movie.parent.as_uri() + '/', '--proxy', 'http://127.0.0.1:1']
     folder, _ = current_engine(verify=True)
     if folder is None:
         raise ValueError('Ruffle is missing or damaged. Open Settings and choose Find Ruffle versions.')
@@ -201,5 +209,5 @@ def play(game, *, save_id=None, aliases=()):
         '--storage', 'disk', '--save-directory', str(save_dir.resolve()),
         '--spoof-url', saves.movie_url(save_id),
         '--config', str(core.DATA / 'ruffle-config'),
-        '--cache-directory', str(core.DATA / 'ruffle-cache'), str(movie),
+        '--cache-directory', str(core.DATA / 'ruffle-cache'), *extra, str(movie),
     ], cwd=folder, shell=False)

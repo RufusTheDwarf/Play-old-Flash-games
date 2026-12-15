@@ -48,7 +48,7 @@ The workflow does not upload or publish binaries. Compile locally for the actual
 | Step | Expected result |
 | --- | --- |
 | Fresh Windows standard-user profile; run setup | Launch from Start menu without Python, Git or Ruffle installed separately |
-| Start connected | Both currently authorized original demo games appear with their published information |
+| Start connected | The Store reflects the current approved catalog, including an empty catalog |
 | Leave launcher running; publish a separately authorized catalog change after maintainer approval | New metadata or game appears after the next successful refresh; no setup rebuild |
 | Filter and select an existing game during refresh | Existing selection and search remain if the game still matches |
 | Install approved game and play | Verified file starts in Ruffle |
