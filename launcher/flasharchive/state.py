@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
+from .storage import check_length
 from .i18n import DEFAULT_LANGUAGE, normalize_language
 
 LOG = logging.getLogger(__name__)
@@ -24,6 +25,7 @@ DEFAULTS = {
 
 
 def atomic_json(path: Path, data) -> None:
+    check_length(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent)
     temp = Path(name)

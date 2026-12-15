@@ -18,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', default=PINNED_TAG)
     parser.add_argument('--sha256', help='Required when overriding the default tag')
+    parser.add_argument('--cache', type=Path, default=ROOT / '.build-cache' / 'engines')
     args = parser.parse_args()
     expected = args.sha256 or (PINNED_SHA if args.tag == PINNED_TAG else '')
     if not expected:
@@ -26,7 +27,7 @@ def main():
     if asset['sha'] != expected.lower():
         parser.error('The published asset SHA-256 differs from the build pin')
     folder = runtime.install_engine(
-        asset, ROOT / '.build-cache' / 'engines',
+        asset, args.cache,
         lambda received, total: print(f'\rRuffle: {received * 100 // total:3d}%', end='', flush=True),
         activate=False,
     )

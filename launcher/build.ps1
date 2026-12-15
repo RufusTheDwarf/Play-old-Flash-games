@@ -15,12 +15,17 @@ $previous = Get-Location
 $exitCode = 1
 $setup = $null
 $transcript = $false
+$buildTemp = $null
 $buildStep = 'Initialisation du build'
 $runId = '{0}-{1}' -f (Get-Date -Format 'yyyyMMdd-HHmmss'), $PID
 $logDir = Join-Path $PSScriptRoot 'logs'
 $buildLog = Join-Path $logDir "build-$runId.log"
 
 try {
+    # The longest pinned onedir member adds 105 UTF-16 units below launcher.
+    if ($PSScriptRoot.Length + 105 -gt 259) {
+        throw 'Chemin de sortie trop long pour Windows. Extrayez le projet plus haut dans un dossier accessible en écriture (launcher de 154 caractères maximum).'
+    }
     New-Item -ItemType Directory -Path $logDir -Force | Out-Null
     Start-Transcript -LiteralPath $buildLog | Out-Null
     $transcript = $true
@@ -40,7 +45,15 @@ try {
     if ($PythonPath) { $PythonPath = (Resolve-Path -LiteralPath $PythonPath).Path }
     Set-Location -LiteralPath $PSScriptRoot
     $userPrograms = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs'
+    $venv = Join-Path $PSScriptRoot '.venv'
     $cache = Join-Path $PSScriptRoot '.build-cache'
+    # PySide6 QML files add up to 143 characters. Leave room for pip staging.
+    if ($PSScriptRoot.Length -gt 95) {
+        $buildTemp = New-ShortBuildDirectory
+        Write-Host "Travail temporaire : $buildTemp"
+        $venv = Join-Path $buildTemp 'v'
+        $cache = Join-Path $buildTemp 'b'
+    }
     $downloadCache = Join-Path $cache 'prerequisites'
     $workPath = Join-Path $cache 'pyinstaller'
     $dist = Join-Path $PSScriptRoot 'dist'
@@ -67,8 +80,8 @@ try {
         Write-Host "Compilateur Inno Setup $($compiler.Version) : $($compiler.Path)"
     }
     Write-BuildStep "Préparer l’environnement virtuel et installer les dépendances"
-    Invoke-BuildCommand -File $basePython -Arguments @('-m', 'venv', '.venv')
-    $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+    Invoke-BuildCommand -File $basePython -Arguments @('-m', 'venv', $venv)
+    $python = Join-Path $venv 'Scripts\python.exe'
     $pipLog = Join-Path $logDir "pip-$runId.log"
     Invoke-BuildCommand -File $python -Arguments @(
         '-m', 'pip', '--log', $pipLog, 'install', '--disable-pip-version-check', '-r', 'requirements-build.txt'
@@ -76,6 +89,7 @@ try {
     Invoke-BuildCommand -File $python -Arguments @('-m', 'pip', 'check')
 
     Write-BuildStep 'Exécuter les tests du launcher et du dépôt'
+    Invoke-BuildCommand -File $python -Arguments @('tools/check_windows_paths.py')
     Invoke-BuildCommand -File $python -Arguments @('-m', 'unittest', 'discover', '-s', 'tests', '-v')
     Push-Location ..
     try {
@@ -88,7 +102,7 @@ try {
     $checkArt = "from PIL import Image; from pathlib import Path; r=Path('flasharchive/assets'); sizes=Image.open(r/'flasharchive.ico').ico.sizes(); assert {(16,16),(32,32),(48,48),(256,256)} <= sizes; assert all(Image.open('installer/'+name).size == (328,628) for name in ('wizard.bmp','wizard-finish.bmp')); assert Image.open('installer/wizard-banner.bmp').size == (328,88); [Image.open(p).verify() for p in r.glob('*.png')]"
     Invoke-BuildCommand -File $python -Arguments @('-c', $checkArt)
     Copy-Item ../catalog/games.schema.json flasharchive/assets/games.schema.json
-    $runtimeArgs = @('tools/prepare_runtime.py')
+    $runtimeArgs = @('tools/prepare_runtime.py', '--cache', (Join-Path $cache 'engines'))
     if ($RuffleTag) { $runtimeArgs += @('--tag', $RuffleTag) }
     if ($RuffleSha256) { $runtimeArgs += @('--sha256', $RuffleSha256) }
     Invoke-BuildCommand -File $python -Arguments $runtimeArgs
@@ -178,6 +192,10 @@ try {
     Set-Location $previous
     Write-Host ''
     Write-Host "Journal du build : $buildLog"
+    if ($buildTemp) {
+        try { Remove-ShortBuildDirectory $buildTemp }
+        catch { Write-Warning "Nettoyage impossible pour $buildTemp. $($_.Exception.Message)" }
+    }
     if ($transcript) { Stop-Transcript | Out-Null }
     if (-not $NoPause -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
         try { [void](Read-Host 'Appuyez sur Entrée pour fermer cette fenêtre') } catch { }

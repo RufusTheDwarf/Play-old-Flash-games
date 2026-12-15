@@ -83,7 +83,7 @@ def stage_image(archive, image, directory):
 def import_pack(path: Path, cancel=None):
     report = {'added': [], 'unchanged': [], 'preserved': [], 'ambiguous': [], 'unmatched': []}
     try:
-        with zipfile.ZipFile(path) as archive:
+        with zipfile.ZipFile(core.external_path(path)) as archive:
             files = members(archive)
             if MANIFEST not in files:
                 raise ValueError('Missing image-manifest.json')

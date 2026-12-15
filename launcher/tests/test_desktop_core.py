@@ -163,10 +163,10 @@ class DesktopCoreTests(unittest.TestCase):
                 arguments = launch.call_args.args[0]
                 self.assertEqual(arguments[-1], str(game_path))
                 self.assertEqual(arguments[arguments.index('--save-directory') + 1],
-                                 str((self.root / 'saves/games/fixture/shared-objects').resolve()))
+                                 str((self.root / 'saves/v2/g-fixture/so').resolve()))
                 self.assertEqual(arguments[arguments.index('--storage') + 1], 'disk')
                 self.assertEqual(arguments[arguments.index('--spoof-url') + 1],
-                                 'file:///FlashArchive/games/fixture/game.swf')
+                                 'file:///FlashArchive/games/_/game.swf')
                 self.assertFalse(launch.call_args.kwargs['shell'])
                 preferences = self.root / 'ruffle-config/preferences.toml'
                 self.assertEqual(preferences.read_text(), 'enable_openh264 = false\n')

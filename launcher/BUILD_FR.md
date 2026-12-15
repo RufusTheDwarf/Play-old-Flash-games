@@ -20,7 +20,7 @@ Double-cliquer sur [Build Flash Archive.cmd](Build%20Flash%20Archive.cmd), ou ex
 powershell.exe -NoProfile -File .\launcher\build.ps1
 ~~~
 
-Le build vérifie Windows x64, réutilise CPython 3.14 x64 et Inno Setup 6.7.x quand ils sont disponibles, et installe les prérequis manquants dans le profil utilisateur. L’amorçage utilise CPython 3.14.11 et Inno Setup 6.7.4, téléchargés chez les éditeurs et vérifiés par SHA-256 et Authenticode. Le build utilise un environnement Python isolé dans launcher/.venv. Le premier build demande Internet.
+Le build vérifie Windows x64, réutilise CPython 3.14 x64 et Inno Setup 6.7.x quand ils sont disponibles, et installe les prérequis manquants dans le profil utilisateur. L’amorçage utilise CPython 3.14.11 et Inno Setup 6.7.4, téléchargés chez les éditeurs et vérifiés par SHA-256 et Authenticode. Le build utilise un environnement Python isolé dans launcher/.venv ou dans le dossier temporaire du build. Le premier build demande Internet.
 
 Après les tests, le script compile le setup, vérifie le démarrage de l’exécutable assemblé, installe Flash Archive dans **%LOCALAPPDATA%\Programs\FlashArchive** et vérifie également le démarrage depuis l’emplacement installé. Le dossier d’une installation existante reste utilisé. L’installation est par utilisateur. Le raccourci Flash Archive se trouve dans le menu Démarrer.
 
@@ -52,7 +52,11 @@ Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, chois
 | BUILD_REPORT.txt | Environnement, versions, moteur, statut Authenticode et chemin de l’installation vérifiée. |
 | FlashArchive-Portable.zip | Archive complète du même dossier vérifié que le setup, produite à chaque build. |
 
-PyInstaller conserve ses fichiers intermédiaires dans launcher/.build-cache/pyinstaller. Un ancien EXE de travail dans launcher/build ne contient pas les DLL Python. Exécuter Flash Archive depuis le menu Démarrer ou garder ensemble tous les fichiers d’un paquet assemblé.
+PyInstaller utilise normalement launcher/.build-cache/pyinstaller. Si le chemin absolu de launcher dépasse 95 unités UTF-16, le build crée un dossier court et unique sous TEMP ou LocalApplicationData pour le venv, PyInstaller, les téléchargements et le cache du moteur. Il le nettoie en fin de build. Les sorties et journaux restent dans launcher/dist et launcher/logs. Au-delà de 154 unités pour launcher, extraire le ZIP dans un dossier accessible en écriture plus proche de la racine pour laisser la place au paquet complet.
+
+Le fichier CMD respecte la politique PowerShell. En cas de refus, lire `Get-ExecutionPolicy -List` et utiliser une copie autorisée par l’organisation ou son environnement de compilation approuvé. Ne pas modifier la politique ni le registre. La sonde `tools/check_windows_paths.py` lit le réglage et tente de créer un dossier temporaire de 254 unités. Le journal distingue un refus réel WinError 206 d’un environnement permissif. Voir [la compatibilité Windows](../docs/WINDOWS_COMPATIBILITY.md).
+
+Un ancien EXE de travail dans launcher/build ne contient pas les DLL Python. Exécuter Flash Archive depuis le menu Démarrer ou garder ensemble tous les fichiers d’un paquet assemblé.
 
 Pour choisir un autre Ruffle stable, fournir ensemble **-RuffleTag** et **-RuffleSha256**. Le script compare cette empreinte au digest officiel et vérifie le ZIP lui-même. Le build épingle Ruffle v0.8.0. Son archive upstream a pour SHA-256 7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82. Le paquet inclut les notices et le README upstream. Les roues du build sont verrouillées en version. Les sorties peuvent différer d’une machine ou d’une date à l’autre.
 
@@ -70,7 +74,7 @@ L’empreinte publiée par GitHub protège contre les transferts corrompus. Une 
 
 Le programme par défaut se trouve dans %LOCALAPPDATA%\Programs\FlashArchive. Le dossier %LOCALAPPDATA%\FlashArchive contient games, runtime, catalog, downloads, saves, ruffle-config, ruffle-cache, logs et settings.json. Le launcher lit les anciens emplacements de cache et moteur du pack. Une configuration JSON illisible est conservée sous un nouveau nom et signalée. Les mises à niveau et la désinstallation ne retirent que les fichiers du programme enregistrés par Inno Setup et ses raccourcis.
 
-Ruffle utilise un dossier de sauvegardes isolé par identifiant de jeu et une URL locale stable. Le menu **Library → Saved progress** permet d’ouvrir, exporter, importer et réinitialiser la progression. La réactivation d’un moteur conserve les arguments de stockage. La compatibilité des sauvegardes dépend toujours du SWF. Voir [le système de sauvegardes](../docs/SAVES.md). Le launcher demande à Ruffle de refuser les liens externes, les connexions TCP Flash et les accès locaux non interactifs. Les accès réseau HTTP des SWF restent possibles. Le profil Ruffle initial désactive OpenH264, ce qui évite le téléchargement automatique du codec. Les préférences existantes de Ruffle sont conservées. La compatibilité hors ligne est confirmée seulement lorsqu’elle a été testée.
+Ruffle utilise une URL stable et un dossier court sous `saves/v2/<clé>/so`. La migration automatique vérifie le SHA-256 des copies avant activation et garde les originaux. En cas de conflit, fermer le jeu et conserver les deux copies séparément avant de réessayer. Le menu **Library → Saved progress** permet d’ouvrir, exporter, importer et réinitialiser la progression. La réactivation d’un moteur conserve les arguments de stockage. La compatibilité des sauvegardes dépend toujours du SWF. Voir [le système de sauvegardes](../docs/SAVES.md). Le launcher demande à Ruffle de refuser les liens externes, les connexions TCP Flash et les accès locaux non interactifs. Les accès réseau HTTP des SWF restent possibles. Le profil Ruffle initial désactive OpenH264, ce qui évite le téléchargement automatique du codec. Les préférences existantes de Ruffle sont conservées. La compatibilité hors ligne est confirmée seulement lorsqu’elle a été testée.
 
 ## Vérifier et distribuer
 

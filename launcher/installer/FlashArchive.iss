@@ -50,6 +50,7 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 
 [CustomMessages]
 english.Preparing=Preparing installation...
+english.PathTooLong=Choose a shorter installation folder (172 characters or fewer).
 english.Copying=Copying application files...
 english.Runtime=Installing Ruffle runtime...
 english.Shortcuts=Registering shortcuts...
@@ -58,6 +59,7 @@ english.Payload=Installed components%n    Flash Archive Launcher and Ruffle Desk
 english.NoDesktop=Desktop shortcut: none
 english.Repo=Visit the Flash Archive project on GitHub
 french.Preparing=Préparation de l’installation...
+french.PathTooLong=Choisissez un dossier d’installation plus court (172 caractères maximum).
 french.Copying=Copie des fichiers du programme...
 french.Runtime=Installation du moteur Ruffle...
 french.Shortcuts=Création des raccourcis...
@@ -131,6 +133,14 @@ begin
   Phase.Left := WizardForm.ProgressGauge.Left;
   Phase.Top := WizardForm.ProgressGauge.Top + WizardForm.ProgressGauge.Height + ScaleY(10);
   Phase.Font.Style := [fsBold];
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  { Test-AppPackage enforces a maximum suffix of 87 UTF-16 units. }
+  if Length(ExpandConstant('{app}')) > 172 then
+    Result := CustomMessage('PathTooLong');
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
