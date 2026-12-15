@@ -31,7 +31,7 @@ Use the existing catalog contribution tooling in scripts/prepare_game.py and the
 
 ## Build the Windows installer
 
-From a clean Windows x64 checkout of the integration branch:
+Use a Windows x64 checkout or an extracted source ZIP in a writable folder. The build keeps its output in `launcher/dist`. See [Windows compatibility](WINDOWS_COMPATIBILITY.md) for the path budget, temporary workspace and policy checks.
 
 ```powershell
 powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
@@ -39,7 +39,7 @@ powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause
 
 The existing pinned build downloads and verifies missing prerequisites, runs the tests, packages Python/Qt, Ruffle and the schema, compiles Inno Setup and produces the EXE, portable ZIP, checksums and build report under launcher/dist. It must not include any bundled public game manifest, SWF, private save or user profile.
 
-The Windows installer workflow builds the package in a disposable Windows runner and checks the artifact hashes. It installs the setup, exercises the actual frozen program and native Qt Windows plugin, then reinstalls and uninstalls it while checking a synthetic local save is unchanged. The frozen store probe uses a temporary local metadata fixture, not a live GitHub request. It does not prove actual gameplay or a clean Windows 11 standard-user GUI installation.
+The Windows installer workflow builds from a source archive in a nested folder with spaces and an accent on a disposable runner. It checks artifact hashes, installs the setup, compares every packaged file and exercises the frozen program with the native Qt Windows plugin. The same checks run after reinstall. Both an old and a current synthetic save must survive reinstall and uninstall. The package probe also copies an import's saved progress to a catalog ID and restores a recovery ZIP in a temporary profile. The frozen store probe uses a temporary local metadata fixture, not a live GitHub request. It does not prove actual gameplay or a clean Windows 11 standard-user GUI installation.
 
 The workflow does not upload or publish binaries. Compile locally for the actual distributable file. Do not bypass Authenticode or SmartScreen. The publisher remains Onlyrutsuu; publisher metadata is not a signature.
 
@@ -55,7 +55,8 @@ The workflow does not upload or publish binaries. Compile locally for the actual
 | Disconnect and restart | Last valid catalog and installed games remain usable |
 | Offer approved revision | Update indicator appears; old SWF and saves remain until confirmation |
 | Confirm update | New bytes verified; previous SWF and save files preserved |
-| Reinstall/uninstall | Local profile is preserved; only the installed program is removed |
+| Test a legacy local import with a real SharedObject | [Migration and recovery](SAVES.md) preserve the original and the game can resume |
+| Reinstall/uninstall | Local profile is preserved. Only the installed program is removed |
 
 Run `python scripts/validate_catalog.py`, root unit tests and launcher unit tests with the pinned dependencies. The synthetic integration test covers initial discovery, ETag reuse, newly published entries, verified install and revision, offline behavior, rate limiting and scheduling.
 

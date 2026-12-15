@@ -212,6 +212,8 @@ GitHub is the primary distribution infrastructure for the project's software and
 
 On Windows, local storage is under `%LOCALAPPDATA%\FlashArchive\`. Downloaded files, settings and local library data are stored outside the source repository.
 
+Each game has a compact save folder. On first use, the launcher verifies copies of older saves and keeps the originals. See [Saved progress](docs/SAVES.md) for backup and recovery, and [Windows compatibility](docs/WINDOWS_COMPATIBILITY.md) for path limits and build instructions.
+
 ### User experience
 
 The desktop interface takes inspiration from classic browser game menus and arcade libraries. Its focus is a quick path from discovery to play, rather than an account system or a storefront.

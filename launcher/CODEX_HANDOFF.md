@@ -2,7 +2,13 @@
 
 ## Windows Desktop / Dynamic Store & Installer
 
-Priorité actuelle : terminer Windows avant Linux et Web. Consulter [WINDOWS_DESKTOP.md](../docs/WINDOWS_DESKTOP.md). Utiliser la branche phase-15-integration-release. Le nouveau timer de catalogue est indépendant des mises à jour Ruffle et launcher. Les tests synthétiques couvrent le Store; le workflow Windows installer acceptance vérifie le paquet et une installation sur runner jetable. Vérifier le résultat exact de CI, puis exécuter la recette Windows 11 standard-user avec les deux jeux approuvés. Aucun binaire publié ni signature fictive. Les phases suivantes restent séparées.
+Priorité actuelle : terminer Windows avant Linux et Web. Consulter [WINDOWS_DESKTOP.md](../docs/WINDOWS_DESKTOP.md). Le correctif de compatibilité Windows part du squash af15051 de main sur fix/windows-long-paths. Le nouveau timer de catalogue est indépendant des mises à jour Ruffle et launcher. Les tests synthétiques couvrent le Store; le workflow Windows installer acceptance vérifie le paquet et une installation sur runner jetable. Vérifier le résultat exact de CI, puis exécuter la recette Windows 11 standard-user avec les deux jeux approuvés. Aucun binaire publié ni signature fictive. Les phases suivantes restent séparées.
+
+## Compatibilité Windows
+
+Lire [WINDOWS_COMPATIBILITY.md](../docs/WINDOWS_COMPATIBILITY.md) et [SAVES.md](../docs/SAVES.md). Les jeux et le catalogue gardent leurs identifiants. Le dossier `saves/v2/<clé>/so` fait foi après une migration complète, même vide après réinitialisation. Ne pas réinjecter les anciens alias. La présence du marqueur v1 protège aussi une ancienne réinitialisation.
+
+Pour reproduire, lancer `powershell.exe -NoProfile -File .\launcher\build.ps1 -BuildOnly -NoPause` et contrôler le résultat de la sonde Windows dans le journal. Le workflow d’installation utilise un ZIP sans métadonnées Git. Réserver la désinstallation au runner jetable ou à une VM dédiée. Garder les artefacts de branche séparés de la distribution publique. Après autorisation du mainteneur, vérifier le squash signé, les workflows de main, puis refaire le build et la revue des notices.
 
 ## Phases 04.1 et 05 / branche de développement
 

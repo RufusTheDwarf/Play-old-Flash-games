@@ -1,24 +1,42 @@
-# Phase 05 / Saved progress
+# Saved progress
 
-## Saved progress
+Flash Archive gives each game its own Ruffle disk store. A game that calls `SharedObject.getLocal` can save progress in a SOL file. A game that never writes progress cannot be resumed this way.
 
-Ruffle 0.8.0 supports disk-backed SharedObjects. Flash Archive forces disk storage and gives each logical game an isolated directory and a stable file URL:
+## Storage
 
-- Windows: %LOCALAPPDATA%\FlashArchive\saves\games\<game-id>\shared-objects
-- Save URL: file:///FlashArchive/games/<game-id>/game.swf
+The public catalog ID remains stable across approved SWF revisions. A local import keeps its full `local-<SHA-256>` ID. The launcher still checks the SWF digest before play. Only the name of the save folder changes.
 
-A compatible game writes its own SOL files. Flash Archive does not invent progress for games that never call SharedObject, and this is not a full emulator memory snapshot. The stable URL avoids changing the default SharedObject key when an approved revision changes filename. Games with custom URL checks or hard-coded localPath values still require individual compatibility testing.
+| Item | Location |
+| --- | --- |
+| Active store | `%LOCALAPPDATA%\FlashArchive\saves\v2\<key>\so` |
+| Movie URL passed to Ruffle | `file:///FlashArchive/games/_/game.swf` |
+| Typical file under the active store | `localhost\FlashArchive\games\_\game.swf\progress.sol` |
+| Automatic recovery archives | `%LOCALAPPDATA%\FlashArchive\saves\backups\<key>\<random>.zip` |
 
-Close running games, select the game, then open Library > Saved progress:
+Catalog keys start with `g-` followed by the full ID. Local keys start with `l` followed by the 52 lowercase Base32 characters of the complete digest, without padding. These namespaces cannot overlap, even on a case-insensitive volume. No mapping file needs repair or synchronization.
 
-- Open save folder: inspect the local files.
-- Export backup: create a portable ZIP archive tied to the logical game ID.
-- Import backup: validate the archive and replace the selected game's saved progress. A recovery ZIP of previous progress is created first.
-- Reset progress: clear the selected game's active saves only after confirmation; retain a recovery ZIP.
+[Ruffle's SharedObject code](https://github.com/ruffle-rs/ruffle/blob/v0.8.0/core/src/shared_object.rs) derives the key from the movie URL or a valid ancestor selected by the game. Separate `--save-directory` arguments isolate even root-scoped objects. The constant URL keeps the same key after reinstall or an update. Games that depend on the old literal URL, a hard-coded local path or a particular version of their own data format need individual testing.
 
-Recovery archives remain under saves/backups/<game-id>. Game uninstall, engine activation and launcher upgrades do not remove these directories. An interrupted replacement retains the previous directory or restores it on the next access. The launcher refuses to close normally while its tracked games are running, so management cannot race a normal playback session. Close any orphaned Ruffle process after a crash before managing saves.
+## Migration and conflicts
 
-On first access, identifiable legacy SharedObjects under the game's old file or directory path are copied into the isolated store. Original legacy files are not deleted. Broadly scoped legacy keys (e.g. file URL root) are not automatically assigned to a game, because ownership is ambiguous. An already initialized game is not automatically remigrated after a reset. Local imports recognized by the catalog can have identifiable isolated saves copied into the logical ID on first access. Review any ambiguous or conflicting legacy save manually.
+On first play or save management, the launcher looks for the game's old `saves/games/<id>/shared-objects` directory. It maps the old movie and game folder keys to the new URL and preserves broader keys within that isolated store. A single interrupted prior replacement can be read from its previous directory. An old `legacy-migrated.json` means this game already handled its earlier sources, even if the marker is unreadable. This prevents an older alias from reversing a reset.
+
+For games without that marker, the launcher also looks for identifiable shared saves under the real movie folder and the isolated stores of recognized imports. It leaves unowned keys above the old shared game folder alone. The original files stay in place.
+
+The launcher writes a separate staging tree, checks each copy against its source with SHA-256, then renames the tree into place. It checks for empty files and visibly truncated Flash headers. It cannot validate a game's private data. An interrupted copy is never active. Retry after closing the game and checking free space and access. If two sources disagree on a key, keep both originals and move the one you do not want to use to a safe folder outside the save tree before retrying.
+
+A published `so` directory takes precedence over all older data, including when a reset left it empty. Subsequent launches never merge changes back from an older launcher. Avoid alternating versions. If multiple recovery directories remain after an interruption and the active directory is missing, keep all copies for manual recovery.
+
+## Backups
+
+Close running games, select a game and open **Library > Saved progress**.
+
+- **Open save folder** shows the active store.
+- **Export backup** writes a format 2 ZIP tied to the logical ID. Choose a location outside the saves tree.
+- **Import backup** accepts formats 1 and 2 for that game. Older archives are remapped before extraction. The launcher rejects unsafe names, links, conflicting paths and oversized archives.
+- **Reset progress** starts with an empty store. Both reset and restore require confirmation and create a verified recovery ZIP first when progress exists.
+
+Game removal, engine changes and launcher uninstall leave the stores and recovery archives in the user profile. Older recovery ZIPs stay under `saves/backups/<game-id>`. Close any Ruffle process left running after a crash before managing saves.
 
 ## Validation
 
