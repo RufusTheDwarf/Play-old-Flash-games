@@ -2,7 +2,7 @@ name: Windows installer acceptance
 
 on:
   push:
-    branches: [phase-15-integration-release]
+    branches: [main, phase-15-integration-release]
     paths:
       - 'launcher/**'
       - 'catalog/**'
@@ -37,22 +37,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Build standalone Windows installer and portable package
+      - name: Extract a source ZIP to a long Windows path with spaces
+        shell: powershell
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'source.zip'
+          $source = Join-Path $env:RUNNER_TEMP 'Flash Archive été'
+          $source = Join-Path $source ('source-' + ('x' * (103 - $source.Length)))
+          git archive --format=zip --output=$zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Source archive failed.' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $source
+          if (Test-Path -LiteralPath (Join-Path $source '.git')) { throw 'Unexpected Git metadata.' }
+          "SOURCE_ROOT=$source" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Probe path support and build standalone Windows installer and portable package
         shell: powershell
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
+          Set-Location -LiteralPath $env:SOURCE_ROOT
           $python = Join-Path $env:pythonLocation 'python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Pinned Python executable not found.' }
           & .\launcher\build.ps1 -PythonPath $python -BuildOnly -NoPause
           if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
       - name: Install, verify, reinstall and uninstall
         shell: powershell
-        run: .\launcher\tools\test-setup.ps1
+        run: |
+          Set-Location -LiteralPath $env:SOURCE_ROOT
+          .\launcher\tools\test-setup.ps1
       - name: Show build report
         if: always()
         shell: powershell
         run: |
+          if ($env:SOURCE_ROOT) { Set-Location -LiteralPath $env:SOURCE_ROOT }
           if (Test-Path launcher/dist/BUILD_REPORT.txt) {
             Get-Content launcher/dist/BUILD_REPORT.txt
             Get-Content launcher/dist/SHA256SUMS.txt

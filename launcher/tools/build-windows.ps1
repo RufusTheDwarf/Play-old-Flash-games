@@ -6,6 +6,31 @@ function Write-BuildStep([string]$Name) {
     Write-Host "[$(Get-Date -Format HH:mm:ss)] $Name" -ForegroundColor Cyan
 }
 
+function New-ShortBuildDirectory {
+    $parents = @([IO.Path]::GetTempPath(), [Environment]::GetFolderPath('LocalApplicationData'))
+    foreach ($parent in $parents) {
+        $candidate = Join-Path $parent ('fa-' + [IO.Path]::GetRandomFileName())
+        if ($candidate.Length -gt 95) { continue }
+        try {
+            # Creation must be exclusive. Never adopt or clean an existing folder.
+            return (New-Item -ItemType Directory -Path $candidate -ErrorAction Stop).FullName
+        } catch { Write-Warning $_.Exception.Message }
+    }
+    throw 'Aucun dossier temporaire court et accessible. Extrayez le projet dans un dossier plus court.'
+}
+
+function Remove-ShortBuildDirectory([string]$Directory) {
+    $item = Get-Item -LiteralPath $Directory -Force
+    $parents = @([IO.Path]::GetTempPath(), [Environment]::GetFolderPath('LocalApplicationData')) |
+        ForEach-Object { (Get-Item -LiteralPath $_).FullName.TrimEnd('\') }
+    if (-not $item.PSIsContainer -or $item.FullName -ne $Directory -or
+        $item.Parent.FullName.TrimEnd('\') -notin $parents -or $item.Name -notmatch '^fa-[a-z0-9]{8}\.[a-z0-9]{3}$' -or
+        ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Unexpected temporary build directory.'
+    }
+    Remove-Item -LiteralPath $item.FullName -Recurse -Force
+}
+
 function Invoke-BuildCommand {
     param(
         [Parameter(Mandatory)][string]$File,
@@ -173,9 +198,18 @@ function Get-BuildCompiler([string]$ExplicitPath) {
 function Test-AppPackage {
     param([string]$Directory, [string]$Label)
     foreach ($relative in @('FlashArchive.exe', '_internal\python314.dll', '_internal\base_library.zip',
-                            '_internal\PySide6\plugins\platforms\qwindows.dll', 'runtime\ruffle.exe', 'runtime\engine.json')) {
+                            '_internal\PySide6\plugins\platforms\qwindows.dll', '_internal\flasharchive\assets\games.schema.json',
+                            'runtime\ruffle.exe', 'runtime\engine.json', 'runtime\LICENSE.md', 'runtime\README.md',
+                            'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'licenses\Python-LICENSE.txt', 'licenses\LGPL-3.0.txt')) {
         $file = Join-Path $Directory $relative
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Fichier absent du paquet $Label : $file" }
+    }
+    $longest = Get-ChildItem -LiteralPath $Directory -Recurse -File |
+        Sort-Object { $_.FullName.Length } -Descending | Select-Object -First 1
+    $suffixLength = $longest.FullName.Length - $Directory.Length
+    Write-Host "Longest package path: $($longest.FullName.Length) UTF-16 units (suffix $suffixLength)"
+    if ($suffixLength -gt 87 -or $longest.FullName.Length -gt 259) {
+        throw "Windows package path budget exceeded: $($longest.FullName)"
     }
     $exe = Join-Path $Directory 'FlashArchive.exe'
     $result = Join-Path $logDir "verification-$Label-$runId.json"

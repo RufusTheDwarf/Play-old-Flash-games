@@ -49,13 +49,34 @@ $exe = Install-BuiltApp -Setup $setup -AppDir $appDir -Version $version
 if ($exe -ne (Join-Path $destination 'FlashArchive.exe')) { throw 'Unexpected installation path.' }
 
 # A repair/reinstall must leave user-owned data outside the installation intact.
-$save = Join-Path $profile 'saves\ci-fixture.sol'
+$save = Join-Path $profile 'saves\v2\g-ci-fixture\so\localhost\FlashArchive\games\_\game.swf\progress.sol'
 New-Item -ItemType Directory -Path (Split-Path -Parent $save) -Force | Out-Null
 [IO.File]::WriteAllBytes($save, [byte[]](1,2,3,4))
 $saveHash = (Get-FileHash -LiteralPath $save).Hash
+$original = Join-Path $profile 'saves\games\ci-fixture\shared-objects\localhost\FlashArchive\games\ci-fixture\game.swf\progress.sol'
+New-Item -ItemType Directory -Path (Split-Path -Parent $original) -Force | Out-Null
+Copy-Item -LiteralPath $save -Destination $original
+
+function Test-RetainedData {
+    foreach ($path in @($save, $original)) {
+        if ((Get-FileHash -LiteralPath $path).Hash -ne $saveHash) { throw "Save changed: $path" }
+    }
+}
+
+function Test-InstalledPayload {
+    foreach ($file in Get-ChildItem -LiteralPath $appDir -Recurse -File) {
+        $relative = $file.FullName.Substring($appDir.Length + 1)
+        $installed = Join-Path $destination $relative
+        if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $installed).Hash) {
+            throw "Installed file mismatch: $relative"
+        }
+    }
+}
+Test-InstalledPayload
 $runId = 'ci-reinstall'
 $exe = Install-BuiltApp -Setup $setup -AppDir $appDir -Version $version
-if ((Get-FileHash -LiteralPath $save).Hash -ne $saveHash) { throw 'Reinstall changed saved data.' }
+Test-InstalledPayload
+Test-RetainedData
 
 $uninstallers = @(Get-ChildItem -LiteralPath $destination -Filter 'unins*.exe' -File)
 if ($uninstallers.Count -ne 1) { throw 'Expected exactly one Inno Setup uninstaller.' }
@@ -67,5 +88,5 @@ for ($i = 0; $i -lt 30 -and ((Test-Path -LiteralPath $exe) -or (Test-Path -Liter
     Start-Sleep -Milliseconds 500
 }
 if ((Test-Path -LiteralPath $exe) -or (Test-Path -LiteralPath $key)) { throw 'Uninstall incomplete.' }
-if ((Get-FileHash -LiteralPath $save).Hash -ne $saveHash) { throw 'Uninstall changed saved data.' }
+Test-RetainedData
 Write-Host 'Setup acceptance passed: checksums, install, native Qt store probe, reinstall, uninstall and save retention.'
