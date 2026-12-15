@@ -153,21 +153,18 @@ def shared_entries(movie):
             yield key.parent / relative, path
 
 
-def legacy_entries(game_id, movie):
+def legacy_entries(game_id, movie, aliases=()):
     root = extended(core.DATA / 'saves' / 'games' / game_id)
     source = previous_data(root, root / 'shared-objects')
     for relative, path in files(source):
         yield rebase(relative, game_id), path
-    # The old marker could represent a deliberate reset. Never resurrect shared
-    # data if it exists, even if its JSON was damaged.
-    if inspect_path(root / 'legacy-migrated.json') is None:
-        yield from shared_entries(movie)
-
-
-def migration_entries(game_id, movie, aliases):
+    # An initialized v1 store already considered aliases. A stale alias must
+    # neither conflict with later progress nor undo a deliberate reset.
+    if inspect_path(root / 'legacy-migrated.json') is not None:
+        return
     if movie.parent.name in aliases and movie.parent.name != game_id:
         movie = core.game_path(game_id)
-    yield from legacy_entries(game_id, movie)
+    yield from shared_entries(movie)
     for alias in sorted(set(aliases) - {game_id}):
         recover(alias)
         if present(directory(alias)):
@@ -202,7 +199,7 @@ def prepare(game_id, movie, *, aliases=()):
     """Publish a complete tree once. The directory itself is the commit marker."""
     recover(game_id)
     dest = directory(game_id)
-    check_length(dest / key_path(MOVIE_URL), directory=True)
+    check_length(dest / key_path(MOVIE_URL) / 'progress.sol')
     if present(dest):
         files(dest)  # check descendants before handing them to the player
         return dest
@@ -214,7 +211,7 @@ def prepare(game_id, movie, *, aliases=()):
             stage.mkdir()
             seen = {}
             total = 0
-            for relative, path in migration_entries(game_id, movie, aliases):
+            for relative, path in legacy_entries(game_id, movie, aliases):
                 key = relative.as_posix().casefold()
                 if key in seen:
                     previous = seen[key]

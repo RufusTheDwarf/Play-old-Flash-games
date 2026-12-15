@@ -223,9 +223,20 @@ class SaveTests(unittest.TestCase):
         old.mkdir(parents=True)
         (old.parent / 'legacy-migrated.json').write_text('{')
         ancient = self.write(self.root / 'saves', saves.key_path(self.movie.resolve().as_uri()) / 'x.sol')
-        self.assertEqual(saves.files(saves.prepare('test-game', self.movie)), [])
+        alias = self.write(saves.prepare('old-import', core.game_path('old-import')), self.key('old-import'))
+        self.assertEqual(saves.files(saves.prepare('test-game', self.movie, aliases=('old-import',))), [])
+        self.assertTrue(alias.is_file())
         self.assertTrue(ancient.is_file())
         self.assertEqual((old.parent / 'legacy-migrated.json').read_text(), '{')
+
+    def test_initialized_legacy_store_has_priority_over_a_stale_alias(self):
+        old = self.old_store('test-game')
+        original = self.write(old, self.old_key('test-game'), b'current')
+        (old.parent / 'legacy-migrated.json').write_text('{"format": 1}')
+        alias = self.write(self.old_store('other'), self.old_key('other'), b'older')
+        active = saves.prepare('test-game', self.movie, aliases=('other',))
+        self.assertEqual((active / self.key()).read_bytes(), original.read_bytes())
+        self.assertEqual(alias.read_bytes(), b'older')
 
     def test_interrupted_migration_retries_without_partial_data(self):
         old = self.old_store('test-game')
