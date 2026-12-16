@@ -1,7 +1,130 @@
 {
   "personal_version": 1,
-  "count": 217,
+  "count": 312,
   "games": [
+    {
+      "id": "angry-bird-counterattack",
+      "title": "Angry Bird Counterattack",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-bird-counterattack.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-bird-counterattack.swf",
+      "file": "games/angry-bird-counterattack/angry-bird-counterattack.swf",
+      "sha256": "f1e14e1d5b72c1e2452f1843e6bf872fd63cfae0cec0e428a9caaf11be841fa6",
+      "content_sha256": "9bcb29b62deef1dd2918c74b9c1748b80846b0f8a46f9268c0e6650b53140e07",
+      "size_bytes": 521297,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 40.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//www.4463.com/rmb/loading/ad1.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 36,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.4463.com/rmb/loading/ad1.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-2-cannon",
+      "title": "Angry Birds 2 Cannon",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_2_cannon.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_2_cannon.swf",
+      "file": "games/angry-birds-2-cannon/angry_birds_2_cannon.swf",
+      "sha256": "34701e72d40588c3d2c383ea70b836313df36f5d2249c80f13cd4cf9347299cd",
+      "content_sha256": "6402da287b2ea187c519e71ce5ba9bf1848f7750b1702fcd678ac72dbc52b82f",
+      "size_bytes": 5446259,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.dofreegames.com, www.freegameswow.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-arms-bird",
+      "title": "Angry Birds Arms Bird",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-arms-bird.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-arms-bird.swf",
+      "file": "games/angry-birds-arms-bird/angry-birds-arms-bird.swf",
+      "sha256": "2aa01f811b756fe9f0992f6c15c2efc2c45eb926c9542a653fe6030f8729bc6e",
+      "content_sha256": "33f929cffa2f658267a6a314d6e682f1114248174deda6895ef28a97f1a7f307",
+      "size_bytes": 2308773,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 30.0,
+        "width": 550.0,
+        "height": 500.0
+      },
+      "compression": "CWS",
+      "frames": 24,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
     {
       "id": "angry-birds-bad-pigs",
       "title": "Angry Birds Bad Pigs",
@@ -42,6 +165,915 @@
       "category": "Arcade",
       "flashpoint_id": "616039fa-1fd0-433a-964e-8e0e855ae098",
       "description": "Pigs flew to the evil birds to attack them first, but they were not even aware that their lack of birds to build a huge slingshot and start firing at seeing pigs. With the help of a computer mouse adjusts the angle and power of the shot slingshot."
+    },
+    {
+      "id": "angry-birds-bike-revenge",
+      "title": "Angry Birds Bike Revenge",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-bike-revenge.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-bike-revenge.swf",
+      "file": "games/angry-birds-bike-revenge/angry-birds-bike-revenge.swf",
+      "sha256": "9b54221caed92f3cfb83e1a0eba2348971a2b5f678904bfb56e27873f0a018ce",
+      "content_sha256": "6967275d7e2d90898946d78b4e1c8142bdd69428aa343ac8f53d5250647170ff",
+      "size_bytes": 2683671,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 60.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 13,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-bomb",
+      "title": "Angry Birds Bomb",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Angry Birds Bomb.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Angry Birds Bomb.swf",
+      "file": "games/angry-birds-bomb/Angry Birds Bomb.swf",
+      "sha256": "bf7ca8e466d9a8c01c10800800c65afe305a71b0427171567d31edb36f098d68",
+      "content_sha256": "66e24c3df5e00c17e1345b21d1070216127ad43bcb0608b016549180ce032d6c",
+      "size_bytes": 904662,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 780.0,
+        "height": 650.0,
+        "external_resources": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.dofreegames.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-bomb-2",
+      "title": "Angry Birds Bomb 2",
+      "creator": "Sindygame.com",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "title and embedded domain",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_bomb_2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_bomb_2.swf",
+      "file": "games/angry-birds-bomb-2/angry_birds_bomb_2.swf",
+      "sha256": "f98e851fa4aa865755e971ac3036f00f14966ee0914b7b92f6d93fb218122cc1",
+      "content_sha256": "348a00816c32243bbe5d8b3dc3c4438c643cc8b87e38254a03f71c7b9b34e9a1",
+      "size_bytes": 888388,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 780.0,
+        "height": 650.0
+      },
+      "compression": "CWS",
+      "frames": 49,
+      "evidence": [
+        "Flashpoint game 98f9a7aa-a6d3-45dd-98d4-bad0fe22405e",
+        "sindygame.com"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "category": "Puzzle",
+      "flashpoint_id": "98f9a7aa-a6d3-45dd-98d4-bad0fe22405e"
+    },
+    {
+      "id": "angry-birds-cannon",
+      "title": "Angry Birds Cannon",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-cannon.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-cannon.swf",
+      "file": "games/angry-birds-cannon/angry-birds-cannon.swf",
+      "sha256": "13114fbb9b20d53c84892620c6892248c8dc518b88a0b5a189d21217a18f0207",
+      "content_sha256": "07ce14f3b17d49818a3fe67453d8da3572ccc9aad24da951b7e91f959720175b",
+      "size_bytes": 2637782,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.dofreegames.com, www.freegameswow.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-cannon-collection",
+      "title": "Angry Birds Cannon Collection",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry birds cannon collection.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry birds cannon collection.swf",
+      "file": "games/angry-birds-cannon-collection/angry birds cannon collection.swf",
+      "sha256": "7e4c4eba2ac2743e66bc5056a296417d3e4496aafd9648c835b7a3f110460ab5",
+      "content_sha256": "05d56ea8f5d14d9600bb5d787a291cab34b062da2aa830a07de0d7aeb1dfe286",
+      "size_bytes": 3754605,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving cdn.comment.4399pk.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-canon-3",
+      "title": "Angry Birds Canon 3",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_canon_3.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_canon_3.swf",
+      "file": "games/angry-birds-canon-3/angry_birds_canon_3.swf",
+      "sha256": "5ee8421b0b77afde370b9c83064a6aafe36511c801e99631c009ad22aaf909b3",
+      "content_sha256": "d573406a5a580d9e3bc3115fae2226f98f562350a69071468d96f4b509720a32",
+      "size_bytes": 4935892,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.dofreegames.com, www.freegameswow.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-connect",
+      "title": "Angry Birds Connect",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-connect.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-connect.swf",
+      "file": "games/angry-birds-connect/angry-birds-connect.swf",
+      "sha256": "28a56459ea9a6eb6cb6c55c54e15dda3f40239ae8d4cc9f2003bf7f48f2c9c39",
+      "content_sha256": "333b443902926d660c81f5ad8012d0c6750e42eb955633b5a7d4c685b6e00c40",
+      "size_bytes": 549951,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 12.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "FWS",
+      "frames": 5,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-crazy-racing-s",
+      "title": "Angry Birds Crazy Racing S",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-crazy-racing-s.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-crazy-racing-s.swf",
+      "file": "games/angry-birds-crazy-racing-s/angry-birds-crazy-racing-s.swf",
+      "sha256": "efeeca36cdb71da73c7ecd4e871f6d079853af2cb068bfe388269d49aa99763b",
+      "content_sha256": "00090b4aaa0f1717fe6f50ab1c278cbb80acabc1acb04c3b678e74f04f93a9bb",
+      "size_bytes": 5112243,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.crazydream.net/more-game-1.swf",
+          "//www.crazydream.net/state-6.swf",
+          "//www.google-analytics.com/__utm.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.crazydream.net/more-game-1.swf",
+          "//www.crazydream.net/state-6.swf",
+          "//www.google-analytics.com/__utm.gif"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-dentist",
+      "title": "Angry Birds Dentist",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_dentist.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_dentist.swf",
+      "file": "games/angry-birds-dentist/angry_birds_dentist.swf",
+      "sha256": "392a989a7b3da0fa246f894c7c45ed54578ceb051c5b565ea5a7f975a98f51f6",
+      "content_sha256": "69577a98706fc952465738c6334a6921d402a4c82086d5322a30ee54250ab2e0",
+      "size_bytes": 3003624,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 24.0,
+        "width": 800.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 6,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-differences",
+      "title": "Angry Birds Differences",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_differences.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_differences.swf",
+      "file": "games/angry-birds-differences/angry_birds_differences.swf",
+      "sha256": "a3028113d8eb2bdf830ffa3b9e71c785d2d123e76ab0160a4263033499be99cf",
+      "content_sha256": "bb70389cdbddc948a03891af657339240ae89bc4776eab9472a8a9a10798e310",
+      "size_bytes": 1587690,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 25.0,
+        "width": 700.0,
+        "height": 500.0
+      },
+      "compression": "CWS",
+      "frames": 629,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-glace",
+      "title": "Angry Birds Glace",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_glace.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_glace.swf",
+      "file": "games/angry-birds-glace/angry_birds_glace.swf",
+      "sha256": "262d82c79c0b2d6a8c13fa68b337d2abe7c1ae9bb0bae0baba28e7c3e7f5ec99",
+      "content_sha256": "d86d67576fc854e54038458525cb4c8c5acfb83506799ea640290e99dbd209ed",
+      "size_bytes": 1011763,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 40.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 484,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-go-crazy",
+      "title": "Angry Birds Go Crazy",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-go-crazy.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-go-crazy.swf",
+      "file": "games/angry-birds-go-crazy/angry-birds-go-crazy.swf",
+      "sha256": "625177930242de4a3c836545c2e2a36a4f844175fa37843497c87a3f139b4550",
+      "content_sha256": "2b08703896d6ee850c63705c9b6f9af762d3b34933135a0dd2207ccbde6562a6",
+      "size_bytes": 1827888,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 35.0,
+        "width": 640.0,
+        "height": 420.0,
+        "external_resources": [
+          "/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 12,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-halloween-adventure",
+      "title": "Angry Birds Halloween Adventure",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-halloween-adventure.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-halloween-adventure.swf",
+      "file": "games/angry-birds-halloween-adventure/angry-birds-halloween-adventure.swf",
+      "sha256": "87b867a9f10dd9827ce59a8ad5c00fca4102bf564a88c926da678c8b77850aeb",
+      "content_sha256": "e4ea37dbda9f3f0b44f86500fcdd07e1da0fed1bc45d871b02a6f11c4075858d",
+      "size_bytes": 9739345,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 40.0,
+        "width": 550.0,
+        "height": 380.0,
+        "external_resources": [
+          "//server.cpmstar.com/adviewas2.swf",
+          "icon.png",
+          "logos.png"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 80,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//server.cpmstar.com/adviewas2.swf",
+          "icon.png",
+          "logos.png"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-halloween-hd",
+      "title": "Angry Birds Halloween Hd",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-halloween-hd.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-halloween-hd.swf",
+      "file": "games/angry-birds-halloween-hd/angry-birds-halloween-hd.swf",
+      "sha256": "59fe58f721dc78956be930170c424fe54edb822be43af18545ba5637ba076ec4",
+      "content_sha256": "33922e617c61b398175986979cf1eacb60b7f80718d0458a63dc8481a1ae101b",
+      "size_bytes": 4873937,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 900.0,
+        "height": 506.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-hd-3-0",
+      "title": "Angry Birds Hd 3.0",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry birds hd 3.0.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry birds hd 3.0.swf",
+      "file": "games/angry-birds-hd-3-0/angry birds hd 3.0.swf",
+      "sha256": "1fb6f350efff203c50d9e0b3143129ffa6a286ca29a61d27fefbeccb649f429f",
+      "content_sha256": "d8cac2024f2f1596033e0d52fc09d04f07ef80e39303f9837174905b510f9aa1",
+      "size_bytes": 5611231,
+      "technical": {
+        "swf_version": 19,
+        "frame_rate": 32.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "/source/angrybirds.swf",
+          "/source/sound.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 4,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/source/angrybirds.swf",
+          "/source/sound.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-hockey",
+      "title": "Angry Birds Hockey",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-hockey.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-hockey.swf",
+      "file": "games/angry-birds-hockey/angry-birds-hockey.swf",
+      "sha256": "105aa196f07a836135501be3e2d6032ce14b64261fdc90aa7c598fb8206b3d41",
+      "content_sha256": "bb0f3d50cd2774547958e1b1cdfaf41108368da03aba83604d3d09b93b73cde8",
+      "size_bytes": 3370443,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 600.0,
+        "external_resources": [
+          "//flash.acool.com/flash/loadgg.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//flash.acool.com/flash/loadgg.swf"
+        ],
+        "review": "Ruffle reported remote requests involving flash.acool.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-kick-piggies",
+      "title": "Angry Birds Kick Piggies",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry_birds_kick_piggies.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry_birds_kick_piggies.swf",
+      "file": "games/angry-birds-kick-piggies/angry_birds_kick_piggies.swf",
+      "sha256": "32185963b0e158a84d4034aedeb08a81d0e3ac5db74eb09fde2ace74f01220ed",
+      "content_sha256": "dee324708151ea3bad1a102bfa8b3fb59e1efe1695fb64640add3568e3d9da43",
+      "size_bytes": 2158688,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-matching",
+      "title": "Angry Birds Matching",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-matching.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-matching.swf",
+      "file": "games/angry-birds-matching/angry-birds-matching.swf",
+      "sha256": "4236fd76e1c80d49d2c1fa7a28f80dd0c7325377c9b52dc758ed37d35542e053",
+      "content_sha256": "4b77c56f904e406abb686070e92927011f190db1af7acd242927d55a52808403",
+      "size_bytes": 1141085,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 12.0,
+        "width": 550.0,
+        "height": 450.0
+      },
+      "compression": "CWS",
+      "frames": 34,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-online",
+      "title": "Angry Birds Online",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-online.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-online.swf",
+      "file": "games/angry-birds-online/angry-birds-online.swf",
+      "sha256": "e9ee2d539fe749ddd5be31a993593d23730d78386d1536b633b4b007c77c3719",
+      "content_sha256": "3baef43c771a9667896838e15ddbbe851c376bd6493f8421210bfcf1035622dc",
+      "size_bytes": 3818745,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 540.0
+      },
+      "compression": "CWS",
+      "frames": 1,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-online-3",
+      "title": "Angry Birds Online 3",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-online_3.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-online_3.swf",
+      "file": "games/angry-birds-online-3/angry-birds-online_3.swf",
+      "sha256": "b18ad810f7717a300e1f825c453f4381c407f180e93ba2f8810e0d5331ad5b32",
+      "content_sha256": "20b35b25536bc24e0405456a076441f027a08c5d6a50ec4e6018c94c34ac075e",
+      "size_bytes": 9205361,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 32.0,
+        "width": 960.0,
+        "height": 540.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v3.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v3.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif"
+        ],
+        "review": "Ruffle reported remote requests involving cdn.comment.4399pk.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-birds-piggies-escape-6898",
+      "title": "Angry Birds Piggies Escape 6898",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-piggies-escape-6898.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-piggies-escape-6898.swf",
+      "file": "games/angry-birds-piggies-escape-6898/angry-birds-piggies-escape-6898.swf",
+      "sha256": "9b6e28230e4b8196e7d1fc337dd3185970bdbcab3736fb5a6503f608a4d7af09",
+      "content_sha256": "cfaa9e065021ce28ba472587f3182039740469566fdcc52c4d8e5f3ef85e713c",
+      "size_bytes": 1957481,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 25.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 30,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-pigs-out",
+      "title": "Angry Birds Pigs Out",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-pigs-out.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-pigs-out.swf",
+      "file": "games/angry-birds-pigs-out/angry-birds-pigs-out.swf",
+      "sha256": "d0c07c7a58dea4e9c3343f29c1eadaddcd19cf769da83e4bdadfb8cc87eb1fea",
+      "content_sha256": "eee94e9a97a0c7b1bdc8d6cb4fad9b4cc3629dcac2b096ce0065c79cd619bec0",
+      "size_bytes": 1686670,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.dofreegames.com/cpm/appshelllogical.swf",
+          "//www.freegameswow.com/cpm/appshelllogical.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.dofreegames.com, www.freegameswow.com. Their effect on gameplay is unverified."
+      }
     },
     {
       "id": "angry-birds-punisher",
@@ -93,6 +1125,135 @@
       "flashpoint_id": "aad0c29b-8a61-46fd-8b20-aa9a25d01ee5"
     },
     {
+      "id": "angry-birds-rio",
+      "title": "Angry Birds Rio",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "title and embedded domain",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Angry-Birds-Rio.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Angry-Birds-Rio.swf",
+      "file": "games/angry-birds-rio/Angry-Birds-Rio.swf",
+      "sha256": "b880664829a43602d310abfa89c9d70880d01cd490b493d63b6451f904ed9aac",
+      "content_sha256": "dfd57a307eb965e26db559ae5233795cf8b9cbc1d8c6c8c57a6d7f824c5beebb",
+      "size_bytes": 2458505,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "Flashpoint game 650094b3-f620-468c-81d3-bda231f230e1",
+        "angrybirds.com",
+        "Flashpoint describes this movie as a clone. Original franchise credits do not establish authorship of the adaptation."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "year": 2011,
+      "category": "Arcade",
+      "flashpoint_id": "650094b3-f620-468c-81d3-bda231f230e1",
+      "description": "A Flash adaptation of the Rio edition. The developer of this particular copy is unconfirmed."
+    },
+    {
+      "id": "angry-birds-rush-rush-rush-s",
+      "title": "Angry Birds Rush Rush Rush S",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-rush-rush-rush-s.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-rush-rush-rush-s.swf",
+      "file": "games/angry-birds-rush-rush-rush-s/angry-birds-rush-rush-rush-s.swf",
+      "sha256": "b46e5fad1130cb8ee6ec6fbc3b0c55c542486d994ef00814881bc44512e5d2ed",
+      "content_sha256": "e3e021b258e439d60a74bb4f733a9d6b22565a0ae8c7f720a9b6f6138256fa1d",
+      "size_bytes": 4773272,
+      "technical": {
+        "swf_version": 13,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "/-/open3366/component/openservice_as3_v3.swf",
+          "//core.mochibot.com/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/-/open3366/component/openservice_as3_v3.swf",
+          "//core.mochibot.com/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-shot",
+      "title": "Angry Birds Shot",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-shot.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-shot.swf",
+      "file": "games/angry-birds-shot/angry-birds-shot.swf",
+      "sha256": "8b840f5559bb0c7f87a8b7149df7f3902291a54248e122aca134fd8fa4d1c3c4",
+      "content_sha256": "5a96a0bcb6571f64d60b1e8de1a4e025f7315a9010371b64039d3dca2ccb8a55",
+      "size_bytes": 951275,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 40.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//www.4463.com/rmb/loading/ad1.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.4463.com/rmb/loading/ad1.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
       "id": "angry-birds-slingshot-fun-2",
       "title": "Angry Birds Slingshot Fun 2",
       "creator": "A to Z Online Games",
@@ -132,6 +1293,43 @@
       "category": "Arcade",
       "flashpoint_id": "aefa2c0e-8ddf-430a-840d-2f7e7bbb4100",
       "description": "Angry Birds Slingshot Fun is back! New graphics, new gameplay new 24 levels! This time you must jump through all the Red Color rings and pass all the levels. Sling Angry Bird just right so that he goes through all the hoops without touching the Red Color rings. Play Angry Bird Slingshot Fun 2. Have fun……!"
+    },
+    {
+      "id": "angry-birds-space",
+      "title": "Angry Birds Space",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-space.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-space.swf",
+      "file": "games/angry-birds-space/angry-birds-space.swf",
+      "sha256": "c0b5c69fc078bbc243e988964522d15c5890b527086e7ee30eb45494a5f39ae9",
+      "content_sha256": "27e44dd60505ed9ddfd198f977acb9c48e4620c9737c1a502dda54d629e3e441",
+      "size_bytes": 2077141,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 400.0
+      },
+      "compression": "CWS",
+      "frames": 15,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
     },
     {
       "id": "angry-birds-stella",
@@ -174,6 +1372,359 @@
       "series": "Angry Birds",
       "flashpoint_id": "65f3ce32-7915-48b9-a015-a8b1a9c33318",
       "description": "Playful birds are back in this episode of Angry Birds named Stella. Angrier than ever, the volatiles want to get back their delicious fruit that pigs have stolen. Launch the birds with a slingshot on the designated target, stretch the elastic then release suddenly to see sparrows flying. Aim with accuracy, protecting Golden Island from the evil princess and her pink pig army will not be an easy task!"
+    },
+    {
+      "id": "angry-birds-take-a-shower",
+      "title": "Angry Birds Take A Shower",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry birds take a shower.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry birds take a shower.swf",
+      "file": "games/angry-birds-take-a-shower/angry birds take a shower.swf",
+      "sha256": "f0de062f4ff083c723df86dca320d70a6c107fd37a9479000d2ee74ddcc49bc8",
+      "content_sha256": "b39c7c0b2297e275fcebb0184b228a6e74cd34ad0219367fda4181e4ea934ef6",
+      "size_bytes": 1217187,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 24.0,
+        "width": 700.0,
+        "height": 500.0
+      },
+      "compression": "FWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-birds-vs-zombies",
+      "title": "Angry Birds Vs Zombies",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-birds-vs-zombies.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-birds-vs-zombies.swf",
+      "file": "games/angry-birds-vs-zombies/angry-birds-vs-zombies.swf",
+      "sha256": "cfdb3c300d129b56d366e74911baf190768a6b145cd10b6f84275b0c3aeb4499",
+      "content_sha256": "8f75a803520f799bd5473af17ab1fd2b5ac0a622eed002140db8de03a46d85eb",
+      "size_bytes": 7458580,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving cdn.comment.4399pk.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "angry-duck-cannon-4",
+      "title": "Angry Duck Cannon 4",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Angry Duck Cannon 4.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Angry Duck Cannon 4.swf",
+      "file": "games/angry-duck-cannon-4/Angry Duck Cannon 4.swf",
+      "sha256": "144d824c0c898129d370eba04e972d9a86d79383ae4a4274e68f3335ee324ea8",
+      "content_sha256": "608050daa596b926f1685c43b05b2c5e0a9d56aa5b93c0435999834e2c546a5a",
+      "size_bytes": 4119779,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-duck-space",
+      "title": "Angry Duck Space",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-duck-space.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-duck-space.swf",
+      "file": "games/angry-duck-space/angry-duck-space.swf",
+      "sha256": "85aa9645d18a850ce62e8de392955bc17ccba6c1553fb848cedc27ee364a1dc7",
+      "content_sha256": "ef8be550c4f801bb111db7e7a2ed35dee4217c775192061c5fc2855df041074e",
+      "size_bytes": 4468570,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angry-pigs-2",
+      "title": "Angry Pigs 2",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angry-pigs-2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angry-pigs-2.swf",
+      "file": "games/angry-pigs-2/angry-pigs-2.swf",
+      "sha256": "99db351bd4db529d44f04a3d7131d0930545f38dca15414c10f3ace5f4cb5ba0",
+      "content_sha256": "c82c86ca8001fbccd49d69c66d8678a650ea3c4fc7038e298664d63d5329f670",
+      "size_bytes": 575482,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 32.0,
+        "width": 800.0,
+        "height": 500.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angrybirds-drink-water",
+      "title": "Angrybirds Drink Water",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angrybirds_drink_water.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angrybirds_drink_water.swf",
+      "file": "games/angrybirds-drink-water/angrybirds_drink_water.swf",
+      "sha256": "7c33cc526845930488a168b9dd5c2850a26ab4c0b493073644899dc4b923f80e",
+      "content_sha256": "4ebbd21d71b6e8b5b7485a32468e9463dc91d341534b0cf7ded9f279dd2234de",
+      "size_bytes": 3283361,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 40.0,
+        "width": 550.0,
+        "height": 400.0
+      },
+      "compression": "FWS",
+      "frames": 27,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angrybirds-huge",
+      "title": "Angrybirds Huge",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angrybirds-huge.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angrybirds-huge.swf",
+      "file": "games/angrybirds-huge/angrybirds-huge.swf",
+      "sha256": "921448ae6dbdf45972613d87cc2409012120fa6b214d457a8d3e6903c3137f2b",
+      "content_sha256": "c06176f1c86c621c6464cb299d91bd12e2f1cae79dc8e7f76562152d66d75f6e",
+      "size_bytes": 8226549,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 32.0,
+        "width": 960.0,
+        "height": 540.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angrybirdsonline",
+      "title": "Angrybirdsonline",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/AngryBirdsOnline.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "AngryBirdsOnline.swf",
+      "file": "games/angrybirdsonline/AngryBirdsOnline.swf",
+      "sha256": "b8768c56909cabce82cb2db1e8c4ab1abe6e50df1da2da36a6b1a693086ae530",
+      "content_sha256": "3bc93fa4c4bf195ecb991ecc10e1627293e947f7fbc22fbd835108e488989ef7",
+      "size_bytes": 5618888,
+      "technical": {
+        "swf_version": 19,
+        "frame_rate": 32.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "/source/angrybirds.swf",
+          "/source/sound.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 4,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/source/angrybirds.swf",
+          "/source/sound.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "angrybirdsspace-do-100",
+      "title": "Angrybirdsspace Do 100",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/angryBirdsSpace_do-100.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "angryBirdsSpace_do-100.swf",
+      "file": "games/angrybirdsspace-do-100/angryBirdsSpace_do-100.swf",
+      "sha256": "c23fc4a895bb1dbeb77e335b67591fbef0d5e78381969b944dfb86a981a39d23",
+      "content_sha256": "34daee5de233bade6aa580919d33231632485fa98173466608ab361ae3d4bce9",
+      "size_bytes": 11042206,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 540.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
     },
     {
       "id": "angrybirdsspacebike",
@@ -593,6 +2144,534 @@
       }
     },
     {
+      "id": "bad-pig-defense",
+      "title": "Bad Pig Defense",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad-pig-defense.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad-pig-defense.swf",
+      "file": "games/bad-pig-defense/bad-pig-defense.swf",
+      "sha256": "c5abb90ebe41f0d334b435f97ca189c090dbdf5131ba4238737ee27d1ae25418",
+      "content_sha256": "0b7956a67ad117cd9663a94629a866621e9c6b9379157a64183c24e3343a59a1",
+      "size_bytes": 3122579,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 750.0,
+        "height": 550.0,
+        "external_resources": [
+          "//www.acool.com/flash/loadgg.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.acool.com/flash/loadgg.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www.acool.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "bad-pig-perfect-couple",
+      "title": "Bad Pig Perfect Couple",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad_pig_perfect_couple.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad_pig_perfect_couple.swf",
+      "file": "games/bad-pig-perfect-couple/bad_pig_perfect_couple.swf",
+      "sha256": "13d0dd086782757020d5014f269c84c6acdaec908d6bb0491f8618ba3f851f81",
+      "content_sha256": "d0fc1242fcf21347bef6e51e902d57ca221720a2a436881661b22c2dad8d12b3",
+      "size_bytes": 3479204,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//core.mochibot.com/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//core.mochibot.com/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "bad-piggies",
+      "title": "Bad Piggies",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Bad Piggies.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Bad Piggies.swf",
+      "file": "games/bad-piggies/Bad Piggies.swf",
+      "sha256": "d7268c416b1c06f2f87cbf660cb1a378c20b6f6c3699dc84ee389ff7c738e1f5",
+      "content_sha256": "481a0c092bb44c6f08342337b601feaf196a4a83dbc676227913f958ae21f106",
+      "size_bytes": 2397989,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "bad-piggies-3",
+      "title": "Bad Piggies 3",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Bad-Piggies-3.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Bad-Piggies-3.swf",
+      "file": "games/bad-piggies-3/Bad-Piggies-3.swf",
+      "sha256": "be1760d7aabc1539286539debb81480ca42c97448bc470667ba899ea7c069738",
+      "content_sha256": "c8e86890ec883cc4fb5a2603f90585ae2fc12d15e74a0cfbde085e62018c8d61",
+      "size_bytes": 3093981,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving stat.api.4399.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "bad-piggies-3-4",
+      "title": "Bad Piggies 3.4",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Bad Piggies 3.4.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Bad Piggies 3.4.swf",
+      "file": "games/bad-piggies-3-4/Bad Piggies 3.4.swf",
+      "sha256": "03e1d7036dfabeb3925d6d41eba77dc7c421696379d45adfa5279caa4cbb9b59",
+      "content_sha256": "1a30cbb66bfbad12eef01912be36792d1d66efd9ff96533767aa809d062b1b7c",
+      "size_bytes": 4672536,
+      "technical": {
+        "swf_version": 17,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v5.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v5.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving stat.api.4399.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "bad-piggies-air-strike",
+      "title": "Bad Piggies Air Strike",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad_piggies_air_strike.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad_piggies_air_strike.swf",
+      "file": "games/bad-piggies-air-strike/bad_piggies_air_strike.swf",
+      "sha256": "1f90e74c73cf07153765d112d5a790d7f2ef2cb62cb01b0467c9ddf66c781ef5",
+      "content_sha256": "ad99f4dda17658dd0ff432a5310def05254fa9979b2797aeb2606d772db4cea8",
+      "size_bytes": 3341254,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 30.0,
+        "width": 600.0,
+        "height": 400.0,
+        "external_resources": [
+          "//link.mochiads.com/linkping.swf",
+          "//server.cpmstar.com/adviewas2.swf",
+          "mochilc.swf",
+          "services.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 184,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//link.mochiads.com/linkping.swf",
+          "//server.cpmstar.com/adviewas2.swf",
+          "mochilc.swf",
+          "services.swf"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com, www.mochiads.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "bad-piggies-ground-hot-day",
+      "title": "Bad Piggies Ground Hot Day",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad-piggies-ground-hot-day.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad-piggies-ground-hot-day.swf",
+      "file": "games/bad-piggies-ground-hot-day/bad-piggies-ground-hot-day.swf",
+      "sha256": "08675f652486d9098fa261aee0b62c42651b531675d5998515a0f775d2d11332",
+      "content_sha256": "d3884b87079a65626eed945190faed7a31ae7048b0f7586de3240cd690d9f0c8",
+      "size_bytes": 6357815,
+      "technical": {
+        "swf_version": 19,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "//green1992.duapp.com/badpiggieshd.xml",
+          "logo.swf",
+          "swf/logo.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 1,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//green1992.duapp.com/badpiggieshd.xml",
+          "logo.swf",
+          "swf/logo.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "bad-piggies-kart-racing",
+      "title": "Bad Piggies Kart Racing",
+      "creator": "Veryclip.com",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "title and embedded domain",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad-piggies-kart-racing.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad-piggies-kart-racing.swf",
+      "file": "games/bad-piggies-kart-racing/bad-piggies-kart-racing.swf",
+      "sha256": "5accd064199a3ed96160b59cf8f8975f8101955a9f9ce00e973d077feeaf4ccb",
+      "content_sha256": "ee7b23848e8d7e1dc63d03abc824812076d136c6cfbe663048644896f29f12b0",
+      "size_bytes": 1210897,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 24.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//server.cpmstar.com/adviewas2.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 6,
+      "evidence": [
+        "Flashpoint game 31025489-3883-4c7c-a35c-7fd05155c53b",
+        "veryclip.com"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//server.cpmstar.com/adviewas2.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "category": "Racing",
+      "flashpoint_id": "31025489-3883-4c7c-a35c-7fd05155c53b",
+      "description": "Participate in the Kart Racing between the Bad Piggies and Angry Birds! Take their hands on control over the bad pig, to lead it to victory. Try to avoid collisions with your opponents and collect power-ups scattered around the track."
+    },
+    {
+      "id": "bad-piggies-online-2015",
+      "title": "Bad Piggies Online 2015",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad_piggies_online_2015.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad_piggies_online_2015.swf",
+      "file": "games/bad-piggies-online-2015/bad_piggies_online_2015.swf",
+      "sha256": "0fc16e973982670de181b94888a4f31de81628505bd62fdf610957a32758faf2",
+      "content_sha256": "979c37f7407793c7cae53e6ecb89443e2bcd84c4f4a0ce53b671144ef382be52",
+      "size_bytes": 5353051,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "01.mp3",
+          "02.mp3",
+          "03.mp3",
+          "04.mp3",
+          "05.mp3",
+          "06.mp3",
+          "07.mp3",
+          "08.mp3",
+          "09.mp3",
+          "10.mp3",
+          "11.mp3",
+          "12.mp3",
+          "13.mp3",
+          "14.mp3",
+          "b_3.json",
+          "black.json",
+          "boot.json",
+          "chapters.json",
+          "ground_bodydef.json",
+          "ground_fixturedef.json",
+          "lawn.json",
+          "other.json",
+          "platform.json",
+          "publish/background/b_1.json"
+        ]
+      },
+      "compression": "FWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "01.mp3",
+          "02.mp3",
+          "03.mp3",
+          "04.mp3",
+          "05.mp3",
+          "06.mp3",
+          "07.mp3",
+          "08.mp3",
+          "09.mp3",
+          "10.mp3",
+          "11.mp3",
+          "12.mp3",
+          "13.mp3",
+          "14.mp3",
+          "b_3.json",
+          "black.json",
+          "boot.json",
+          "chapters.json",
+          "ground_bodydef.json",
+          "ground_fixturedef.json",
+          "lawn.json",
+          "other.json",
+          "platform.json",
+          "publish/background/b_1.json",
+          "publish/background/b_2.json",
+          "publish/background/b_3.json",
+          "publish/body/base/balloon.json",
+          "publish/body/base/body_bodydef.json",
+          "publish/body/base/role_kingpig.json",
+          "publish/body/base/role_pig.json",
+          "publish/body/base/sandbag.json",
+          "publish/boot.json",
+          "publish/chapters.json",
+          "publish/ground/base/ground_bodydef.json",
+          "publish/ground/base/ground_fixturedef.json",
+          "publish/ground/black.json",
+          "publish/ground/lawn.json",
+          "publish/ground/other.json",
+          "publish/ground/shape.json",
+          "publish/layout/1/layout_1_1.json",
+          "publish/layout/1/layout_1_10.json",
+          "publish/layout/1/layout_1_11.json",
+          "publish/layout/1/layout_1_12.json",
+          "publish/layout/1/layout_1_13.json",
+          "publish/layout/1/layout_1_14.json",
+          "publish/layout/1/layout_1_15.json",
+          "publish/layout/1/layout_1_16.json",
+          "publish/layout/1/layout_1_17.json",
+          "publish/layout/1/layout_1_18.json",
+          "publish/layout/1/layout_1_19.json",
+          "publish/layout/1/layout_1_2.json",
+          "publish/layout/1/layout_1_20.json",
+          "publish/layout/1/layout_1_21.json",
+          "publish/layout/1/layout_1_22.json",
+          "publish/layout/1/layout_1_23.json",
+          "publish/layout/1/layout_1_24.json",
+          "publish/layout/1/layout_1_25.json",
+          "publish/layout/1/layout_1_26.json",
+          "publish/layout/1/layout_1_27.json",
+          "publish/layout/1/layout_1_28.json",
+          "publish/layout/1/layout_1_29.json",
+          "publish/layout/1/layout_1_3.json",
+          "publish/layout/1/layout_1_30.json",
+          "publish/layout/1/layout_1_31.json",
+          "publish/layout/1/layout_1_32.json",
+          "publish/layout/1/layout_1_33.json",
+          "publish/layout/1/layout_1_34.json",
+          "publish/layout/1/layout_1_35.json",
+          "publish/layout/1/layout_1_36.json",
+          "publish/layout/1/layout_1_4.json",
+          "publish/layout/1/layout_1_5.json",
+          "publish/layout/1/layout_1_6.json",
+          "publish/layout/1/layout_1_7.json",
+          "publish/layout/1/layout_1_8.json",
+          "publish/layout/1/layout_1_9.json",
+          "publish/layout/2/layout_2_1.json",
+          "publish/layout/2/layout_2_10.json",
+          "publish/layout/2/layout_2_11.json",
+          "publish/layout/2/layout_2_12.json",
+          "publish/layout/2/layout_2_13.json",
+          "publish/layout/2/layout_2_14.json",
+          "publish/layout/2/layout_2_15.json",
+          "publish/layout/2/layout_2_16.json",
+          "publish/layout/2/layout_2_17.json",
+          "publish/layout/2/layout_2_18.json",
+          "publish/layout/2/layout_2_19.json",
+          "publish/layout/2/layout_2_2.json",
+          "publish/layout/2/layout_2_20.json",
+          "publish/layout/2/layout_2_21.json",
+          "publish/layout/2/layout_2_22.json",
+          "publish/layout/2/layout_2_23.json",
+          "publish/layout/2/layout_2_24.json",
+          "publish/layout/2/layout_2_25.json",
+          "publish/layout/2/layout_2_26.json",
+          "publish/layout/2/layout_2_27.json",
+          "publish/layout/2/layout_2_28.json",
+          "publish/layout/2/layout_2_29.json",
+          "publish/layout/2/layout_2_3.json",
+          "publish/layout/2/layout_2_30.json"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
       "id": "bad-piggies-online-2018",
       "title": "Bad Piggies Online 2018",
       "creator": "GreenHD.net",
@@ -762,6 +2841,56 @@
       "description": "Build and test contraptions in a physics puzzle game."
     },
     {
+      "id": "bad-piggies-rocket-jet",
+      "title": "Bad Piggies Rocket Jet",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/bad_piggies_rocket_jet.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bad_piggies_rocket_jet.swf",
+      "file": "games/bad-piggies-rocket-jet/bad_piggies_rocket_jet.swf",
+      "sha256": "661ef3887e3db66332aedfc2437d6931460b5bc5adf9760d0f3de612a6cc0fef",
+      "content_sha256": "7fcddfa98c116667f2d35493e43630031eb4b2788e1e879efc26a3ef3d645261",
+      "size_bytes": 1456068,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 560.0,
+        "external_resources": [
+          "//link.mochiads.com/linkping.swf",
+          "//server.cpmstar.com/adviewas2.swf",
+          "gameconfig.xml",
+          "mochilc.swf",
+          "services.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 70,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//link.mochiads.com/linkping.swf",
+          "//server.cpmstar.com/adviewas2.swf",
+          "gameconfig.xml",
+          "mochilc.swf",
+          "services.swf"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com, www.mochiads.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
       "id": "bad-piggies-stop-stop-stop",
       "title": "Bad Piggies Stop Stop Stop",
       "creator": "Acool.com",
@@ -805,6 +2934,141 @@
       },
       "category": "Puzzle",
       "flashpoint_id": "ff8f851e-b242-442e-bd5a-61967d8e5278"
+    },
+    {
+      "id": "badpiggies-20",
+      "title": "Badpiggies 20",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/badpiggies-20.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "badpiggies-20.swf",
+      "file": "games/badpiggies-20/badpiggies-20.swf",
+      "sha256": "a141b4b9b1e68b4086699847e25d7b2b598a1c60ac0dbe7f254a7b6938f4414a",
+      "content_sha256": "6dc270e370a36ed951f8f614d55f5c25cf3f14cfd6ffe669badd1d4329ef2ff3",
+      "size_bytes": 2755010,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "badpiggies36",
+      "title": "Badpiggies36",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/BadPiggies36.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "BadPiggies36.swf",
+      "file": "games/badpiggies36/BadPiggies36.swf",
+      "sha256": "04562fb959055e2a78e3a6b563e299723e2e2e35b336803bd3701ae4fa73bdb8",
+      "content_sha256": "c2c2a2236a987493df67c7057b774331c36c7036520706491d59878b04fbabbd",
+      "size_bytes": 4486334,
+      "technical": {
+        "swf_version": 19,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v5.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v5.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "//stat.api.4399.com/flash_ctrl_version.xml",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving stat.api.4399.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "badpiggies381",
+      "title": "Badpiggies381",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/BadPiggies381.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "BadPiggies381.swf",
+      "file": "games/badpiggies381/BadPiggies381.swf",
+      "sha256": "91d715b05c728a6fddb2f6de5e910954cde2d6e811ebacd2f529d5afd5f5af2f",
+      "content_sha256": "1db484831eee6179f1109d366027c2b5c4d8e526ce0014cac74e34e8d7e9a3be",
+      "size_bytes": 6672934,
+      "technical": {
+        "swf_version": 19,
+        "frame_rate": 30.0,
+        "width": 960.0,
+        "height": 600.0,
+        "external_resources": [
+          "//data.greenhd.net/badpiggies/platforminfo.xml",
+          "logo.swf",
+          "swf/logo.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//data.greenhd.net/badpiggies/platforminfo.xml",
+          "logo.swf",
+          "swf/logo.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      }
     },
     {
       "id": "bc-bow-contest",
@@ -2358,6 +4622,122 @@
         "review": "Unknown. Static strings can include optional services."
       },
       "category": "Action"
+    },
+    {
+      "id": "cannon-angry-bird",
+      "title": "Cannon Angry Bird",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/cannon-angry-bird.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "cannon-angry-bird.swf",
+      "file": "games/cannon-angry-bird/cannon-angry-bird.swf",
+      "sha256": "a622003bd375b4e947b543f067391e6938a0480e014fcf4f59c004ff28ee50fe",
+      "content_sha256": "0df0fc7cf8aa39bd31b9a02572a682828cbcf19bdbe6893d60774883e0c4e945",
+      "size_bytes": 4705398,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "frameworkas3.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "frameworkas3.swf"
+        ],
+        "review": "Ruffle reported remote requests involving flashcfg.youyouwin.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
+      "id": "cannon-angry-birds-2",
+      "title": "Cannon Angry Birds 2",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Cannon Angry Birds 2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Cannon Angry Birds 2.swf",
+      "file": "games/cannon-angry-birds-2/Cannon Angry Birds 2.swf",
+      "sha256": "0f417ccf4385fa7103f45ed70e3825f8d189acdd1fcf39e9eef1db3914d506ba",
+      "content_sha256": "40cb29975197756251f13ab82ca03a559ae6d5db6575ef6cf4b73220a1170375",
+      "size_bytes": 2902317,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 1,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "cannon-bird-3",
+      "title": "Cannon Bird 3",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/Cannon Bird 3.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Cannon Bird 3.swf",
+      "file": "games/cannon-bird-3/Cannon Bird 3.swf",
+      "sha256": "0f41fdac51145d407a3426a99884e7855f4c125349860a580a7dc4c03d375b8e",
+      "content_sha256": "446ef8e9523aa2d8185587eb990c1b230e2f8f8961a0076507b9cbf57f79b4df",
+      "size_bytes": 3774231,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
     },
     {
       "id": "canopy",
@@ -3950,6 +6330,48 @@
       }
     },
     {
+      "id": "doodle-jump",
+      "title": "Doodle Jump",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/flash-games-pack/Doodle Jump.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Doodle Jump.swf",
+      "file": "games/doodle-jump/Doodle Jump.swf",
+      "sha256": "62d0ebe67cf0f3ff867a317b78d2b9dd1e6b574d7ada329deff20fc041b2cddc",
+      "content_sha256": "8114adc4692f9ad6072fc4c79eefafda4041c34c39509a07f249b5a45102d6b7",
+      "size_bytes": 650406,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 20.0,
+        "width": 240.0,
+        "height": 400.0,
+        "external_resources": [
+          "motion.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 6,
+      "evidence": [
+        "jeux_flash_tries.txt. Title awaits confirmation."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "motion.swf"
+        ],
+        "review": "References motion.swf. No matching local file. Confirm whether the resource is required."
+      }
+    },
+    {
       "id": "double-edged",
       "title": "Double Edged",
       "creator": "Nitrome",
@@ -4215,6 +6637,153 @@
         "bundled": 30,
         "references": [],
         "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "duck-life-4",
+      "title": "Duck Life 4",
+      "creator": "Wix Games",
+      "media": [
+        {
+          "path": "artwork/duck-life-4/gameplay.png",
+          "size_bytes": 154646,
+          "sha256": "a58bb48f15faab1b866e3825fb0f078c0a54042b738d49820b8828d4226c249c",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/e4/1b/e41bbfa1-1de6-41e8-81ff-a1012d00143c.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/ISOLATE/_______________duck_life_4.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "_______________duck_life_4.swf",
+      "file": "games/duck-life-4/_______________duck_life_4.swf",
+      "sha256": "6b339df269dc7ea3741599c1d71378e16450a5a15fa64334a28f7acfea5ecab3",
+      "content_sha256": "c97dd19402dc85e7f6b61c1f55a4aabe591b25af02396b82451acf57e05381f4",
+      "size_bytes": 8874311,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 49.0,
+        "width": 750.0,
+        "height": 480.0,
+        "external_resources": [
+          "//server.cpmstar.com/adviewas2.swf",
+          "o.flv"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 258,
+      "year": 2012,
+      "publisher": "Not Doppler",
+      "description": "Train your team of ducks to reach the top of the duck racing championship",
+      "category": "Simulation",
+      "tags": [
+        "Simulation",
+        "Side View",
+        "Upgrade",
+        "Cartoon",
+        "Avian",
+        "Auto-zipped"
+      ],
+      "flashpoint_id": "e41bbfa1-1de6-41e8-81ff-a1012d00143c",
+      "series": "Duck Life",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#e41bbfa1-1de6-41e8-81ff-a1012d00143c"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//server.cpmstar.com/adviewas2.swf",
+          "o.flv"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/duck-life-4/thumbnail.png",
+        "size_bytes": 75281,
+        "sha256": "d513b383c9105a741073611710b38b48583a43a8626fff20b58ecaaa9898eec5",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/e4/1b/e41bbfa1-1de6-41e8-81ff-a1012d00143c.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "earn-to-die",
+      "title": "Earn to Die",
+      "creator": "Toffee Games",
+      "media": [
+        {
+          "path": "artwork/earn-to-die/gameplay.jpg",
+          "size_bytes": 70041,
+          "sha256": "e4240d7be481016e68616ee4e65075211a48e6227d933226dbe769749b3a84d2",
+          "source": "FLASH/earn_to-die/00_B.png",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "archive XML and cover",
+      "source": "FLASH/earn_to-die/74774.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "74774.swf",
+      "file": "games/earn-to-die/74774.swf",
+      "sha256": "d3669329cedbce441d19052d11c2160f09a574486bf6580497a2abda353cbaa0",
+      "content_sha256": "16d45c1a4f2c02d896b913e2b4f7d32524cc2e283574d34e556ce2d959323247",
+      "size_bytes": 4070725,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 700.0,
+        "height": 500.0,
+        "external_resources": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//core.mochibot.com/my/core.swf",
+          "//i.notdoppler.com/php/external/earntodie2012_banner.swf",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "addictinggamestest.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "description": "Upgrade a vehicle and drive across a desert filled with zombies.",
+      "year": 2011,
+      "category": "Driving",
+      "evidence": [
+        "earn_to-die_meta.xml",
+        "earn_to-die_files.xml",
+        "00_A.jpg"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//core.mochibot.com/my/core.swf",
+          "//i.notdoppler.com/php/external/earntodie2012_banner.swf",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "addictinggamestest.swf"
+        ],
+        "review": "Ruffle reported remote requests involving core.mochibot.com, g98ca2d3fff534dbc.api.playtomic.com, i.notdoppler.com, localhost. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/earn-to-die/thumbnail.jpg",
+        "size_bytes": 34462,
+        "sha256": "001eb082f841d20aa28aae95ce8c8ec28dcfa4e95b05212c9de096b2a468f41f",
+        "source": "FLASH/earn_to-die/00_A.jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
       }
     },
     {
@@ -5034,6 +7603,316 @@
       }
     },
     {
+      "id": "fireboy-and-watergirl-in-the-crystal-temple",
+      "title": "Fireboy And Watergirl In The Crystal Temple",
+      "creator": "Oslo Albet; Jan Villanueva",
+      "media": [
+        {
+          "path": "artwork/fireboy-and-watergirl-in-the-crystal-temple/gameplay.png",
+          "size_bytes": 327901,
+          "sha256": "6a0222770c588749a092c40945fc58c07e61a134d3f95e5de40d2e16a140a6c4",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/ae/de/aedea00b-4e68-446d-b847-cad06d9d49b0.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/Fireboy and Watergirl in The Crystal Temple.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Fireboy and Watergirl in The Crystal Temple.swf",
+      "file": "games/fireboy-and-watergirl-in-the-crystal-temple/Fireboy and Watergirl in The Crystal Temple.swf",
+      "sha256": "596148fd2a2a4c26bc1ec2092b9a4deac74bd6decab88ff5b3ce7aa03adced11",
+      "content_sha256": "30b500e2dcde4a160651d96027e7a5311205c9389092ac652a907a4892f6298d",
+      "size_bytes": 4459659,
+      "technical": {
+        "swf_version": 14,
+        "frame_rate": 25.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2013,
+      "publisher": "Spil Games / A10",
+      "description": "Join Fireboy and Watergirl in this new adventure in: The Crystal Temple!\n\nIn this new temple, there are crystal portals that teleport objects around.",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Puzzle",
+        "Side View",
+        "Time-Attack",
+        "Fireboy and Watergirl",
+        "Box2D",
+        "Fixed Screen"
+      ],
+      "flashpoint_id": "aedea00b-4e68-446d-b847-cad06d9d49b0",
+      "series": "Fireboy and Watergirl",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#aedea00b-4e68-446d-b847-cad06d9d49b0"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/fireboy-and-watergirl-in-the-crystal-temple/thumbnail.png",
+        "size_bytes": 64874,
+        "sha256": "c76dfe4930c60a7255ad28b8ef6fe8ea9851e3761f66cdba695bd7e73f43ed79",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/ae/de/aedea00b-4e68-446d-b847-cad06d9d49b0.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "fireboy-and-watergirl-in-the-forest-temple",
+      "title": "Fireboy And Watergirl In The Forest Temple",
+      "creator": "Oslo Albet; Jan Villanueva",
+      "media": [
+        {
+          "path": "artwork/fireboy-and-watergirl-in-the-forest-temple/gameplay.png",
+          "size_bytes": 542454,
+          "sha256": "8a670081adfb81a47fb4bcda7a57aee0e4dc24c61c58caaba5575528e5811dbe",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/e0/05/e0059b62-ad8a-4d5e-bdc9-c59acffc954e.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/Fireboy and Watergirl in The Forest Temple.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Fireboy and Watergirl in The Forest Temple.swf",
+      "file": "games/fireboy-and-watergirl-in-the-forest-temple/Fireboy and Watergirl in The Forest Temple.swf",
+      "sha256": "e46eda9b1004c280aa1ce7e8396d1513d2a98376fbc4f82c2ace5df73fed758e",
+      "content_sha256": "0dbdf353a39c103912d4d68e221d965747a3600844b4171e714ebbb9a23457d5",
+      "size_bytes": 1855972,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 25.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "year": 2009,
+      "publisher": "Armor Games; Miniclip",
+      "description": "Help FireBoy and WaterGirl in their adventure! Control both characters at the same time to solve platformer puzzles!\nActivate buttons and levers to move platforms, push boxes and roll balls, collect all the diamonds and get each character to his door!",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Puzzle",
+        "Side View",
+        "Time-Attack",
+        "Fireboy and Watergirl",
+        "Box2D",
+        "Fixed Screen",
+        "Unavailable Scoreboard"
+      ],
+      "flashpoint_id": "e0059b62-ad8a-4d5e-bdc9-c59acffc954e",
+      "series": "Fireboy and Watergirl",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#e0059b62-ad8a-4d5e-bdc9-c59acffc954e"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/fireboy-and-watergirl-in-the-forest-temple/thumbnail.png",
+        "size_bytes": 44236,
+        "sha256": "c251fbd3b8e9d8177af23182a2fa86e3a60bc17b6d06cb4b5ad562b9b7fbc55f",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/e0/05/e0059b62-ad8a-4d5e-bdc9-c59acffc954e.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "fireboy-and-watergirl-in-the-ice-temple",
+      "title": "Fireboy And Watergirl In The Ice Temple",
+      "creator": "Oslo Albet; Jan Villanueva",
+      "media": [
+        {
+          "path": "artwork/fireboy-and-watergirl-in-the-ice-temple/gameplay.png",
+          "size_bytes": 375602,
+          "sha256": "8a58d253b443a9360354932743c98a0ea9d4e9f03a27de0c2321d9b095a4e48d",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/eb/9a/eb9a27b0-834a-4982-af0e-f30aebb4eed3.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/Fireboy and Watergirl in The Ice Temple.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Fireboy and Watergirl in The Ice Temple.swf",
+      "file": "games/fireboy-and-watergirl-in-the-ice-temple/Fireboy and Watergirl in The Ice Temple.swf",
+      "sha256": "5da15d72b6f393808058fcb54f710f517e8505450eff5990082eda029db800e2",
+      "content_sha256": "99f600d5b5bd501f93298d8e23c12b92f9bf97c1bcf2aa872cb3b1b79b13a99c",
+      "size_bytes": 3877806,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 25.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf",
+          "avatarloader.swf",
+          "avatarloader.txt",
+          "avatarloader_d.swf",
+          "component.txt",
+          "config.xml",
+          "game.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "year": 2012,
+      "publisher": "Armor Games; Miniclip",
+      "description": "Help FireBoy and WaterGirl in this new adventure! Control both characters at the same time to solve platformer puzzles! Direct light beams to freeze and melt water, activate buttons and levers to move platforms, push boxes and roll balls, collect all the diamonds and get each character to his door!",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Puzzle",
+        "Side View",
+        "Time-Attack",
+        "Fireboy and Watergirl",
+        "Box2D",
+        "Fixed Screen"
+      ],
+      "flashpoint_id": "eb9a27b0-834a-4982-af0e-f30aebb4eed3",
+      "series": "Fireboy and Watergirl",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#eb9a27b0-834a-4982-af0e-f30aebb4eed3"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf",
+          "avatarloader.swf",
+          "avatarloader.txt",
+          "avatarloader_d.swf",
+          "component.txt",
+          "config.xml",
+          "game.swf"
+        ],
+        "review": "Ruffle reported remote requests involving agi.armorgames.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/fireboy-and-watergirl-in-the-ice-temple/thumbnail.png",
+        "size_bytes": 71698,
+        "sha256": "913830cf106070345f1624d8b1a2d8ac22840bf6b9bd12cada9849e327488750",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/eb/9a/eb9a27b0-834a-4982-af0e-f30aebb4eed3.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "fireboy-and-watergirl-in-the-light-temple",
+      "title": "Fireboy And Watergirl In The Light Temple",
+      "creator": "Oslo Albet; Jan Villanueva",
+      "media": [
+        {
+          "path": "artwork/fireboy-and-watergirl-in-the-light-temple/gameplay.png",
+          "size_bytes": 377254,
+          "sha256": "34cda680da5df0cfee33a93e86e9929e5d359da167d5c5db906406c7fd6f6256",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/a3/cf/a3cfa640-3f47-4e18-ba44-e5083db99d6b.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/Fireboy and Watergirl in The Light Temple.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Fireboy and Watergirl in The Light Temple.swf",
+      "file": "games/fireboy-and-watergirl-in-the-light-temple/Fireboy and Watergirl in The Light Temple.swf",
+      "sha256": "f0673319418b054b4f108c18736a042f5dcec4e2123401c48a727dfaab7354ef",
+      "content_sha256": "ab58a06279c19c28ab1f145437f0e540d775d152d09a8be45f758d6acd338703",
+      "size_bytes": 3961776,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 25.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "year": 2010,
+      "publisher": "Armor Games; Miniclip",
+      "description": "Help FireBoy and WaterGirl in this new adventure! Control both characters at the same time to solve platformer puzzles! Direct light beams to the sensors using different kinds of mirrors, activate buttons and levers to move platforms, push boxes and roll balls, collect all the diamonds and get each character to his door!",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Puzzle",
+        "Side View",
+        "Time-Attack",
+        "Fireboy and Watergirl",
+        "Box2D",
+        "Fixed Screen"
+      ],
+      "flashpoint_id": "a3cfa640-3f47-4e18-ba44-e5083db99d6b",
+      "series": "Fireboy and Watergirl",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#a3cfa640-3f47-4e18-ba44-e5083db99d6b"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//server.cpmstar.com/adviewas3.swf"
+        ],
+        "review": "Ruffle reported remote requests involving server.cpmstar.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/fireboy-and-watergirl-in-the-light-temple/thumbnail.png",
+        "size_bytes": 76570,
+        "sha256": "c1cf08c91f80ad545ff7e6d432c4f5b0e88e995567015e5044b58a359067e5fd",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/a3/cf/a3cfa640-3f47-4e18-ba44-e5083db99d6b.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
       "id": "flash-cat",
       "title": "Flash Cat",
       "creator": "Nitrome",
@@ -5074,6 +7953,68 @@
         "review": "Unknown. Static strings can include optional services."
       },
       "category": "Arcade"
+    },
+    {
+      "id": "flash-snake",
+      "title": "Flash Snake",
+      "creator": "Unknown",
+      "media": [
+        {
+          "path": "artwork/flash-snake/gameplay.png",
+          "size_bytes": 32393,
+          "sha256": "5cb3c0a60d216950cf0f2ca4e1e53e8f036ff7580397dd01f4029c52b65cfff0",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/2e/a4/2ea49796-c90b-4628-b000-13e5c186ec3f.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/flash-snake.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "flash-snake.swf",
+      "file": "games/flash-snake/flash-snake.swf",
+      "sha256": "1b08e1cb894fa7e8fa200dd40671d579c21b0d18e6f4ca2b85a5774f7c682553",
+      "content_sha256": "297035d5ab490b7d1ac650d3acf12a1239c546562aa9d654bae1e5ea3253dc68",
+      "size_bytes": 29302,
+      "technical": {
+        "swf_version": 5,
+        "frame_rate": 24.0,
+        "width": 320.0,
+        "height": 320.0
+      },
+      "compression": "FWS",
+      "frames": 10,
+      "publisher": "Alexo.org",
+      "description": "Einfache Version von Snake. Mit Highscore-Liste.\n\nSimple version of Snake. With highscore list.",
+      "category": "Arcade",
+      "tags": [
+        "Arcade",
+        "Snake"
+      ],
+      "flashpoint_id": "2ea49796-c90b-4628-b000-13e5c186ec3f",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#2ea49796-c90b-4628-b000-13e5c186ec3f"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/flash-snake/thumbnail.png",
+        "size_bytes": 16332,
+        "sha256": "f7edd6e71694789e63123fce65594ccc9aee18281f3955cfd98333f727566aa6",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/2e/a4/2ea49796-c90b-4628-b000-13e5c186ec3f.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
     },
     {
       "id": "fleeing-the-complex",
@@ -6773,6 +9714,43 @@
       }
     },
     {
+      "id": "heal-stella",
+      "title": "Heal Stella",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/heal-stella.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "heal-stella.swf",
+      "file": "games/heal-stella/heal-stella.swf",
+      "sha256": "6795f2c766e135661613462907f9dcc83d3dbbf10ac1ce97d09d6ba53ac38a0e",
+      "content_sha256": "27abe4becd296a087e4c6dd8c8da53cf5ae304f77535d18cc0779c5e895615df",
+      "size_bytes": 2336437,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 24.0,
+        "width": 800.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 4,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
       "id": "hot-air",
       "title": "Hot Air",
       "creator": "Nitrome",
@@ -8405,6 +11383,56 @@
       }
     },
     {
+      "id": "kick-out-green-pigs",
+      "title": "Kick Out Green Pigs",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/the-ultimate-angry-birds-flash-games-pack/kick-out-green-pigs.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "kick-out-green-pigs.swf",
+      "file": "games/kick-out-green-pigs/kick-out-green-pigs.swf",
+      "sha256": "7ec7d73b5fa172853be38679867400118fda2fc149f2348d3edec0a21f34ccaa",
+      "content_sha256": "f97bedb418785afe05df2a5aa890bea048b0dd7e1facafc212542986d5ba8803",
+      "size_bytes": 3281297,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 640.0,
+        "height": 480.0,
+        "external_resources": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "jeux_flash_tries.txt section 02. Pack label only. No attribution to a franchise owner."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//cdn.comment.4399pk.com/control/a4399dv_base.swf",
+          "//cdn.comment.4399pk.com/control/ctrl_mo_v4.swf",
+          "//cdn.comment.4399pk.com/control/loading2-1.swf",
+          "//cdn.comment.4399pk.com/control/zwsf2-3.gif",
+          "org.bytearray.gif"
+        ],
+        "review": "Ruffle reported remote requests involving cdn.comment.4399pk.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
       "id": "knight-trap",
       "title": "Knight Trap",
       "creator": "Nitrome",
@@ -9675,6 +12703,72 @@
       }
     },
     {
+      "id": "mutilate-a-doll-2",
+      "title": "Mutilate-a-Doll 2",
+      "creator": "Rava Games",
+      "media": [
+        {
+          "path": "artwork/mutilate-a-doll-2/gameplay.png",
+          "size_bytes": 196026,
+          "sha256": "d1092efe6e221c82f49a9377d24d001d9b895bd6fd938f3f36d29b7d95b2ce32",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/70/46/704650fc-3f07-4730-97fe-66329d923f83.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/mutilate-a-doll/164481_mutilate-a-doll-2_v4.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "164481_mutilate-a-doll-2_v4.swf",
+      "file": "games/mutilate-a-doll-2/164481_mutilate-a-doll-2_v4.swf",
+      "sha256": "576062096a8f9ddf69d48040d6f8392cce33edf7f1c14532dde117f6e3159e93",
+      "content_sha256": "f98bbb66e549387f75f82dd98c1a9e6f1d274359bbc86c997cf3ce1986d4d15c",
+      "size_bytes": 1425694,
+      "technical": {
+        "swf_version": 27,
+        "frame_rate": 60.0,
+        "width": 800.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2013,
+      "publisher": "Rava Games",
+      "description": "MaD2 is a virtual stressball physics sandbox about mutilating ragdolls in various ways using an overwhelming amount of items.\n\nMaD2 Download can be played after Flash EoL:\nDiscord\nItch.io (includes Steam key)\nKartridge\nSteam\nMore info\n\nFAQ – Frequently Asked Questions\nDiscord Chat\nMaD2 Forums on Kong\nTwitter\nFacebook\n\nrava.games\n\nInstructions\n\nPlay MaD2 Download without Flash:\nDiscord\nItch.io (includes Steam key)\nKartridge\nSteam\nMore info\n\nMaD2 is a virtual stressball physics sandbox about mutilating ragdolls in various ways using an overwhelming amount of items.\nUse the Main menu (left) to access all other menus.\nUse the Toolbox (right) to change tools and use Powers.\nSee in-game tutorial for advanced topics.",
+      "category": "Toy",
+      "tags": [
+        "Toy",
+        "Ragdoll",
+        "Blood",
+        "Strong Violence"
+      ],
+      "flashpoint_id": "704650fc-3f07-4730-97fe-66329d923f83",
+      "series": "Mutilate-a-Doll",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#704650fc-3f07-4730-97fe-66329d923f83"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/mutilate-a-doll-2/thumbnail.png",
+        "size_bytes": 32285,
+        "sha256": "333524efe23940d35d760edc713a4f9c7003a7f25fc13fccc2c56c8a575645fc",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/70/46/704650fc-3f07-4730-97fe-66329d923f83.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
       "id": "mutiny",
       "title": "Mutiny",
       "creator": "Nitrome",
@@ -10743,6 +13837,85 @@
           "screenshot.png",
           "test.json"
         ],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac Man",
+      "creator": "Paul Neave",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "title and embedded domain",
+      "source": "FLASH/flash-games-pack/pac-man.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "pac-man.swf",
+      "file": "games/pac-man/pac-man.swf",
+      "sha256": "8ecc400dc4c5544efe686bb8cd0fd457e8065820b9ba2c733f98ef981daee665",
+      "content_sha256": "de29bb60b7fa2706c51debd6a46879dc64631245e42ee67ae7cbb09e18e9732a",
+      "size_bytes": 61535,
+      "technical": {
+        "swf_version": 5,
+        "frame_rate": 20.0,
+        "width": 360.0,
+        "height": 420.0
+      },
+      "compression": "FWS",
+      "frames": 10,
+      "evidence": [
+        "Flashpoint game 7845e6eb-1a4c-4c21-9a8b-569a9db328ce",
+        "neave.com"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "year": 2003,
+      "category": "Arcade",
+      "flashpoint_id": "7845e6eb-1a4c-4c21-9a8b-569a9db328ce",
+      "description": "Clear the maze of dots while avoiding the ghosts."
+    },
+    {
+      "id": "pac-man-scribble",
+      "title": "Pac Man Scribble",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/flash-games-pack/pac-man-scribble.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "pac-man-scribble.swf",
+      "file": "games/pac-man-scribble/pac-man-scribble.swf",
+      "sha256": "c233aeffcb7481fd3ab2be530bf12da026a22b20583e85a0fbb106f2c45e990b",
+      "content_sha256": "0ae1797e55fef17deec452031e5dc844a979d526c131ec2f7ff62913696d7946",
+      "size_bytes": 60476,
+      "technical": {
+        "swf_version": 5,
+        "frame_rate": 20.0,
+        "width": 360.0,
+        "height": 420.0
+      },
+      "compression": "FWS",
+      "frames": 11,
+      "evidence": [
+        "jeux_flash_tries.txt. Title awaits confirmation."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
         "review": "Unknown. Static strings can include optional services."
       }
     },
@@ -12554,6 +15727,83 @@
       }
     },
     {
+      "id": "phoenotopia",
+      "title": "Phoenotopia",
+      "creator": "Quells",
+      "media": [
+        {
+          "path": "artwork/phoenotopia/gameplay.png",
+          "size_bytes": 294344,
+          "sha256": "bc958d30d2edf9ea228d67fd44672bb21dd002841d9fa173a44a18fa78209147",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/e8/4e/e84ee008-9408-4101-9431-ffdf28c14920.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/ISOLATE/phoenotopiaMjI1Mw==.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "phoenotopiaMjI1Mw==.swf",
+      "file": "games/phoenotopia/phoenotopiaMjI1Mw==.swf",
+      "sha256": "da513201f24a37784f09e9e5f9606f12e042e62a9093031ea6abebaa84324ad2",
+      "content_sha256": "e7b689f29f890c4138c1e71144e2c6db7f1eec3264cbcc461978004ba9371e38",
+      "size_bytes": 27155945,
+      "technical": {
+        "swf_version": 21,
+        "frame_rate": 60.0,
+        "width": 900.0,
+        "height": 600.0,
+        "external_resources": [
+          "../graphics/tiles.png",
+          "../graphics/world_map.png",
+          "//apifiles.ngfiles.com/crossdomain.xml"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2014,
+      "publisher": "Newgrounds",
+      "description": "A mysterious force abducts the peaceful villagers of Panselo. As Gale, loyal denizen and survivor of the incident, set out to solve this mystery and rescue your friends!\n\nAdventure, fight, and puzzle solve your way through the world of Phoenotopia!\n\n===== NEWS =====\nMy Dev Blog here: http://phoenotopia.com/\nGame's OST here: http://sillythewilly.bandcamp.com/album/phoenotopia-ost\n\nIf you have trouble saving your game, there's a new alternate password system. Read about it here:\nhttp://quells.newgrounds.com/news/post/905822\n\nIf you're stuck, feel free to look at frequently asked questions: http://quells.newgrounds.com/news/post/904515\n\n===== UPDATES =====\nNo further updates are planned.\n\nv 1.17 Thanks to nngroundsplayer347, MetalEye, Dilando, harel55, & Tlayohualli\n- Lots of typos and item name inconsistencies fixed\n- Stronger armor incorrectly carried over between save files\n- Receive a warning if buying weaker armor\n- Completion rate could add up to over 100%\n- Hachi now buys purple honey from you\n- Gale can now pick up items while hovering\n- If injured when entering cutscene, there was a possibility Gale would be invisible\n- There is now an upper limit of money you can carry…",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Adventure",
+        "Role-Playing",
+        "Pixel",
+        "Side View",
+        "Metroidvania",
+        "Hidden Content"
+      ],
+      "flashpoint_id": "e84ee008-9408-4101-9431-ffdf28c14920",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#e84ee008-9408-4101-9431-ffdf28c14920"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "../graphics/tiles.png",
+          "../graphics/world_map.png",
+          "//apifiles.ngfiles.com/crossdomain.xml"
+        ],
+        "review": "Ruffle reported remote requests involving www.ngads.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/phoenotopia/thumbnail.png",
+        "size_bytes": 13849,
+        "sha256": "93480e95327a33937e9cbfc36bcfd873af446ba78b5427412c230146f2307db7",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/e8/4e/e84ee008-9408-4101-9431-ffdf28c14920.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
       "id": "pixel-pop",
       "title": "Pixel Pop",
       "creator": "Nitrome",
@@ -12769,6 +16019,48 @@
       "dependencies": {
         "bundled": 30,
         "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "plants-vs-zombies-too-simple",
+      "title": "Plants vs. Zombies (Too Simple)",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "internal title",
+      "source": "FLASH/flash-games-pack/plants-vs-zombies.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "plants-vs-zombies.swf",
+      "file": "games/plants-vs-zombies-too-simple/plants-vs-zombies.swf",
+      "sha256": "8cf4b2b5b94dd102812f9dd31cc696f3b2839de97ad98ada2d7fb5e368610f24",
+      "content_sha256": "2fc9f94ae20e930b5b5d9d91eb30c64ea64afd96393e7d8b05c162bfd5c03da2",
+      "size_bytes": 2482683,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 24.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//fpdownload.adobe.com/pub/swz/crossdomain.xml"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "evidence": [
+        "Embedded Plants VS. Zombies_Too_Simple. Adaptation, creator unknown."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//fpdownload.adobe.com/pub/swz/crossdomain.xml"
+        ],
         "review": "Unknown. Static strings can include optional services."
       }
     },
@@ -14051,6 +17343,77 @@
       "category": "Platformer"
     },
     {
+      "id": "rogue-soul",
+      "title": "Rogue Soul",
+      "creator": "SoulGame",
+      "media": [
+        {
+          "path": "artwork/rogue-soul/gameplay.png",
+          "size_bytes": 338098,
+          "sha256": "4e2adfde89171db366c6e0c112ca3baaef4de87073f94c380e28d8271af96403",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/44/3e/443e1097-152c-4a69-8fad-85114b9e4758.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/ISOLATE/roguesoulMTY0Ng==.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "roguesoulMTY0Ng==.swf",
+      "file": "games/rogue-soul/roguesoulMTY0Ng==.swf",
+      "sha256": "7d96d88da4f2db659b7b30b4c621863ed73f26100e98d70a8cc96721fcf908a6",
+      "content_sha256": "3b54493f8aa228d623a49ccc01a242a165dd1832b9bdbb7e2a925c01b2720fd5",
+      "size_bytes": 5509897,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//core.mochibot.com/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2012,
+      "publisher": "Not Doppler",
+      "description": "Prepare to run, jump, slide, dodge and fight your way through each level in this fast-paced adventure. Are you fast enough to beat the entire game?",
+      "category": "Runner",
+      "tags": [
+        "Runner",
+        "Upgrade"
+      ],
+      "flashpoint_id": "443e1097-152c-4a69-8fad-85114b9e4758",
+      "series": "Rogue Soul",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#443e1097-152c-4a69-8fad-85114b9e4758"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//core.mochibot.com/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/rogue-soul/thumbnail.png",
+        "size_bytes": 46219,
+        "sha256": "fb7fa5fcf7f244099278f3ebffa32bedac10e821cd1c5476024ecb070f3fc7cf",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/44/3e/443e1097-152c-4a69-8fad-85114b9e4758.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
       "id": "roly-poly",
       "title": "Roly Poly",
       "creator": "Nitrome",
@@ -14287,6 +17650,115 @@
       "dependencies": {
         "bundled": 0,
         "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "runes-and-magic",
+      "title": "Runes and Magic",
+      "creator": "RaymondGames",
+      "media": [
+        {
+          "path": "artwork/runes-and-magic/gameplay.png",
+          "size_bytes": 1155764,
+          "sha256": "a6a655be31856a5f4816a18cfa25a741d043c15c26d40b393abadbf94df2544a",
+          "source": "FLASH/runes-and-magic/RunesMagic_Gameplay.png",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "source metadata and embedded rune logic",
+      "source": "FLASH/runes-and-magic/RunesMagicMTE3Nw==.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "RunesMagicMTE3Nw==.swf",
+      "file": "games/runes-and-magic/RunesMagicMTE3Nw==.swf",
+      "sha256": "eb10a5e22e6c412402a346daf0645c6c0a1a98a39be47069e302ef92d7c3e7d5",
+      "content_sha256": "e501556162acdd8580ef44f435b3eebf327f829ff69cd010c5e9af16fbe7124f",
+      "size_bytes": 5341578,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 28.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "xml_container/constants.xml"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 35,
+      "description": "Use runes to defend against successive waves of enemies.",
+      "category": "Tower Defense",
+      "title_id": "runes-and-magic",
+      "evidence": [
+        "Local archive metadata credits Raymond and dates the copy to 2012. Flashpoint lists Runes & Magic in 2011. Release year unresolved."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "xml_container/constants.xml"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/runes-and-magic/thumbnail.jpg",
+        "size_bytes": 8582,
+        "sha256": "5df4ccea4bae265c40bf91eda2246b14e9839af13dfd9e89198e7420026e1919",
+        "source": "FLASH/runes-and-magic/RunesMagic_main_menu_thumb.jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "runes-and-magic-kongregate",
+      "title": "Runes and Magic (Kongregate build)",
+      "creator": "RaymondGames",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "source metadata and embedded rune logic",
+      "source": "FLASH/runes-and-magic/bio_hazard_55.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "bio_hazard_55.swf",
+      "file": "games/runes-and-magic-kongregate/bio_hazard_55.swf",
+      "sha256": "6fbce23ec580d7157d5f383e14b93f33be7293cf22ce198445eec41a8f634b08",
+      "content_sha256": "cd07955b7883b51bc04f61776facb86dde330924a4775bc5080c57c9aefa9282",
+      "size_bytes": 5348940,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 28.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "xml_container/constants.xml"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 35,
+      "description": "Use runes to defend against successive waves of enemies.",
+      "category": "Tower Defense",
+      "title_id": "runes-and-magic",
+      "evidence": [
+        "Local archive metadata credits Raymond and dates the copy to 2012. Flashpoint lists Runes & Magic in 2011. Release year unresolved."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "xml_container/constants.xml"
+        ],
         "review": "Unknown. Static strings can include optional services."
       }
     },
@@ -16500,6 +19972,51 @@
       }
     },
     {
+      "id": "stick-war",
+      "title": "Unconfirmed castle defense game (Stick War.swf)",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "provisional",
+      "source": "FLASH/flash-games-pack/Stick War.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Stick War.swf",
+      "file": "games/stick-war/Stick War.swf",
+      "sha256": "e4aa6ab0ebf3e7a2da5e41fcdc85e7e0a66a1520f5893c9b84dff48de2709c7b",
+      "content_sha256": "804273e7e38f7f6bedd125cae226302026357a3aedcc6834cff73f4e5e5346de",
+      "size_bytes": 4594385,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 40.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//www8.agame.com/games/flash/services/servicesconnection.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 26,
+      "category": "Strategy",
+      "series": "Stick War",
+      "title_id": "castle-defense-unverified",
+      "evidence": [
+        "Internal Skeleton_fla and Lazy Banana references conflict with the proposed attribution."
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//www8.agame.com/games/flash/services/servicesconnection.swf"
+        ],
+        "review": "Ruffle reported remote requests involving www8.agame.com. Their effect on gameplay is unverified."
+      }
+    },
+    {
       "id": "stick-war-alternate-build",
       "title": "Stick War",
       "creator": "Crazy Jay",
@@ -16766,6 +20283,257 @@
       }
     },
     {
+      "id": "strike-force-heroes",
+      "title": "Strike Force Heroes",
+      "creator": "Sky9 Games",
+      "media": [
+        {
+          "path": "artwork/strike-force-heroes/gameplay.png",
+          "size_bytes": 430896,
+          "sha256": "d069bb4394526f213d50a69cc2c5248d18ac410dd0d995be8f3424eb7cef43c5",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/fd/ee/fdee4800-b5c9-49e0-b19e-22f2b0ccab68.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/strike-force-heros-1/strikeforceheroes.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "strikeforceheroes.swf",
+      "file": "games/strike-force-heroes/strikeforceheroes.swf",
+      "sha256": "0b8d92dfae85917dd9bc0dc87997979bb825b3211d95d92f84040ffc9a1cc989",
+      "content_sha256": "1dc701bb236613b6d0f37c5a64ba31452dc5aa0cf1e0b46e2898027ebf8fccb2",
+      "size_bytes": 18625489,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//www.kongregate.com/flash/api_as3_local.swf"
+        ]
+      },
+      "compression": "FWS",
+      "frames": 25,
+      "year": 2012,
+      "publisher": "Armor Games; Not Doppler",
+      "description": "Level up 4 unique classes to unlock over 65 weapons, multiple skills, and killstreaks, to customize your loadout. Play the campaign for a fully voiced, action-packed story, or create a custom quickmatch to let off some steam. Try the challenges to truly put your skills to the test.\n\nUpdate June 1st, 2012:\nThanks for the feedback! We've released a huge update that fixes many bugs, balances some levels, and makes some killstreaks, skills, and weapons both unlock quicker and cheaper! Click the 'v1.1' in the main menu to find out more!",
+      "category": "Shooter",
+      "tags": [
+        "Shooter",
+        "Action",
+        "Side View",
+        "Science Fiction",
+        "Blood",
+        "Mild Violence",
+        "Cartoon",
+        "Achievements",
+        "Voice Acted"
+      ],
+      "flashpoint_id": "fdee4800-b5c9-49e0-b19e-22f2b0ccab68",
+      "series": "Strike Force Heroes",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#fdee4800-b5c9-49e0-b19e-22f2b0ccab68"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//www.kongregate.com/flash/api_as3_local.swf"
+        ],
+        "review": "Ruffle reported remote requests involving gd31b7d91cc574d63.api.playtomic.com, www.kongregate.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/strike-force-heroes/thumbnail.png",
+        "size_bytes": 156307,
+        "sha256": "3e4a67f8ac23216160c3995a75e98f638f8692a1939f7372adf1328c1e389d85",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/fd/ee/fdee4800-b5c9-49e0-b19e-22f2b0ccab68.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "strike-force-heroes-2",
+      "title": "Strike Force Heroes 2",
+      "creator": "Sky9 Games",
+      "media": [
+        {
+          "path": "artwork/strike-force-heroes-2/gameplay.png",
+          "size_bytes": 573813,
+          "sha256": "672f49b33d10406062e27c908ebe56e33b8822edbc54aff87280c3b40cc1966f",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/6b/50/6b50cb43-ad66-4ec8-9e46-3bb06821f2ab.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/strike-force-heros-2/strike-force-heroes-2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "strike-force-heroes-2.swf",
+      "file": "games/strike-force-heroes-2/strike-force-heroes-2.swf",
+      "sha256": "cdb5f1b929c419c5709f8a5fbee541fbbadf66b2f5ac1bb4af31c5149015b6e0",
+      "content_sha256": "3962c955c4a95ad804c09f68b95a2a4ecf3b392b41b4d773ac9ba95f0d14cd74",
+      "size_bytes": 16361371,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//agi.armorgames.com/assets/agi/achievementsapi.swf",
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//core.mochibot.com/my/core.swf",
+          "//www.sky9games.com/gamenews/sfh2/newsimg.png",
+          "//www.sky9games.com/gamenews/sfh2/newslink.txt"
+        ]
+      },
+      "compression": "FWS",
+      "frames": 25,
+      "year": 2013,
+      "publisher": "Armor Games; Not Doppler",
+      "category": "Shooter",
+      "tags": [
+        "Shooter",
+        "Action",
+        "Side View",
+        "Science Fiction",
+        "Customization",
+        "Blood",
+        "Mild Violence",
+        "Cartoon",
+        "Achievements",
+        "Voice Acted"
+      ],
+      "flashpoint_id": "6b50cb43-ad66-4ec8-9e46-3bb06821f2ab",
+      "series": "Strike Force Heroes",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#6b50cb43-ad66-4ec8-9e46-3bb06821f2ab"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          ".api.playtomic.com/crossdomain.xml",
+          "//agi.armorgames.com/assets/agi/achievementsapi.swf",
+          "//agi.armorgames.com/assets/agi/agi.swf",
+          "//core.mochibot.com/my/core.swf",
+          "//www.sky9games.com/gamenews/sfh2/newsimg.png",
+          "//www.sky9games.com/gamenews/sfh2/newslink.txt"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/strike-force-heroes-2/thumbnail.png",
+        "size_bytes": 113834,
+        "sha256": "6b863c8edb9be514b4291984b5b5abb48c4d220184786cacf3da94aec8e3bdf7",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/6b/50/6b50cb43-ad66-4ec8-9e46-3bb06821f2ab.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "A team action game from Sky9 Games and the second entry in the Strike Force Heroes series."
+    },
+    {
+      "id": "strike-force-heroes-3",
+      "title": "Strike Force Heroes 3",
+      "creator": "Sky9 Games",
+      "media": [
+        {
+          "path": "artwork/strike-force-heroes-3/gameplay.png",
+          "size_bytes": 658197,
+          "sha256": "f8203215017a7a5ebab4687c7ab4b254a2aafa526afad4878c41e06a2755a790",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/8d/09/8d09fc0d-6f25-4be6-b396-8fcaddad4e5e.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/strike-force-heros-3/Strike Force Heros 3-v20.8k.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "Strike Force Heros 3-v20.8k.swf",
+      "file": "games/strike-force-heroes-3/Strike Force Heros 3-v20.8k.swf",
+      "sha256": "2b7f913782e289c1fedf263e04e8f559d3a7e5c1f880a5c97ed3e4286199de19",
+      "content_sha256": "dfdc4ec2b5dc4f8503612af5821ecbe6d7655b13cef71d9472932130417b62ad",
+      "size_bytes": 19397942,
+      "technical": {
+        "swf_version": 15,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//agi.armorgames.com/assets/agi/agi2.swf",
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "/__utm.gif",
+          "q.bin"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 25,
+      "year": 2015,
+      "publisher": "Armor Games; Not Doppler",
+      "category": "Shooter",
+      "tags": [
+        "Shooter",
+        "Action",
+        "Side View",
+        "Science Fiction",
+        "Daily",
+        "Blood",
+        "Mild Violence",
+        "Cartoon",
+        "Achievements"
+      ],
+      "flashpoint_id": "8d09fc0d-6f25-4be6-b396-8fcaddad4e5e",
+      "series": "Strike Force Heroes",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#8d09fc0d-6f25-4be6-b396-8fcaddad4e5e"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//agi.armorgames.com/assets/agi/agi2.swf",
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "/__utm.gif",
+          "q.bin"
+        ],
+        "review": "Ruffle reported remote requests involving www.kongregate.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/strike-force-heroes-3/thumbnail.png",
+        "size_bytes": 151428,
+        "sha256": "f151deea21c997969cdc19a8619c9a4ba011c34ec09698eb0e1b159caf44354f",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/8d/09/8d09fc0d-6f25-4be6-b396-8fcaddad4e5e.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "The third Flash entry in the Strike Force Heroes series by Sky9 Games."
+    },
+    {
       "id": "stumped",
       "title": "Stumped",
       "creator": "Nitrome",
@@ -16850,6 +20618,80 @@
           "levels/level1.xml"
         ],
         "review": "The supplied assets/Empty.swf is a one-byte placeholder. Its effect on gameplay is unknown."
+      }
+    },
+    {
+      "id": "super-mario-63",
+      "title": "Super Mario 63",
+      "creator": "Runouw",
+      "media": [
+        {
+          "path": "artwork/super-mario-63/gameplay.png",
+          "size_bytes": 169623,
+          "sha256": "5d8e236228312d17c6ff745742124b92d954c17a0ac455cf39842ceeb91ac8b9",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/16/b0/16b04977-f714-4239-b343-b759e16a33af.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/ISOLATE/super-mario-63.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "super-mario-63.swf",
+      "file": "games/super-mario-63/super-mario-63.swf",
+      "sha256": "d82c46cd4128415017a9bd0e676c46751284c733509a097e97709ae834d4feb3",
+      "content_sha256": "1a4b6b6ed06ee8f4634c3d8ea0086f123cf10190f7cb28acb3fc73568b28005b",
+      "size_bytes": 15230274,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 32.0,
+        "width": 450.0,
+        "height": 300.0,
+        "external_resources": [
+          "_parent.txt"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 24,
+      "year": 2009,
+      "publisher": "Newgrounds",
+      "description": "Updated November 26th 2012:\nThe level designer has a few new additions, and is using the new portal. Check it out!\n\nUpdated July 23th 2009: Added a mode in the level designer that lets you play other people's levels vote on them. Also fixed a few glitches.\n\nUpdated June 27th 2009: Fixed a few glitches (such as the slide in the basement, etc.) and added in w more Level Designer Items, such as Level Transitions, Orange Block Switches, etc.\n\nSuper Mario 63 is a fan-game inspired by Nintendo's Super Mario 64. Many levels and features are based upon it and other of Nintendo's games, but a variety of them are completely original. Among them include a detailed storyline, ability to play as Luigi, a highly customizable Level Designer with sharable codes, three different FLUDD Power-ups, four different power-caps, and 64 Shine Sprites & 64 Star Coins to collect.\n\nThis is the final, complete version of this game. If you have seen this game anywhere else (except on SheezyArt) it probably was taken without permission AND it was the demo version. Only 2 websites have this version of the game.\n\nAlso, this game is, for the most part, a remake of the Super Mario Sunshine 64 I made in 2006. After…",
+      "category": "Platformer",
+      "tags": [
+        "Platformer",
+        "Pixel",
+        "Level Editor",
+        "Side View",
+        "Super Mario",
+        "Community Content",
+        "Hidden Content",
+        "Collectathon"
+      ],
+      "flashpoint_id": "16b04977-f714-4239-b343-b759e16a33af",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#16b04977-f714-4239-b343-b759e16a33af"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "_parent.txt"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/super-mario-63/thumbnail.png",
+        "size_bytes": 103562,
+        "sha256": "92d11bb455de09e204842fbf750fcc9d4be331a502f85ec4561eb9d3c5a770b9",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/16/b0/16b04977-f714-4239-b343-b759e16a33af.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
       }
     },
     {
@@ -17274,6 +21116,84 @@
         "references": [],
         "review": "Unknown. Static strings can include optional services."
       }
+    },
+    {
+      "id": "swords-souls",
+      "title": "Swords & Souls",
+      "creator": "SoulGame",
+      "media": [
+        {
+          "path": "artwork/swords-souls/gameplay.png",
+          "size_bytes": 324079,
+          "sha256": "7c222f7829b4b9dfa72a24085c009e8c81bde21122257a76bf2105bec98e7bcb",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/60/27/602762ba-a1b6-4810-8093-e5dbf0c33b61.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/ISOLATE/swordsandsoulsMjQ0MA==.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "swordsandsoulsMjQ0MA==.swf",
+      "file": "games/swords-souls/swordsandsoulsMjQ0MA==.swf",
+      "sha256": "5787b898d49502c8fc794922091cd0ae5296d5521e5f6ca6a83fc78e23814a94",
+      "content_sha256": "dad51ea879c0886f0932fd016383365c1a532f390ddfee7d6b47e5bebfe91894",
+      "size_bytes": 8547152,
+      "technical": {
+        "swf_version": 17,
+        "frame_rate": 30.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//agi.armorgames.com/assets/agi/abs.swf",
+          "//agi.armorgames.com/assets/agi/agi2_debug.swf",
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "/__utm.gif"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2015,
+      "publisher": "Armor Games",
+      "category": "Adventure",
+      "tags": [
+        "Adventure",
+        "Role-Playing"
+      ],
+      "flashpoint_id": "602762ba-a1b6-4810-8093-e5dbf0c33b61",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#602762ba-a1b6-4810-8093-e5dbf0c33b61"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//agi.armorgames.com/assets/agi/abs.swf",
+          "//agi.armorgames.com/assets/agi/agi2_debug.swf",
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www.kongregate.com/flash/api_as3_local.swf",
+          "/__utm.gif"
+        ],
+        "review": "Ruffle reported remote requests involving www.kongregate.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/swords-souls/thumbnail.png",
+        "size_bytes": 42304,
+        "sha256": "e1631ed65166214ea146f5aaa2a1c8a674f364dd774bc2403bb183fb4865fc9a",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/60/27/602762ba-a1b6-4810-8093-e5dbf0c33b61.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Train a character and enter arena battles."
     },
     {
       "id": "tanked-up",
@@ -17745,6 +21665,237 @@
       }
     },
     {
+      "id": "tetris-2008",
+      "title": "Tetris 2008",
+      "creator": "Tetrisonline Japan Inc. / Tetris Online Japan Inc.",
+      "media": [
+        {
+          "path": "artwork/tetris-2008/gameplay.png",
+          "size_bytes": 276515,
+          "sha256": "edc1dbbb852a7041060b85d56669fc61439d30db09142c27a23fd4eec411fb79",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/be/b0/beb04963-0a14-4809-973c-3ec02d841047.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/tetris-2008.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "tetris-2008.swf",
+      "file": "games/tetris-2008/tetris-2008.swf",
+      "sha256": "952c34f8bc8ae8e78e3c1f6390c3390ef749302973efc77b7034578cd3dbf75a",
+      "content_sha256": "9c6793451d768a8f35bd1c561c5edc6c3ea0cd9e6300979a61edbb5bf7efc27a",
+      "size_bytes": 1746672,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 30.0,
+        "width": 594.0,
+        "height": 550.0
+      },
+      "compression": "CWS",
+      "frames": 6,
+      "year": 2009,
+      "publisher": "The Tetris Company",
+      "category": "Arcade",
+      "tags": [
+        "Arcade",
+        "Score-Attack",
+        "Tetris"
+      ],
+      "flashpoint_id": "beb04963-0a14-4809-973c-3ec02d841047",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#beb04963-0a14-4809-973c-3ec02d841047"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/tetris-2008/thumbnail.png",
+        "size_bytes": 65565,
+        "sha256": "1a959052791b8c8afb64bfb5f0b55743031697cc885d3402cc043f9795835d6a",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/be/b0/beb04963-0a14-4809-973c-3ec02d841047.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Arrange falling pieces to complete horizontal lines."
+    },
+    {
+      "id": "tetris-dash",
+      "title": "Tetris Dash",
+      "creator": "Unknown",
+      "media": [
+        {
+          "path": "artwork/tetris-dash/gameplay.png",
+          "size_bytes": 404857,
+          "sha256": "c0c27b13ce37269dee296f35a23cd9b5a8a4621f47ccc1ef716a361ec77a82ae",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/de/89/de893303-ebfb-4bca-99c3-1749e55b5eaa.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/tetris-dash.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "tetris-dash.swf",
+      "file": "games/tetris-dash/tetris-dash.swf",
+      "sha256": "d237182d9a286b8ceafe6ee78de2550f21273b949d3f49c22cc7ef12e65ae118",
+      "content_sha256": "63a462040364c9c5db0a132f1d779c61e0403f972d1e8764c5467c3c821e0931",
+      "size_bytes": 1795826,
+      "technical": {
+        "swf_version": 8,
+        "frame_rate": 30.0,
+        "width": 594.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 7,
+      "publisher": "Tetris Online Japan",
+      "category": "Tetris",
+      "tags": [
+        "Tetris",
+        "Time-Attack"
+      ],
+      "flashpoint_id": "de893303-ebfb-4bca-99c3-1749e55b5eaa",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#de893303-ebfb-4bca-99c3-1749e55b5eaa"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/tetris-dash/thumbnail.png",
+        "size_bytes": 58866,
+        "sha256": "6ca578a05b82a159e4bd80868d014238d16e1c05c42371ea6f72969ec33197fa",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/de/89/de893303-ebfb-4bca-99c3-1749e55b5eaa.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Arrange falling pieces to complete horizontal lines."
+    },
+    {
+      "id": "tetris-kentei",
+      "title": "Tetris Kentei",
+      "creator": "Unknown",
+      "media": [],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "internal class",
+      "source": "FLASH/flash-games-pack/tetris-kentei.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "tetris-kentei.swf",
+      "file": "games/tetris-kentei/tetris-kentei.swf",
+      "sha256": "cc4d57f463eb5b882fc75125a94b8ea0d984a5e0b0d8851496c2eacb8a5f685e",
+      "content_sha256": "fb4f1c6f3be4e852eca7f68c71aa32e7d91d9ceabd37616ed0f870ba7a6ed033",
+      "size_bytes": 9860617,
+      "technical": {
+        "swf_version": 9,
+        "frame_rate": 40.0,
+        "width": 594.0,
+        "height": 480.0,
+        "external_resources": [
+          "img/deco.jpg"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 11,
+      "category": "Puzzle",
+      "evidence": [
+        "Embedded _TetrisKentei02 class"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "img/deco.jpg"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "description": "Arrange falling pieces to complete horizontal lines."
+    },
+    {
+      "id": "tetris-sprint",
+      "title": "Tetris Sprint",
+      "creator": "Unknown",
+      "media": [
+        {
+          "path": "artwork/tetris-sprint/gameplay.png",
+          "size_bytes": 417945,
+          "sha256": "4e3a29fbb1ccdb55a68aa172416d94cc7e50b7449b7ad012b309b2598f6fcefc",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/fe/d6/fed6d161-a60b-4518-b276-7d42c0803dc5.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/tetris-sprint-jp.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "tetris-sprint-jp.swf",
+      "file": "games/tetris-sprint/tetris-sprint-jp.swf",
+      "sha256": "b769dc04b40d4f73c1a2ef77a73ee76bdfcacbffe57aa7ef11aba5018f8eca31",
+      "content_sha256": "eb445c8dbf0c051f17d5f92f62945f622c0d19b9bbb287c1ae89ee3fc07f009f",
+      "size_bytes": 1936616,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 30.0,
+        "width": 594.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 7,
+      "publisher": "Tetris Online Japan",
+      "tags": [
+        "Tetris"
+      ],
+      "category": "Tetris",
+      "flashpoint_id": "fed6d161-a60b-4518-b276-7d42c0803dc5",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#fed6d161-a60b-4518-b276-7d42c0803dc5"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/tetris-sprint/thumbnail.png",
+        "size_bytes": 80743,
+        "sha256": "c10a375c8f41cbd8a8f1026783d8353f712e52d21bde27e4d60746fda044d498",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/fe/d6/fed6d161-a60b-4518-b276-7d42c0803dc5.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Arrange falling pieces to complete horizontal lines."
+    },
+    {
       "id": "the-binding-of-isaac-wrath-of-the-lamb",
       "title": "The Binding of Isaac: Wrath of the Lamb",
       "creator": "Edmund McMillen, Florian Himsl",
@@ -17991,6 +22142,150 @@
           "level_9.xml"
         ],
         "review": "Unknown. Static strings can include optional services."
+      }
+    },
+    {
+      "id": "the-impossible-quiz",
+      "title": "The Impossible Quiz",
+      "creator": "Splapp-me-do",
+      "media": [
+        {
+          "path": "artwork/the-impossible-quiz/gameplay.png",
+          "size_bytes": 207139,
+          "sha256": "badaa60f8ff5a81ada921ebf93ab5622d17006d0d6081d0f3ed698f744173043",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/22/80/228087d3-c291-4a87-82e6-c6ffd3d4d2f6.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/the-impossible-quiz.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "the-impossible-quiz.swf",
+      "file": "games/the-impossible-quiz/the-impossible-quiz.swf",
+      "sha256": "03d860b0f0bcdea0620bbb0fd4e771113fd2f72639fc8b9725ed9e4c14ef1121",
+      "content_sha256": "425f2af8120d05a3cae16eb9aae23db9143de4e72511e0234377c93998b0773b",
+      "size_bytes": 8369962,
+      "technical": {
+        "swf_version": 6,
+        "frame_rate": 24.0,
+        "width": 550.0,
+        "height": 400.0
+      },
+      "compression": "CWS",
+      "frames": 407,
+      "year": 2007,
+      "publisher": "Newgrounds",
+      "description": "(Newgrounds) This is probably the easiest quiz in the world. Oh wait... no! Author Comments: The Impossible Quiz is now available to download from the AppStore for iPhone/iPod Touch! Only $0.99 (59p) See how many questions you can answer before it's Game Over. Sounds simple? Think again... the questions are BASTARD hard and require obscure insane logic, super fast reactions or just pure luck to answer correctly. It's not actually impossible though, just really really hard. GOOD LUCK! Mwahahah! :p EDIT: Added a mute button due to people moaning. (DeviantArt [Lite]: https://www.deviantart.com/splapp-me-do/art/The-Impossible-Quiz-Lite-50433260 {2007-03-08}) The Impossible Quiz is now available to download from the AppStore for iPhone/iPod Touch! [link] Only $0.99 Urrrgh. The Impossible Quiz got removed from DeviantART because of the music... so here's a 'lite' version, with the music removed. On the upside though, it reduced the filesize quite a lot. It still pisses me off that all the comments and faves are gone! Go and see it at Newgrounds. It's tons better: [link] (PS: VOTE 5!! :p) If you get stuck, you can download the official answers and descriptions here: [link] (DeviantArt…",
+      "category": "Quiz",
+      "tags": [
+        "Quiz",
+        "Sonic the Hedgehog",
+        "Jumpscare",
+        "Time-Attack",
+        "Intentionally Infuriating",
+        "Blood",
+        "Mild Language",
+        "Crude Humor",
+        "Worms",
+        "Auto-zipped",
+        "The Impossible Quiz"
+      ],
+      "flashpoint_id": "228087d3-c291-4a87-82e6-c6ffd3d4d2f6",
+      "series": "The Impossible Quiz",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#228087d3-c291-4a87-82e6-c6ffd3d4d2f6"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/the-impossible-quiz/thumbnail.png",
+        "size_bytes": 43114,
+        "sha256": "e8b2768df57c94310741ac8d231d6d83cf9d86a0517238f6858fb238348e6b5a",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/22/80/228087d3-c291-4a87-82e6-c6ffd3d4d2f6.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "the-impossible-quiz-2",
+      "title": "The Impossible Quiz 2",
+      "creator": "Splapp-me-do",
+      "media": [
+        {
+          "path": "artwork/the-impossible-quiz-2/gameplay.png",
+          "size_bytes": 255415,
+          "sha256": "c166e6f019c0b464d8c8246ee656f43b15f1bd0d196a9545d5a860f60d87f7da",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/6b/88/6b888738-aa97-4abb-a014-f1d99a518796.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/the-impossible-quiz-2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "the-impossible-quiz-2.swf",
+      "file": "games/the-impossible-quiz-2/the-impossible-quiz-2.swf",
+      "sha256": "e74c784e23d5e00b765955573bc51ec73ae563516235ce8eb020e9b43c1eb648",
+      "content_sha256": "aa8ad80457af6f6da392f8d36f6b1c22c44a6c28df2d8214c6767203d9d20201",
+      "size_bytes": 9814030,
+      "technical": {
+        "swf_version": 6,
+        "frame_rate": 24.0,
+        "width": 550.0,
+        "height": 400.0,
+        "external_resources": [
+          "/my/core.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 652,
+      "year": 2007,
+      "publisher": "Not Doppler",
+      "description": "Thanks for the Front Page!!\n\nWell, here it is. The second and maybe-not-so-final Impossible Quiz! It's actually been out since Thursday, but the file was 11mb and I couldn't upload it here. But after some MORE compression, i've managed to get it to 9.99mb (WHOAOA).\n\nSo, it's the same idea as before. Try to answer all of the questions without DYING! It was never going to be easy to make a sequel to the first quiz, but i've tried my best. The questions start off a little bit easier this time round, but gradually get harder. You can use your Skips and Fusestoppers freely (I PROMISE), so there's no need to save them.\n\nEnjoy! :D\n\nUnfortunately, there have been a few problems regarding the music, so it had to go. Sorry!",
+      "category": "Quiz",
+      "tags": [
+        "Quiz",
+        "Intentionally Infuriating",
+        "Blood",
+        "The Impossible Quiz"
+      ],
+      "flashpoint_id": "6b888738-aa97-4abb-a014-f1d99a518796",
+      "series": "The Impossible Quiz",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#6b888738-aa97-4abb-a014-f1d99a518796"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "/my/core.swf"
+        ],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/the-impossible-quiz-2/thumbnail.png",
+        "size_bytes": 57180,
+        "sha256": "492647bdb7518cf7a05aaf9edf77b89ab327e61f29f58ce4e8226a7b0139bc4e",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/6b/88/6b888738-aa97-4abb-a014-f1d99a518796.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
       }
     },
     {
@@ -18397,6 +22692,843 @@
         ],
         "review": "Unknown. Static strings can include optional services."
       }
+    },
+    {
+      "id": "trollface-quest-1",
+      "title": "Trollface Quest 1",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-1/gameplay.png",
+          "size_bytes": 341475,
+          "sha256": "4f8463b9a96ab72f36b4ece502f89ff6719f447bab556f34abab0222408b2fcb",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/a5/4f/a54f2361-568f-5464-2269-9ef705587d3e.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-1.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-1.swf",
+      "file": "games/trollface-quest-1/trollface-quest-1.swf",
+      "sha256": "183a9e57b49109399b2c7d31ed2d3d4f324036798eeedd4b9acf4ac94491396b",
+      "content_sha256": "36e1ae45ec80599318df76aedd6643f04b815432c5f82643cfcc75b00cfdc699",
+      "size_bytes": 8789797,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 50.0,
+        "width": 640.0,
+        "height": 480.0
+      },
+      "compression": "CWS",
+      "frames": 4,
+      "year": 2012,
+      "publisher": "A10",
+      "description": "Trollface Quest is a ridiculous quest game. Solve 20 puzzles and don’t get caught by Troll.",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Stick",
+        "The Matrix",
+        "Trollface",
+        "Saw"
+      ],
+      "flashpoint_id": "a54f2361-568f-5464-2269-9ef705587d3e",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#a54f2361-568f-5464-2269-9ef705587d3e"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-1/thumbnail.png",
+        "size_bytes": 81391,
+        "sha256": "36d250a230e55a74bab298ca719fb520b310248a78391643d4e3cf1fb678f8ae",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/a5/4f/a54f2361-568f-5464-2269-9ef705587d3e.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-2",
+      "title": "Trollface Quest 2",
+      "creator": "PPLLAAYY / Pitergames",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-2/gameplay.png",
+          "size_bytes": 350224,
+          "sha256": "59b8d1f808a4a352d850cf20a59909f65333ac690b4d8a5986e1dc871971736d",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/fa/47/fa47eca4-8733-873e-f974-0f5e40eb7656.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-2.swf",
+      "file": "games/trollface-quest-2/trollface-quest-2.swf",
+      "sha256": "a469b25d2dea93446c0f5209eaf4565837b17997b42875d149634605ecb8903e",
+      "content_sha256": "720be1ca63d66fab2b8bf3fc0af730ad2f4c59afa5b6ff5691ebe0fc67be0187",
+      "size_bytes": 5526671,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "year": 2012,
+      "publisher": "Bored",
+      "description": "Figure out the hectic puzzles and strange characters and noises they make...but be aware, you're going to get TROLLd. If you didn't think troll face quest was enough, wait till you unlock these point and click puzzles. Have fun, and check out the walkthrough if you need any help.",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Stick",
+        "Mouse-only",
+        "Trollface"
+      ],
+      "flashpoint_id": "fa47eca4-8733-873e-f974-0f5e40eb7656",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#fa47eca4-8733-873e-f974-0f5e40eb7656"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-2/thumbnail.png",
+        "size_bytes": 75667,
+        "sha256": "dd05142670c8a491e7cfa2c8f43d61e7316045f1a557e0f15d8e6b4aefb4693c",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/fa/47/fa47eca4-8733-873e-f974-0f5e40eb7656.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-3",
+      "title": "Trollface Quest 3",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-3/gameplay.png",
+          "size_bytes": 288823,
+          "sha256": "7cb04bf2d6d4b4ae29a9cf1fcd7e1b383d7e340d63e98ee5b64227f2609be576",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/fd/39/fd39eb71-34f0-c6da-ab76-8cae1f1fb43b.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-3.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-3.swf",
+      "file": "games/trollface-quest-3/trollface-quest-3.swf",
+      "sha256": "87030bbff73993f0c0a48a4952512c6b204493ca9f86f21e94d0d0e9a3d67fd6",
+      "content_sha256": "0ec48651a17ec711b11bc5f126a8c28b1de97abdb2d5ba810df5ce620fa8aad6",
+      "size_bytes": 5579887,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0
+      },
+      "compression": "CWS",
+      "frames": 3,
+      "year": 2013,
+      "publisher": "Bored",
+      "description": "The quest has returned! Beat the troll in this wicked quest of nonsensical puzzles and brain numbing mysteries! Troll your friends and watch their reactions as they fail each level. Check out our walkthrough if you're feeling frustrated, we've got the answers you seek! 20 classic levels well illustrated and orchestrated. Have fun, and don't forget trolls... tell yo friends!",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Trollface"
+      ],
+      "flashpoint_id": "fd39eb71-34f0-c6da-ab76-8cae1f1fb43b",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#fd39eb71-34f0-c6da-ab76-8cae1f1fb43b"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [],
+        "review": "Unknown. Static strings can include optional services."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-3/thumbnail.png",
+        "size_bytes": 64193,
+        "sha256": "050df504bf54e0db47ac72ef373c62683afea46238288b61e43b4fdec677fdb4",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/fd/39/fd39eb71-34f0-c6da-ab76-8cae1f1fb43b.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-4",
+      "title": "Trollface Quest 4",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-4/gameplay.png",
+          "size_bytes": 359228,
+          "sha256": "aadb1cafd3a4d0e6d86049818ee455f736067b81903f589a39cb162db529e0dc",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/fb/15/fb15c3e0-8935-26cd-6981-30b51cd27554.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-4.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-4.swf",
+      "file": "games/trollface-quest-4/trollface-quest-4.swf",
+      "sha256": "d68b6205b0b9aa7a637d03668a031fe9ac118a4d0f3899e05226e44daa7d0d7a",
+      "content_sha256": "a895f5e9a521959d326eec64a0a2115ad23046c123743d8fc0d6b60187b24673",
+      "size_bytes": 6085987,
+      "technical": {
+        "swf_version": 10,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//core.mochibot.com/my/core.swf",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/servicesconnection.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2014,
+      "publisher": "A10",
+      "description": "Troll blew out the olympic torch and you are the only one who can fire it up again! Train your brain in this trolling game created by ppllaayy.com team!",
+      "category": "Sports",
+      "tags": [
+        "Sports",
+        "Puzzle",
+        "Parody",
+        "Trollface"
+      ],
+      "flashpoint_id": "fb15c3e0-8935-26cd-6981-30b51cd27554",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#fb15c3e0-8935-26cd-6981-30b51cd27554"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//core.mochibot.com/my/core.swf",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/servicesconnection.swf"
+        ],
+        "review": "Ruffle reported remote requests involving api.configar.org, core.mochibot.com, spil.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-4/thumbnail.png",
+        "size_bytes": 128320,
+        "sha256": "15799e38d65b31b21cf95a82f270aec540c9f4cb583afdad463d6d6a514a6a12",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/fb/15/fb15c3e0-8935-26cd-6981-30b51cd27554.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-5",
+      "title": "Trollface Quest 5",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-5/gameplay.png",
+          "size_bytes": 451592,
+          "sha256": "d5ab85885fb30fa84273b4dc1673b8e43fec00eaad9d980aaf7f4e64324a5352",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/df/fc/dffc4cd3-12f3-05d0-735b-c843ffefcced.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-5.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-5.swf",
+      "file": "games/trollface-quest-5/trollface-quest-5.swf",
+      "sha256": "bc93cd52c693e74f5d563af2820a124058ec2daf52ebfcf7ba9d951a0c7129f5",
+      "content_sha256": "067fc755f15788daae1409ffe627b604b0f4dc7bb6f4ef592a8b678903deeff1",
+      "size_bytes": 8798848,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/__utm.gif",
+          "/servicesconnection.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2014,
+      "publisher": "A10",
+      "description": "The world cup is here, are you ready to troll the players, the FIFA and your friends? Here is your chance!",
+      "category": "Sports",
+      "tags": [
+        "Sports",
+        "Puzzle",
+        "Parody",
+        "Soccer",
+        "Trollface"
+      ],
+      "flashpoint_id": "dffc4cd3-12f3-05d0-735b-c843ffefcced",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#dffc4cd3-12f3-05d0-735b-c843ffefcced"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/__utm.gif",
+          "/servicesconnection.swf"
+        ],
+        "review": "Ruffle reported remote requests involving api.configar.org, spil.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-5/thumbnail.png",
+        "size_bytes": 101519,
+        "sha256": "569ccb4b4bbb72e7f87af1b11bfca60c032df69d96e3754efd6837d62c9a29e2",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/df/fc/dffc4cd3-12f3-05d0-735b-c843ffefcced.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-internet-memes",
+      "title": "Trollface Quest Internet Memes",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-internet-memes/gameplay.png",
+          "size_bytes": 419717,
+          "sha256": "ff17b9869232bbf25944dee230fcfd87f9a66edb35852162ca4413a066af40a1",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/75/95/759562c3-7865-472c-9cb8-98acbcf6aca8.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-internet-memes.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-internet-memes.swf",
+      "file": "games/trollface-quest-internet-memes/trollface-quest-internet-memes.swf",
+      "sha256": "dbca5ffd1fc396951c1a516dabdc24a891e5862baa897e88ad0794e9eed13f45",
+      "content_sha256": "14bfc577a0d0c20d511034ec1dd557cf0764fa531d57a21aed0cac724962e33b",
+      "size_bytes": 7001231,
+      "technical": {
+        "swf_version": 36,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf",
+          "gd.json"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2017,
+      "publisher": "A10",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Parody",
+        "Batman",
+        "Who Wants to Be a Millionaire?",
+        "Futurama",
+        "Trollface"
+      ],
+      "flashpoint_id": "759562c3-7865-472c-9cb8-98acbcf6aca8",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#759562c3-7865-472c-9cb8-98acbcf6aca8"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf",
+          "gd.json"
+        ],
+        "review": "Ruffle reported remote requests involving files.cdn.spilcloud.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-internet-memes/thumbnail.png",
+        "size_bytes": 50727,
+        "sha256": "5019739ce6b24be6ae29a3204d6b3ec92fa62d2fb9572aa513890bb8606feda3",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/75/95/759562c3-7865-472c-9cb8-98acbcf6aca8.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Solve a series of short visual puzzles by finding the right objects to interact with."
+    },
+    {
+      "id": "trollface-quest-sports",
+      "title": "Trollface Quest Sports",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-sports/gameplay.png",
+          "size_bytes": 340149,
+          "sha256": "41e5f692cd8ab2858375a60e2d7b7e701f0b48f1d71c2f0b8883facfa65d3252",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/07/cf/07cf5dd0-8620-3beb-7a0e-b241a1ec9705.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-sports.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-sports.swf",
+      "file": "games/trollface-quest-sports/trollface-quest-sports.swf",
+      "sha256": "21ff66817c80e9e605cec4c60945af3e165ed14a1b1cb2a44ef7d0f08939dacb",
+      "content_sha256": "2e10fa3c9e817122b5f94edc4477b1f921fddc18a1558e263d58c2d6a5646ff0",
+      "size_bytes": 4961721,
+      "technical": {
+        "swf_version": 11,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/__utm.gif",
+          "/servicesconnection.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2015,
+      "publisher": "A10",
+      "description": "This troll takes exercise very seriously. Help him turn his friend into a total beefcake. Try this long-awaited new Trollface Quest!",
+      "category": "Sports",
+      "tags": [
+        "Sports",
+        "Puzzle",
+        "Parody",
+        "Trollface"
+      ],
+      "flashpoint_id": "07cf5dd0-8620-3beb-7a0e-b241a1ec9705",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#07cf5dd0-8620-3beb-7a0e-b241a1ec9705"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "//www8.agame.com/sdk/spilapi/1.3.1/servicesconnection.swf",
+          "/__utm.gif",
+          "/servicesconnection.swf"
+        ],
+        "review": "Ruffle reported remote requests involving api.configar.org, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-sports/thumbnail.png",
+        "size_bytes": 161143,
+        "sha256": "998fac07ba0ad76f8f5b08a7c7c700ec2ccd2a57065b330a7fe60b54d3aad1ac",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/07/cf/07cf5dd0-8620-3beb-7a0e-b241a1ec9705.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-trolltube",
+      "title": "Trollface Quest Trolltube",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-trolltube/gameplay.png",
+          "size_bytes": 410878,
+          "sha256": "96d3eb27a1834dc3796bd1fa8638b8d614d38c78b0d9b21c5618e0030ec6f374",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/40/40/4040a2d9-07fa-4317-94c0-147af9e72c31.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-trolltube.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-trolltube.swf",
+      "file": "games/trollface-quest-trolltube/trollface-quest-trolltube.swf",
+      "sha256": "aa1aeb4021bd9f5de6bfa12e1d1a0775d0dcc719a42faab6b6f21b4904ca5e7e",
+      "content_sha256": "429474ea219f608f2c4890f091483145a46e0ee119d23aa5374630d82fb9ab4f",
+      "size_bytes": 5092123,
+      "technical": {
+        "swf_version": 12,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2015,
+      "publisher": "A10",
+      "description": "Trollface is trolling TrollTube! Help Troll search for some unlucky adventures and solve the tongue-in-cheek puzzles in a point-and-click game that will have you screaming for more. Troll on the floor laughing!",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Music",
+        "Parody",
+        "Famous Person",
+        "Nyan Cat",
+        "Trollface"
+      ],
+      "flashpoint_id": "4040a2d9-07fa-4317-94c0-147af9e72c31",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#4040a2d9-07fa-4317-94c0-147af9e72c31"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ],
+        "review": "Ruffle reported remote requests involving files.cdn.spilcloud.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-trolltube/thumbnail.png",
+        "size_bytes": 47936,
+        "sha256": "ef985a9b17cf5e98eb0173b31a0de0bb9d47df6f4b56ead80b44f4372efb381e",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/40/40/4040a2d9-07fa-4317-94c0-147af9e72c31.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-tv-shows",
+      "title": "Trollface Quest Tv Shows",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-tv-shows/gameplay.png",
+          "size_bytes": 478097,
+          "sha256": "0b871146af39f8de8589f69dcad603df585e5d75cd7815dbc7578944201a9c5a",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/12/f9/12f9bc21-10fa-42ce-bf9d-e1b5529b0585.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-tv-shows.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-tv-shows.swf",
+      "file": "games/trollface-quest-tv-shows/trollface-quest-tv-shows.swf",
+      "sha256": "1d60acefca7187a1d5400a4837a095fc8aa5dd8f73858843ceb12219392da180",
+      "content_sha256": "4c161d6e87aaa6843b5b9f301e159c9cacc0d3f107b598b6a9e60709e611b261",
+      "size_bytes": 6448926,
+      "technical": {
+        "swf_version": 18,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2017,
+      "publisher": "A10",
+      "description": "Become the perfect troll by interacting with characters and objects in the right sequence to pass each level.",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Gravity Falls",
+        "Parody",
+        "Beavis and Butt-Head",
+        "Trollface",
+        "Breaking Bad",
+        "The Addams Family",
+        "The X-Files"
+      ],
+      "flashpoint_id": "12f9bc21-10fa-42ce-bf9d-e1b5529b0585",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#12f9bc21-10fa-42ce-bf9d-e1b5529b0585"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ],
+        "review": "Ruffle reported remote requests involving files.cdn.spilcloud.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-tv-shows/thumbnail.png",
+        "size_bytes": 61036,
+        "sha256": "3c11bceb0959b0909570649c16e41393b90babfce49b2ff8100f60e311cd4dcc",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/12/f9/12f9bc21-10fa-42ce-bf9d-e1b5529b0585.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-video-games",
+      "title": "Trollface Quest Video Games",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-video-games/gameplay.png",
+          "size_bytes": 453908,
+          "sha256": "ee482dbdfacd9f68d296660f11b0a0eef3282656eef8b856745cacf480e53de1",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/44/d3/44d3c69f-9df0-4adc-9038-73c5db9c2587.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-video-games.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-video-games.swf",
+      "file": "games/trollface-quest-video-games/trollface-quest-video-games.swf",
+      "sha256": "fbf99e8930f58634264ee09e67abf1b37324c07b5c6de2c4b4e547ae9574dee4",
+      "content_sha256": "e57370ec5a0ae5ff1840e63023ccc09dd6cf218a639e0a074fbafa4d8bcb996e",
+      "size_bytes": 5477163,
+      "technical": {
+        "swf_version": 18,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2016,
+      "publisher": "A10",
+      "description": "Are you a real video game freak? Find out how to pass every level of this odd surreal brain-teasing puzzle game. From italian plumbers to dangerous orcs, it's troll or be trolled!",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Parody",
+        "Minecraft",
+        "Mortal Kombat",
+        "World of Warcraft",
+        "Portal",
+        "Trollface",
+        "Doom",
+        "Assassin's Creed",
+        "Happy Wheels"
+      ],
+      "flashpoint_id": "44d3c69f-9df0-4adc-9038-73c5db9c2587",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#44d3c69f-9df0-4adc-9038-73c5db9c2587"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ],
+        "review": "Ruffle reported remote requests involving files.cdn.spilcloud.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-video-games/thumbnail.png",
+        "size_bytes": 45332,
+        "sha256": "316961b01fee4d6979c8bc2f860c28f9cfaa0d23dbc88a7955ac39ab88ba8f06",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/44/d3/44d3c69f-9df0-4adc-9038-73c5db9c2587.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      }
+    },
+    {
+      "id": "trollface-quest-video-games-2",
+      "title": "Trollface Quest Video Games 2",
+      "creator": "PPLLAAYY",
+      "media": [
+        {
+          "path": "artwork/trollface-quest-video-games-2/gameplay.png",
+          "size_bytes": 586218,
+          "sha256": "96981b8b3a411653e3509ee77682eadb2043bd149d7be6b5f7893fd399a136b1",
+          "source": "https://infinity.flashpointarchive.org/images/Screenshots/f1/56/f15673cd-e87f-4baf-84c0-2d48a4028fd6.png?type=jpg",
+          "kind": "gameplay",
+          "reuse_rights": "unverified"
+        }
+      ],
+      "offline": "unknown",
+      "compatibility": {
+        "status": "unknown"
+      },
+      "identification": "reviewed SHA-256",
+      "source": "FLASH/flash-games-pack/trollface-quest-video-games-2.swf",
+      "rights": {
+        "status": "unverified"
+      },
+      "filename": "trollface-quest-video-games-2.swf",
+      "file": "games/trollface-quest-video-games-2/trollface-quest-video-games-2.swf",
+      "sha256": "f7c3c2c74461a1661ca9cf9de67028742504dc5a15d6e307073973d11e28306b",
+      "content_sha256": "05f097f58e327a38fa52de5e605f3ab63abc817a40f57b77c0b16d4e898679e7",
+      "size_bytes": 6671321,
+      "technical": {
+        "swf_version": 29,
+        "frame_rate": 50.0,
+        "width": 800.0,
+        "height": 600.0,
+        "external_resources": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ]
+      },
+      "compression": "CWS",
+      "frames": 2,
+      "year": 2018,
+      "publisher": "A10",
+      "category": "Puzzle",
+      "tags": [
+        "Puzzle",
+        "Parody",
+        "Grand Theft Auto",
+        "The Sims",
+        "BioShock",
+        "Trollface",
+        "Tomb Raider",
+        "StarCraft",
+        "Hitman"
+      ],
+      "flashpoint_id": "f15673cd-e87f-4baf-84c0-2d48a4028fd6",
+      "series": "Trollface Quest",
+      "evidence": [
+        "https://flashpointproject.github.io/flashpoint-database/search/#f15673cd-e87f-4baf-84c0-2d48a4028fd6"
+      ],
+      "support": [],
+      "dependencies": {
+        "bundled": 0,
+        "references": [
+          "//ssl.google-analytics.com/__utm.gif",
+          "//www.google-analytics.com/__utm.gif",
+          "/__utm.gif",
+          "/gameapi_as3_rem.swf"
+        ],
+        "review": "Ruffle reported remote requests involving files.cdn.spilcloud.com, www.google-analytics.com. Their effect on gameplay is unverified."
+      },
+      "thumbnail": {
+        "path": "artwork/trollface-quest-video-games-2/thumbnail.png",
+        "size_bytes": 58618,
+        "sha256": "07835704dd68609ff7b577def611efe035a75cbb2214353db6fc5bef6c72fd36",
+        "source": "https://infinity.flashpointarchive.org/images/Logos/f1/56/f15673cd-e87f-4baf-84c0-2d48a4028fd6.png?type=jpg",
+        "kind": "thumbnail",
+        "reuse_rights": "unverified"
+      },
+      "description": "Solve a series of short visual puzzles by finding the right objects to interact with."
     },
     {
       "id": "turn-undead",
