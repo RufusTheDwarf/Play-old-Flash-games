@@ -38,6 +38,21 @@ An independent digital preservation project for the games we grew up with.
 
 <p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
+## Community testing / Windows Desktop
+
+Help test Flash Archive v0.1.0. Players, developers, QA testers and security researchers are welcome. Participation is voluntary and unpaid.
+
+| Start here | Where |
+| :--- | :--- |
+| Installation, test plan and known limitations | [Testing guide](TESTING.md) |
+| Published Windows x64 packages | [Release v0.1.0](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/v0.1.0) |
+| Bug and compatibility reports | [Issue forms](https://github.com/RufusTheDwarf/Play-old-Flash-games/issues/new/choose) |
+| General feedback | [Discussions](https://github.com/RufusTheDwarf/Play-old-Flash-games/discussions) |
+| Confidential vulnerability reports | [Security policy](SECURITY.md) |
+| Contribute code | [Contributing](CONTRIBUTING.md) |
+
+The published executables are unsigned. Check the SHA-256 of the package, keep security protections enabled and use a disposable Windows VM if uncertain. Linux, Web and social features are not part of this published test target. Game redistribution rights remain unverified for the personal library; use only authorized or original test files. Do not attach third-party SWFs or private data to reports.
+
 ## 01 / About the project
 
 Flash games were once a part of everyday life on the Internet. A browser was all you needed to discover a new adventure, play a tower defense game or spend an afternoon trying to beat a high score.

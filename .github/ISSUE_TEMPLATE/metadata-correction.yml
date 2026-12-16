@@ -1,0 +1,25 @@
+name: "Metadata correction"
+description: "Correct historical catalog information."
+title: "Metadata: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities use private reporting in the Security tab, not this public form."
+  - type: input
+    id: entry
+    attributes:
+      label: "Game title or catalog ID"
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: "Current value and proposed correction"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Reliable public evidence"
+    validations:
+      required: true

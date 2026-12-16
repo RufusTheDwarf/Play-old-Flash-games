@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community questions and feedback
+    url: https://github.com/RufusTheDwarf/Play-old-Flash-games/discussions
+    about: Ask questions and share general feedback.
+  - name: Report a vulnerability privately
+    url: https://github.com/RufusTheDwarf/Play-old-Flash-games/security/advisories/new
+    about: Never disclose vulnerabilities in a public issue.
+  - name: Rights and removal requests
+    url: https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/main/TAKEDOWN.md
+    about: Review the rights holder procedure.
