@@ -1,0 +1,18 @@
+name: Request private contact
+description: Request a confidential reporting channel without publishing details.
+title: "Private contact request"
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include vulnerability details, identity documents, rights evidence, contact addresses or personal data. If private vulnerability reporting is available, use the Security tab instead."
+  - type: dropdown
+    id: category
+    attributes:
+      label: General category only
+      options:
+        - Security
+        - Rights or attribution
+        - Conduct
+        - Other confidential matter
+    validations:
+      required: true

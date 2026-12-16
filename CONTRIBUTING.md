@@ -25,3 +25,7 @@ python -m unittest discover -s tests -v
 ```
 
 Keep changes focused. Preserve attribution and existing license files. Never commit downloaded game binaries, test payloads or personal permission correspondence inadvertently.
+
+## Community testing
+
+Follow [TESTING.md](TESTING.md) for the published Windows release. Report reproducible bugs using the issue forms; use Discussions for general feedback. Send suspected vulnerabilities through the private route in [SECURITY.md](SECURITY.md). Use synthetic fixtures and preserve user privacy. Add a regression test when fixing a reproducible defect.
