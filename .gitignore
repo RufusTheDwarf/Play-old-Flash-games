@@ -9,11 +9,39 @@ build/
 dist/
 .flash-archive-work/
 
+# Source collections, duplicate archives and Flashpoint installations
+/FLASH/
+/Flash-Games-Clean/
+/Flash-Games-Clean.zip
+/personal-inbox/
+/FlashArchive-Image-Pack-Builder/
+/FlashArchive-Image-Pack-Builder.zip
+/FlashArchive-Artwork-*.zip
+/FlashArchive/
+/downloads/
+flashpoint.sqlite
+*.image
+
+# Keep private manifests, reports and payloads local. Only allow exact
+# game and artwork paths here after documented redistribution approval.
+*.[sS][wW][fF]
+/personal-library/**
+!/personal-library/games/
+!/personal-library/games/**/
+!/personal-library/artwork/
+!/personal-library/artwork/**/
+
 # Temporary files
 *.sqlite-wal
 *.sqlite-shm
 *.log
 *.tmp
+*.bak
+*.part
+*~
+.cache/
+Thumbs.db
+Desktop.ini
 
 # Credentials and security
 .env
@@ -26,7 +54,10 @@ id_ed25519
 id_rsa
 
 # Personal settings and saves
+/.vscode/settings.json
 *.sol
 /settings.json
 /saves/
+/catalog/images/
+/catalog/local-artwork/
 /catalog/library.json
