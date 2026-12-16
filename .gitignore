@@ -4,36 +4,29 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Local work and packaging
-.flash-archive-work/
+# Build files
 build/
 dist/
+.flash-archive-work/
 
-# Local game downloads
-*.[sS][wW][fF]
-/Flash-Games-Clean/
-/Flash-Games-Clean.zip
-/FLASH/
-/personal-library/
-/personal-inbox/
-/FlashArchive-Image-Pack-Builder/
-/FlashArchive-Image-Pack-Builder.zip
-/FlashArchive-Artwork-*.zip
-/catalog/images/
+# Temporary files
 *.sqlite-wal
 *.sqlite-shm
-flashpoint.sqlite
-*.sol
-.env
-/.env.*
 *.log
-*.image
+*.tmp
+
+# Credentials and security
+.env
+.env.*
 *.pfx
 *.p12
 *.key
+*.pem
+id_ed25519
+id_rsa
+
+# Personal settings and saves
+*.sol
 /settings.json
 /saves/
-/downloads/
-/catalog/local-artwork/
 /catalog/library.json
-/FlashArchive/
