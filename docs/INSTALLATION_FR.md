@@ -1,41 +1,48 @@
-# Installation // FR
+# Installer Flash Archive 0.1.0 sur Windows
 
-Pour installer la Desktop Edition, lancer le setup créé par [le build Windows](../launcher/BUILD_FR.md). La licence GPL, le dossier d’installation et le raccourci Bureau sont accessibles dans l’assistant. Le dossier du menu Démarrer contient le lanceur et son raccourci de désinstallation.
+Les deux éditions pour Windows 10 et 11 x64 incluent Ruffle 0.8.0. Vous pouvez les utiliser avec un compte Windows standard. La première consultation de la bibliothèque GitHub nécessite une connexion Internet. Les jeux se téléchargent à la demande.
 
-## Premier téléchargement
+## Choisir et vérifier le téléchargement
 
-Apr?s synchronisation, les jeux autoris?s apparaissent dans **Available**. Utiliser **Download**, puis **Play** dans **Installed**. F5 actualise les m?tadonn?es. Le menu **File ? Import SWF?** permet aussi de charger une copie personnelle.
+Sur la page [Flash Archive v0.1.0](https://github.com/RufusTheDwarf/Play-old-Flash-games/releases/tag/v0.1.0), téléchargez `SHA256SUMS.txt` et le fichier de votre choix.
 
-## Archive du pack de préparation
+| Fichier | Utilisation |
+| --- | --- |
+| `FlashArchive-Setup.exe` | Installation pour votre compte Windows, avec raccourci dans le menu Démarrer |
+| `FlashArchive-Portable.zip` | Lancement depuis un dossier, sans installation |
 
-Ce ZIP est un patch de préparation, pas un clone complet du dépôt. Il n'inclut ni les anciens jeux, ni Ruffle, ni un launcher compilé. Il doit être extrait à la racine du dépôt existant. La licence actuelle et les dossiers `Ruffle/` et `games/` sont à conserver pendant l'audit, sans republication automatique des fichiers tiers.
-
-1. Dans le dépôt local, exécute `git status --short` et sauvegarde tes modifications locales.
-2. Extrais les fichiers du ZIP dans la racine du dépôt. Remplace `README.md` après avoir conservé une copie si nécessaire. Ne remplace pas un fichier personnalisé sans comparer son contenu.
-3. Ouvre le README dans VS Code puis vérifie `git diff -- README.md`.
-4. Installe les dépendances de validation et exécute les tests :
+Les exécutables de cette version ne sont pas signés avec Authenticode. Dans PowerShell, ouvrez le dossier de téléchargement et exécutez la commande correspondant à votre fichier.
 
 ```powershell
-python -m pip install -r requirements-dev.txt
-python scripts/validate_catalog.py
-python -m unittest discover -s tests -v
+Get-FileHash -Algorithm SHA256 -LiteralPath .\FlashArchive-Setup.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\FlashArchive-Portable.zip
 ```
 
-5. Ajoute uniquement les fichiers de ce pack, pas les jeux téléchargés localement :
+Comparez l’empreinte complète à celle du même fichier dans `SHA256SUMS.txt`. Si elle diffère, ne lancez pas le programme.
 
-```powershell
-git add -- .gitignore README.md COPYRIGHT.md TAKEDOWN.md THIRD_PARTY_NOTICES.md CONTRIBUTING.md catalog docs scripts tests requirements-dev.txt .github/ISSUE_TEMPLATE/game-suggestion.yml
-git diff --cached --stat
-git diff --cached --name-only
-```
+## Démarrer
 
-Vérifie que rien d'autre n'est déjà dans l'index avant le commit. Si tout est correct :
+- **Installation classique**. Lancez `FlashArchive-Setup.exe`, suivez les étapes de l’assistant puis ouvrez Flash Archive depuis le menu Démarrer.
+- **Édition portable**. Extrayez toute l’archive dans un nouveau dossier, puis ouvrez `FlashArchive.exe`. Conservez les autres fichiers à côté de l’exécutable.
 
-```powershell
-git commit -m "Prepare Flash Archive catalog and release documentation"
-git push
-```
+L’interface s’ouvre en anglais sur un nouveau profil. Choisissez **Français** dans **Settings** puis redémarrez l’application.
 
-6. Suis [RELEASES.md](RELEASES.md) pour la première release de test.
+## Télécharger un premier jeu
 
-Les fichiers historiques d?j? suivis restent en place. Les jeux en attente restent exclus du catalogue public.
+1. Attendez la première synchronisation. Ouvrez **Disponibles** et cherchez un titre ou un créateur.
+2. Sélectionnez un jeu que vous avez le droit d’utiliser et cliquez sur **Télécharger**. Le launcher vérifie la taille et l’empreinte SHA-256 du jeu et de chaque ressource avant l’installation.
+3. Dans **Installés**, sélectionnez le jeu et cliquez sur **Jouer**. Ruffle ouvre le fichier local.
+
+La bibliothèque s’actualise au démarrage, puis toutes les cinq minutes par défaut. **F5** lance une actualisation manuelle. Si le réseau est indisponible, le launcher conserve le dernier index valide et les images en cache. Les jeux déjà installés restent jouables si leur fonctionnement est autonome. Certains titres dépendent encore de services en ligne.
+
+Pour ajouter un SWF isolé, choisissez **Fichier → Importer un SWF**. Pour une collection sur disque ou un jeu avec des fichiers annexes, consultez le [guide des bibliothèques](PERSONAL_LIBRARY.md#play-and-synchronize).
+
+## Conserver sa progression
+
+Les deux éditions partagent le dossier `%LOCALAPPDATA%\FlashArchive` du compte Windows. L’édition portable utilise elle aussi ce dossier. Les sauvegardes restent locales.
+
+Fermez le jeu, sélectionnez-le dans **Installés** puis ouvrez **Bibliothèque → Progression sauvegardée**. Choisissez **Exporter une sauvegarde** pour créer un ZIP, ou **Importer une sauvegarde** pour le restaurer. La progression disponible dépend du jeu.
+
+Pour désinstaller la version classique, utilisez les paramètres des applications Windows. La désinstallation conserve les données du profil. Pour l’édition portable, fermez le launcher et retirez uniquement le dossier que vous avez extrait.
+
+[Compilation depuis les sources](../launcher/BUILD_FR.md) · [Gestion des sauvegardes](SAVES.md) · [Dépannage de la synchronisation](CATALOG_SYNC.md)

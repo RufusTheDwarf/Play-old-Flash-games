@@ -1,43 +1,44 @@
 <div align="center">
 <img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/art/header.svg" width="100%" alt="Flash Archive"/>
-
-![Desktop Edition](https://img.shields.io/badge/DESKTOP_EDITION-0.1.0-FF6B35?style=flat-square)
-![Platform](https://img.shields.io/badge/WINDOWS-x64-333333?style=flat-square)
-![Player](https://img.shields.io/badge/RUFFLE-0.8.0-E63946?style=flat-square)
-![License](https://img.shields.io/badge/LAUNCHER-GPL--3.0--or--later-FFB703?style=flat-square)
 </div>
 
-## Flash Archive // Desktop Edition 0.1.0
+## Flash Archive v0.1.0
 
-Browse the public game library, download a title and press **Play**. The first desktop release includes Ruffle 0.8.0 and a classic English and French setup wizard. The launcher interface is in English.
+The first Windows desktop edition lets you browse **312 builds grouped under 298 titles** in the GitHub library. Search by title, creator or year, filter by category and save favorites. Flash Archive fetches a game and its supporting files when you select **Download**.
 
-### Getting started
+### Choose a Windows x64 package
 
-1. Download **FlashArchive-Setup.exe** and follow the wizard. For portable use, extract **FlashArchive-Portable.zip** into a new folder and open **FlashArchive.exe** there. Both packages include the player and desktop dependencies.
-2. Open **Available**. When an approved game is available, choose **Download**. Flash Archive verifies the file before installation.
-3. Press **Play**. For private copies, use **File ? Import SWF?** or **Library ? Import artwork pack?**.
+| Asset | How to use it |
+| --- | --- |
+| **FlashArchive-Setup.exe** | Run the installer for your Windows account and open Flash Archive from the Start menu. |
+| **FlashArchive-Portable.zip** | Extract the complete ZIP into a new folder and open **FlashArchive.exe** there. |
+| **SHA256SUMS.txt** | Compare the SHA-256 hash of the downloaded package with its entry in this file. |
+| **BUILD_REPORT.txt** | Check the build environment and component versions. |
 
-<img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/screenshots/launcher.png" width="100%" alt="Public library in Flash Archive on Windows 11"/>
+Both packages include **Ruffle 0.8.0** and all desktop dependencies. Games are downloaded separately. The Windows executables are **unsigned**. Before opening the installer, run the following command in PowerShell from your download folder. For the portable edition, substitute the ZIP filename.
 
-### What's included
+```powershell
+Get-FileHash .\FlashArchive-Setup.exe -Algorithm SHA256
+```
 
-- Search, categories, sorting, favorites, installed games and per-game details. Artwork loads on demand and remains available from the local cache.
-- Separate catalog and launcher updates. **Refresh catalog** checks stable collection releases. **Discoveries** lists files awaiting review. Approved downloads require matching metadata, size and SHA-256.
-- One transfer at a time with progress and cancellation. Compatible installed games work offline. An interrupted catalog refresh keeps the previous snapshot.
-- Independent Ruffle update checks and a choice of installed player versions. The launcher checks for application updates separately.
+Stop if the hash differs from the matching entry in **SHA256SUMS.txt**.
 
-<img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/screenshots/setup.png" width="75%" alt="Flash Archive setup welcome screen"/>
+### First launch
 
-### Compatibility and verification
+1. Connect to the Internet for the first library refresh. No account is required. To switch to French, select **Français** in **Settings** and restart the launcher.
+2. Open **Available**, select a game you are entitled to use and choose **Download**. The launcher checks the size and SHA-256 of the game and each supporting file against a single Git revision.
+3. Open **Installed**, select the title and choose **Play**. You can also add a local SWF through **File → Import SWF**.
 
-This build was tested on Windows 11 x64. Windows 10 and native high-DPI installer layouts still need verification. Compatibility and online requirements vary by game. Games and artwork require separate permissions.
+### Updates, offline play and saves
 
-The Windows binaries are **unsigned**. Use PowerShell `Get-FileHash .\FlashArchive-Setup.exe -Algorithm SHA256` and compare the result with **SHA256SUMS.txt**. Launcher updates require manual installation in this release. The installed and portable editions both keep games, artwork, settings and saves in `%LOCALAPPDATA%\FlashArchive`.
+The Store checks for library changes in the background. Press **F5** to refresh manually. The last valid library and cached artwork remain available offline. Installed games can run offline if they do not rely on external services.
 
-**FlashArchive-Source.zip** contains the launcher source, build instructions and notices. **FlashArchive-Dependency-Sources.zip** contains upstream source archives with a checksum index. The launcher is GPL-3.0-or-later. See the [third-party notices](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/THIRD_PARTY_NOTICES.md) and [Ruffle source](https://github.com/ruffle-rs/ruffle/tree/v0.8.0).
+The installed and portable editions share `%LOCALAPPDATA%\FlashArchive` on the same Windows account. Close a game before using **Library → Saved progress** to export or restore a backup. Support for progress and offline play varies by game.
 
-Created and published by Onlyrutsuu. Developed by RufusTheDwarf.
+The library count includes alternate builds. Some titles have provisional identifications. Redistribution rights for the archived games and images remain unverified. Inclusion in the library does not establish permission to redistribute them or guarantee compatibility.
 
-Thank you to the original game creators, the Ruffle team, archivists and everyone keeping browser games playable.
+[Installation en français](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/INSTALLATION_FR.md) · [Library guide](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/docs/PERSONAL_LIBRARY.md) · [Source and license](https://github.com/RufusTheDwarf/Play-old-Flash-games/tree/v0.1.0) · [Third-party notices](https://github.com/RufusTheDwarf/Play-old-Flash-games/blob/v0.1.0/THIRD_PARTY_NOTICES.md)
 
-<img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/art/footer.svg" width="100%" alt="Thank you for playing"/>
+Flash Archive is licensed under GPL-3.0-or-later. Created and published by Onlyrutsuu. Developed by RufusTheDwarf.
+
+<img src="https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/v0.1.0/docs/art/footer.svg" width="100%" alt="Flash Archive footer"/>

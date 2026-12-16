@@ -1,23 +1,29 @@
-# Personal libraries
+# GitHub and local libraries
 
-Keep original files in a separate folder. The repository ignores `FLASH/`, `Flash-Games-Clean/`, `personal-inbox/` and `personal-library/`. Store each multi-file game in its own directory with its original entry point, resource names and subfolders. Unpack archives separately and review their contents before adding a game. Avoid copying players, plugins, browser profiles, save files or a whole Flashpoint installation into the library.
+The Store reads [personal-library/manifest.json on main](https://raw.githubusercontent.com/RufusTheDwarf/Play-old-Flash-games/main/personal-library/manifest.json) alongside the [approved catalog](../catalog/games.json). No GitHub account, clone or launcher update is needed to pick up library changes. The [CSV index](../personal-library/classement.csv) groups builds by studio or creator, series and title. The launcher reads the JSON.
+
+Open **Available**, select a game you are entitled to use and choose **Download**. The launcher fetches the entry SWF and the files listed under `support`, preserving relative paths for levels, data and other movies. It takes each file from the Git commit that supplied the manifest. Artwork loads separately as you browse. Installation finishes only after all game files pass their size and SHA-256 checks.
+
+The current library's redistribution status is `unverified`. Listing a game here does not add it to the approved catalog. For the refresh schedule, offline cache and error recovery, see [Library synchronization](CATALOG_SYNC.md).
+
+For a single local SWF, use **File → Import SWF**. For a folder with multiple games or a game with supporting files, follow the steps below.
 
 ## Prepare and update
 
-Run these commands in PowerShell at the repository root with the launcher environment installed.
+Keep originals in a separate input folder. Give each multi-file game its own directory with its original entry point, resource names and subfolders. Unpack archives separately and review their contents. Leave out players, plugins, browser profiles, saves, caches and the Flashpoint installation.
+
+Run these commands in PowerShell at the repository root with the [launcher environment](../launcher/BUILD_FR.md) installed. Place your input under `personal-inbox`. The example writes a private collection outside the checkout.
 
 ~~~powershell
 $py = '.\launcher\.venv\Scripts\python.exe'
-& $py scripts\prepare_personal.py personal-inbox --dry-run
-& $py scripts\prepare_personal.py personal-inbox
-& $py scripts\prepare_personal.py 'D:\Games\example.swf'
+$library = Join-Path $env:USERPROFILE 'FlashLibrary'
+& $py scripts\prepare_personal.py personal-inbox --output $library --dry-run
+& $py scripts\prepare_personal.py personal-inbox --output $library
 ~~~
 
-Pass one or more folders or movies. Use `--output D:\FA` for a short private destination outside Git. Simulation reads and validates the sources without updating the library. For the maintainer's extracted archive and reviewed artwork, run the following command.
+Pass one or more folders or movies. The first command checks the inputs without writing files. Repeat the second command to add new games to the same folder. To include a reviewed artwork ZIP, pass `--artwork-pack C:\path\to\images.zip`.
 
-~~~powershell
-& $py scripts\prepare_personal.py FLASH personal-inbox --artwork-pack 'FlashArchive-Image-Pack-Builder\FlashArchive-Artwork-Reviewed.zip'
-~~~
+**Check the output path before importing.** Without `--output`, the tool targets the tracked `personal-library/` tree. Git ignores `FLASH/`, `Flash-Games-Clean/`, `personal-inbox/`, local reports and metadata edits. Files in the prepared games and artwork folders can be committed.
 
 The importer reads inventory.json or a comma or semicolon separated inventory.csv by SHA-256. It checks the decoded timeline, hashes the version and decoded bytes to recognize recompressed copies, and preserves distinct revisions. A filename alone is a provisional label. The importer keeps original filenames, including local resource paths such as levels, tracks and assets. Review dynamically constructed paths, server calls and SWFs that load another movie. A static string can refer to credits, optional advertising or an embedded resource. Browse reports/collection.csv for the current inventory. Inspect reports/files.json and reports/excluded.json for each decision. Review unresolved entries before playing. Existing entries survive incremental imports. To reassess exclusions or rebuild from scratch, use a new output directory and copy your metadata edits first.
 
@@ -25,20 +31,27 @@ The importer reads inventory.json or a comma or semicolon separated inventory.cs
 
 Find the movie SHA-256 in manifest.json. In metadata/edits.json, use that full lowercase SHA-256 as the key and a JSON object as the value. Supported fields include title, creator, studio, series, year, description, category, evidence, dependencies, compatibility and offline. Add an exclude field with a reason to omit a non-game. Excluding an existing entry removes it from the index and leaves the files on disk. Use title_id to group distinct builds for reporting. Rerun the importer on the original folder. Edit the input records instead of the generated manifest.
 
-Add thumbnail.png and gameplay.png under artwork/<game-id>/, or use JPEG files with the same stems. Each image must fit within 4 MiB. Keep the source and permission record for each image. A reviewed artwork ZIP maps images to exact SWF hashes. Unmatched titles use the launcher placeholder. The local artwork menu also allows per-computer overrides.
+Add `thumbnail.png` and `gameplay.png` under `artwork/<game-id>/`, or use JPEG files with the same stems. Each image must fit within 4 MiB. Keep the source and permission record for each image. A reviewed artwork ZIP maps images to exact SWF hashes. Unmatched titles use the launcher placeholder. The local artwork menu also allows per-computer overrides.
 
 ## Play and synchronize
 
+Close the launcher. From the same PowerShell session, select your local library and run the launcher from source. To test the checked-out collection, use `$library = '.\personal-library'` first.
+
 ~~~powershell
-$env:FLASH_ARCHIVE_LIBRARY = (Resolve-Path .\personal-library).Path
+$env:FLASH_ARCHIVE_LIBRARY = (Resolve-Path -LiteralPath $library).Path
 & $py launcher\main.py
 ~~~
 
-The variable selects the private folder for this process. Close the launcher and remove the variable with `Remove-Item Env:FLASH_ARCHIVE_LIBRARY` to return to the public GitHub feed. An older launcher needs the updated code once. Subsequent additions only change the library. At startup, on F5 and on the configured timer, the launcher reads manifest.json and keeps the last valid snapshot per folder. Select a game in Available and choose Download. The launcher checks sizes and SHA-256, stages the bundle in the user profile and makes it available offline. Installed copies keep their local SHA-256 identity and the existing save system.
+You can also start `FlashArchive.exe` from this shell in place of the Python command. While the variable is set, the Store reads only that folder. It refreshes on startup, on **F5** and on the configured timer. **Download** verifies and copies the selected files into your Windows profile. To return to GitHub, close the launcher, run `Remove-Item Env:FLASH_ARCHIVE_LIBRARY` in that shell and reopen it.
 
 For multiple computers, use a private synchronized folder on each machine. Authenticate in the sync client. Choose one writer, share only with authorized accounts, and keep reports, metadata edits and candidate records private. Only games/, artwork/ and manifest.json are needed for playback. Copy content first and replace the manifest last. Use ordinary local files or mark them available offline if the provider exposes placeholders as reparse points. Only select folders you trust. A malicious writer could replace a file and its checksum together. Point each computer at its local path. The client controls cloud transfer and may prefetch files. The launcher only copies a game into its profile when requested. This does not sync progress.
 
-A direct private HTTPS feed would need an authenticated manifest reader and a streaming download path for games and images. Use an OS credential store and per-host authorization headers, reject cross-host redirects and keep credentials out of URLs, logs, manifests and Git. The folder workflow needs no API token or server code.
+## Add a game to the GitHub library
+
+1. Check that the game, its supporting files, artwork and text can be shared. Keep private permission records outside Git. Document uncertain identity, compatibility and rights accurately.
+2. From an up-to-date checkout, prepare the new game with `--output personal-library` using the commands above. Check the dry run first. Review each changed record and test it in folder mode. Check a level change or another action that reads supporting files.
+3. Update `personal-library/classement.csv` to match the new records. Review the staged paths and sizes. Include the manifest, the index and all referenced files for that game in the same commit. Keep raw sources, duplicate copies, reports, edits and credentials out of the commit.
+4. After review and integration into `main`, press **F5**. Check the new entry, its artwork and its download from a fresh profile. The library refresh works independently of launcher releases.
 
 ## Check compatibility
 
@@ -62,6 +75,6 @@ Check the menu, controls, actual play, a level transition, sound and offline res
 
 ## Public review
 
-Only catalog/games.json drives public downloads. The review queue and private manifest are never public feeds. For individual contributions use scripts/prepare_game.py without --apply for a preview. A private batch can be prepared with metadata/approvals.json keyed by exact movie SHA-256. Each reviewed record needs source_url, rights with status and evidence, reuse_rights and an image_evidence map keyed by the two image hashes. Set authorized only with documented permission for each item, including any texts. Verify a creator, a single self-contained SWF, the offline status and a compatibility record with status, ruffle_version, platform and notes. Unverified records stay out of candidates.json.
+Only `catalog/games.json` drives the approved release catalog. The review queue is descriptive. For individual contributions use `scripts/prepare_game.py` without `--apply` for a preview. A private batch can be prepared with `metadata/approvals.json` keyed by exact movie SHA-256. Each reviewed record needs `source_url`, rights with status and evidence, `reuse_rights` and an `image_evidence` map keyed by the two image hashes. Set `authorized` only with documented permission for each item, including any texts. Verify a creator, a single self-contained SWF, the offline status and a compatibility record with status, `ruffle_version`, platform and notes. Unverified records stay out of `candidates.json`.
 
 Use the reviewed candidates.json with scripts/prepare_collection.py stage as described in docs/RELEASES.md. Only verify a release after the maintainer publishes it. The verification step checks actual GitHub assets before producing public metadata. A change to the approved manifest on main is picked up by the default Store on refresh without a new setup.

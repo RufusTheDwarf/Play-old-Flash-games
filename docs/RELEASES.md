@@ -2,7 +2,7 @@
 
 ## Collection publique et publication par lots
 
-Le fichier `catalog/games.json` contient uniquement les m?tadonn?es approuv?es. V?rifier les assets publics avant toute mise ? jour du catalogue. Garder les [collections personnelles](PERSONAL_LIBRARY.md) s?par?es.
+Le fichier `catalog/games.json` contient uniquement les métadonnées approuvées. Vérifier les assets publics avant toute mise à jour du catalogue. Garder les [collections personnelles](PERSONAL_LIBRARY.md) séparées.
 
 ### Préparer une nouvelle collection
 
@@ -26,7 +26,7 @@ New-Item -ItemType Directory -Path $work
 Get-ChildItem "$work\ready\assets" -File
 ```
 
-Ne jamais remplacer les octets d?une collection existante.
+Ne jamais remplacer les octets d’une collection existante.
 
 ### Publier la collection après autorisation explicite
 

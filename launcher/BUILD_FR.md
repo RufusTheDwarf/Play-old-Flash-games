@@ -40,7 +40,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ~~~
 
-Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir un jeu autoris? disponible, puis **Download** et **Play**. Le catalogue public et la file de révision sont récupérés depuis GitHub. Un profil neuf hors ligne ne contient pas de catalogue préchargé. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
+Ouvrir **All Games** ou **Available**. Une fois le catalogue synchronisé, choisir un jeu disponible que vous avez le droit d’utiliser, puis **Download** et **Play**. Le catalogue public et la file de révision sont récupérés depuis GitHub. Un profil neuf hors ligne ne contient pas de catalogue préchargé. Les installations GitHub attendent la vérification des assets. Le menu **File → Import SWF…** reste disponible pour les copies personnelles et **Local Imports** permet de les retrouver. Les titres en révision restent dans catalog/review-queue.json. Les jeux installés restent accessibles hors connexion.
 
 ## Artefacts et diagnostics
 
