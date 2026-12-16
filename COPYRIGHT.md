@@ -48,3 +48,7 @@ This policy does not replace applicable copyright law or GitHub's [DMCA policy](
 Flash Archive is not affiliated with Adobe, Ruffle, Internet Archive, Flashpoint Archive or the original game studios.
 
 Our purpose is to preserve digital culture and keep the history of browser gaming accessible.
+
+## Scope of review
+
+Original project games have their own documented source and asset licenses. Third-party SWFs require evidence covering redistribution and related artwork; metadata-only records do not authorize file downloads. Local personal imports are not a grant to publish them. Record permissions using the [creator procedure](docs/launch/CREATOR_PERMISSIONS.md). Swiss copyright guidance: https://www.ige.ch/en/protecting-your-ip/copyright/using-a-work . This is project policy, not a definitive legal opinion.

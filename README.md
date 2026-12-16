@@ -38,6 +38,13 @@ An independent digital preservation project for the games we grew up with.
 
 <p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&height=4&color=0:8D1010,50:FF6B35,100:FFB703" width="85%" alt="Arcade section divider"/></p>
 
+## Launch status / Phase 16
+
+> [!IMPORTANT]
+> The new public launcher release is not approved. Phase 15 integration remains incomplete. Historical screenshots, catalog releases and feature descriptions below are not evidence of final acceptance. No verified public launcher package is available at this snapshot.
+
+[Phase 16 launch documentation](docs/launch/README.md) / [Player guide](docs/guides/GETTING_STARTED.md) / [Release gates](docs/launch/RELEASE_CHECKLIST.md) / [Security](SECURITY.md)
+
 ## 01 / About the project
 
 Flash games were once a part of everyday life on the Internet. A browser was all you needed to discover a new adventure, play a tower defense game or spend an afternoon trying to beat a high score.
@@ -50,10 +57,6 @@ This project has no commercial purpose. There are no plans for advertising, subs
 
 > [!NOTE]
 > Desktop Edition 0.1.0 can be built locally. The original manual archive and its bundled Ruffle files are preserved as part of the project history. The launcher uses its own pinned upstream Ruffle release.
-
-### Phase 07 / Internationalization
-
-The launcher offers an English and French interface, with a language preference stored locally. See [Phase 07 // Internationalization](docs/INTERNATIONALIZATION.md) for the implementation and test instructions.
 
 ### Phase 07 / Internationalization
 

@@ -1,36 +1,53 @@
-name: Game suggestion
-description: Suggest a Flash game for review without uploading binaries.
+name: "Game suggestion"
+description: "Submit historical metadata without uploading game files."
 title: "Game suggestion: "
 body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities request a private channel via SECURITY.md."
   - type: input
     id: title
     attributes:
-      label: Game title
+      label: "Original game title"
     validations:
       required: true
-
   - type: input
     id: creator
     attributes:
-      label: Original developer or studio
-
+      label: "Original creator or unknown"
+    validations:
+      required: true
   - type: input
+    id: year
+    attributes:
+      label: "Publication year or unknown"
+  - type: textarea
     id: source
     attributes:
-      label: Original or authorized source page
-
+      label: "Original site and historical sources"
+    validations:
+      required: true
+  - type: textarea
+    id: revision
+    attributes:
+      label: "Known version and technical details"
+  - type: textarea
+    id: description
+    attributes:
+      label: "Game description"
+    validations:
+      required: true
   - type: textarea
     id: rights
     attributes:
-      label: Redistribution permission or public license
-      description: Do not post confidential correspondence or personal data.
-
+      label: "Public redistribution evidence or unknown"
+      description: "Separate SWF, images and audio. Do not post private correspondence."
+    validations:
+      required: true
   - type: textarea
     id: test
     attributes:
-      label: Compatibility test
-      description: Ruffle version, operating system, gameplay and known issues.
-
+      label: "Ruffle version and compatibility evidence"
   - type: checkboxes
     id: confirmation
     attributes:

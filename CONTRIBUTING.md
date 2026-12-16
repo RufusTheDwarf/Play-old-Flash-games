@@ -25,3 +25,23 @@ python -m unittest discover -s tests -v
 ```
 
 Keep changes focused. Preserve attribution and existing license files. Never commit downloaded game binaries, test payloads or personal permission correspondence inadvertently.
+
+## Development workflow
+
+Fork the repository if needed, clone your fork, fetch the intended base and create a focused branch. Read AGENTS.md and the component documentation first. Do not commit private profiles, builds, credentials or unapproved games.
+
+```sh
+git clone https://github.com/RufusTheDwarf/Play-old-Flash-games.git
+cd Play-old-Flash-games
+git status --short
+git switch -c contribution/my-change
+```
+
+For actual contributions use your fork remote. Run the root checks above and the launcher suite from launcher using its documented environment. See [Windows build](launcher/BUILD_FR.md), [integration handoff](docs/PHASE_15_HANDOFF.md) and [internationalization](docs/INTERNATIONALIZATION.md). Linux, Web, Rust, accounts and later Originals require their corresponding historical branch instructions until integrated. Don't claim to build a component that is absent. Keep translations in sync, use existing patterns, add regression tests, and document user-visible changes. For original games include source, build instructions and explicit asset licenses. Review licenses and rights independently of code tests.
+
+Run the launch documentation validator with Python 3.10+ and PyYAML installed in a development virtual environment:
+```sh
+python -m pip install PyYAML
+python scripts/validate_launch_docs.py
+```
+Open a pull request with scope, results and limitations. No direct main push or release without approval. See [catalog contributions](docs/guides/CATALOG_CONTRIBUTION.md), [compatibility](docs/guides/COMPATIBILITY_TESTING.md), [conduct](CODE_OF_CONDUCT.md) and [security](SECURITY.md). DCO is under consideration, not imposed.

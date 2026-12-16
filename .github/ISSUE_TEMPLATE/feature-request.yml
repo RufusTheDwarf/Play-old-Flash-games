@@ -1,0 +1,23 @@
+name: "Feature request"
+description: "Propose an improvement to the project."
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post secrets, private saves, personal paths or unauthorized SWFs. For vulnerabilities request a private channel via SECURITY.md."
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem and affected users"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives, risks or limitations"

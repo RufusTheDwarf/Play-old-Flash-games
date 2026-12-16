@@ -13,3 +13,7 @@ Include the title of the work, affected URL or asset, your relationship to the w
 5. Publish a catalog update so future clients no longer offer the affected download.
 
 Copies already downloaded by users or held by forks or third-party archives cannot be guaranteed to disappear. This procedure is not a substitute for redistribution permission or GitHub policy.
+
+## Operational safeguards
+
+Record affected stable ID, revision/hash, claim and evidence privately. Acknowledge according to availability, restrict new downloads pending review when warranted, and publish a higher-version manifest only with approval. Do not silently reuse a tag or delete historical branches. Coordinate removal of disputed release assets and tracked content with the maintainer and platform as applicable. Do not remotely delete local imports or saves; explain that local copies are managed by their owners. Review metadata and artwork separately. Verify a new and existing client no longer offer the disputed download, while unrelated entries and local data remain intact. The Swiss IPI's [guidance](https://www.ige.ch/en/protecting-your-ip/copyright/using-a-work) is a starting point, not a legal determination.
