@@ -110,7 +110,7 @@ Universal Save States lacks proven full VM capture and restoration in a new proc
 
 ## Catalog and release inventory
 
-Only two published releases/tags were observed: catalog-0.1.0 (0ee25b119eab2dab631417c32ef3533e26b7f860) and catalog-0.1.1 (83ed0259eebec5a753ceb33ea823947aef56b8a4). No launcher release/tag was observed. The schema 2 catalog version 0.1.1 has two authorized entries, Orbit Scout and Summit Sums. Their SWF, thumbnail and gameplay metadata match the GitHub release asset URL, size and digest fields; the actual bytes were not downloaded in this execution. Bloons Tower Defense remains a public historical release asset with unverified redistribution status and is excluded from the authorized download catalog. Do not reproduce it in any new artifact. Maintainer must review removal or restricted distribution of the existing asset, without rewriting history or silently deleting anything.
+Only two published releases/tags were observed: catalog-0.1.0 (0ee25b119eab2dab631417c32ef3533e26b7f860) and catalog-0.1.1 (83ed0259eebec5a753ceb33ea823947aef56b8a4). No launcher release/tag was observed. The schema 2 catalog version 0.1.1 had two entries at the time of this check. Their SWF, thumbnail and gameplay metadata match the GitHub release asset URL, size and digest fields; the actual bytes were not downloaded in this execution. Bloons Tower Defense remains a public historical release asset with unverified redistribution status and is excluded from the authorized download catalog. Do not reproduce it in any new artifact. Maintainer must review removal or restricted distribution of the existing asset, without rewriting history or silently deleting anything.
 
 ## Security and dependency release gates
 

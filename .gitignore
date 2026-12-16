@@ -4,31 +4,81 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Local work and packaging
-.flash-archive-work/
+# Build files
 build/
 dist/
+.flash-archive-work/
+/RELEASE-v0.1.0/
 
-# Local game downloads
-*.swf
+# Source collections, duplicate archives and Flashpoint installations
+/FLASH/
+/Flash-Games-Clean/
+/Flash-Games-Clean.zip
+/personal-inbox/
 /FlashArchive-Image-Pack-Builder/
 /FlashArchive-Image-Pack-Builder.zip
 /FlashArchive-Artwork-*.zip
-/catalog/images/
+/FlashArchive/
+/downloads/
+flashpoint.sqlite
+*.image
+
+# Only the prepared library, playback resources and indexes belong here.
+# Keep import reports, edits and source inventories local.
+*.[sS][wW][fF]
+/personal-library/**
+!/personal-library/manifest.json
+!/personal-library/classement.csv
+!/personal-library/games/
+!/personal-library/games/**/
+!/personal-library/games/**/*.[sS][wW][fF]
+!/personal-library/games/**/*.xml
+!/personal-library/games/**/*.json
+!/personal-library/games/**/*.dat
+!/personal-library/games/**/*.bin
+!/personal-library/games/**/*.txt
+!/personal-library/games/**/*.jpg
+!/personal-library/games/**/*.jpeg
+!/personal-library/games/**/*.png
+!/personal-library/games/**/*.gif
+!/personal-library/games/**/*.mp3
+!/personal-library/games/**/*.ogg
+!/personal-library/games/**/*.wav
+!/personal-library/games/**/*.flv
+!/personal-library/artwork/
+!/personal-library/artwork/*/
+!/personal-library/artwork/*/*.png
+!/personal-library/artwork/*/*.jpg
+!/personal-library/artwork/*/*.jpeg
+
+# Temporary files
 *.sqlite-wal
 *.sqlite-shm
-flashpoint.sqlite
-*.sol
-.env
-/.env.*
 *.log
-*.image
+*.tmp
+*.bak
+*.part
+*~
+.cache/
+Thumbs.db
+Desktop.ini
+
+# Credentials and security
+.env
+.env.*
 *.pfx
 *.p12
 *.key
+*.pem
+id_ed25519
+id_rsa
+
+# Personal settings and saves
+/.vscode/settings.json
+*.sol
+/personal-library/games/**/settings.json
 /settings.json
 /saves/
-/downloads/
+/catalog/images/
 /catalog/local-artwork/
 /catalog/library.json
-/FlashArchive/

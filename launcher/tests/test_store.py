@@ -37,7 +37,8 @@ class StoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, \
              patch.object(core, 'DATA', Path(folder)), \
              patch.object(ui.Window, 'startup'), \
-             patch.object(ui.Window, 'schedule_artwork'):
+             patch.object(ui.Window, 'schedule_artwork'), \
+             patch.object(ui.personal, 'synchronize', return_value=[]):
             core.atomic_json(core.DATA / 'catalog/games.json', core.EMPTY)
             original = approved()
             second = {**approved(name='another.swf'), 'id': 'another-game',

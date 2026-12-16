@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 from jsonschema import ValidationError
 
 from . import APP_NAME, AUTHOR, COPYRIGHT, DEVELOPER, EDITION, NAME, PUBLISHER, REPO, SLOGAN, VERSION
-from . import artwork, artwork_pack, collections, core, library_view, releases, runtime, saves
+from . import artwork, artwork_pack, collections, core, library_view, personal, releases, runtime, saves
 from .state import atomic_json, load_settings
 from .i18n import translator, normalize_language
 from .widgets import Downloads, Settings, button, format_size, label
@@ -100,7 +100,14 @@ class Window(QMainWindow):
         self.artwork_timer.timeout.connect(self.update_artwork)
         self.rows = []
         self.selected = None
-        self.remote = collections.cached_snapshot()
+        self.personal_root = personal.configured()
+        self.library_online = False
+        try:
+            self.personal_games = personal.cached(self.personal_root)
+        except (ValueError, ValidationError, OSError):
+            LOG.warning('Ignoring invalid personal cache')
+            self.personal_games = []
+        self.remote = collections.LibrarySnapshot(core.EMPTY) if self.personal_root else collections.cached_snapshot()
         self.review = self.remote.review
         self.library_entries = []
         self.discoveries = []
@@ -468,9 +475,21 @@ class Window(QMainWindow):
             else:
                 job.done(None)
         else:
+            if key == 'feed':
+                self.library_online = False
+                if status == 'RateLimited':
+                    self.catalog_not_before = max(self.catalog_not_before, time.monotonic() + result)
+                    self.schedule_catalog()
+                self.network.setText(self.t('Library offline · cached' if self.personal_games else 'Library offline'))
+                if not self.rows:
+                    self.selection()
             if key == 'catalog':
                 self.artwork_online = False
-                self.network.setText(self.t('Catalog offline · cached' if self.remote.complete else 'Catalog offline'))
+                if self.personal_root:
+                    self.library_online = False
+                if not self.library_online:
+                    cached = self.remote.complete or self.personal_games
+                    self.network.setText(self.t('Catalog offline · cached' if cached else 'Catalog offline'))
                 if not self.rows:
                     self.selection()
             self.statusBar().showMessage(self.t(error) if error else self.t(status), 15000)
@@ -479,10 +498,11 @@ class Window(QMainWindow):
         if key == 'catalog':
             if status == 'Complete':
                 self.catalog_failures = 0
-                self.catalog_not_before = 0.0
+                if self.catalog_not_before <= time.monotonic():
+                    self.catalog_not_before = 0.0
                 self.schedule_catalog()
             elif status == 'RateLimited':
-                self.catalog_not_before = time.monotonic() + result
+                self.catalog_not_before = max(self.catalog_not_before, time.monotonic() + result)
                 self.schedule_catalog()
             else:
                 self.catalog_failures = min(self.catalog_failures + 1, 3)
@@ -508,7 +528,28 @@ class Window(QMainWindow):
         box.exec()
 
     def sync(self, checked=False, *, quiet=False):
-        if self.closing or 'catalog' in self.jobs:
+        if self.closing or 'catalog' in self.jobs or 'feed' in self.jobs:
+            return
+
+        def loaded(games):
+            changed = self.personal_games != games
+            reconnecting = not self.library_online
+            self.personal_games = games
+            self.library_online = True
+            label = 'Personal library · {count}' if self.personal_root else 'GitHub library · {count}'
+            self.network.setText(self.t(label, count=len(games)))
+            if changed or reconnecting:
+                self.artwork_misses.clear()
+                self.schedule_artwork()
+            if changed:
+                self.load_library()
+            elif not self.rows:
+                self.selection()
+
+        if self.personal_root:
+            self.run_job('catalog', lambda _, cancel: personal.synchronize(self.personal_root, cancel),
+                         loaded, quiet)
+            self.catalog_timer.stop()
             return
         if time.monotonic() < self.catalog_not_before:
             if not quiet:
@@ -523,7 +564,8 @@ class Window(QMainWindow):
             self.remote = data
             self.review = data.review
             self.artwork_online = True
-            self.network.setText(self.t('Catalog · {version}', version=data.catalog['catalog_version']))
+            if 'feed' in self.jobs:
+                self.network.setText(self.t('Catalog · {version}', version=data.catalog['catalog_version']))
             if changed or reconnecting:
                 self.artwork_misses.clear()
             if changed:
@@ -532,7 +574,7 @@ class Window(QMainWindow):
                 if count:
                     self.statusBar().showMessage(
                         self.t('Catalog updated · {count} game update(s) available', count=count), 8000)
-                else:
+                elif not self.personal_games:
                     self.statusBar().showMessage(
                         self.t('{count} approved games · {assets} published SWF files',
                                count=len(data.catalog['games']), assets=len(data.assets)), 8000)
@@ -541,6 +583,8 @@ class Window(QMainWindow):
             if reconnecting or changed:
                 self.schedule_artwork()
 
+        # A failed release lookup must not hide a valid library (or vice versa).
+        self.run_job('feed', lambda _, cancel: personal.synchronize(None, cancel), loaded, quiet)
         if self.run_job('catalog', lambda _, cancel: collections.synchronize(cancel), done, quiet):
             self.catalog_timer.stop()
             self.network.setText(self.t('Catalog · connecting'))
@@ -550,6 +594,7 @@ class Window(QMainWindow):
     def load_library(self):
         self.local = {game['id']: game for game in core.library()}
         self.library_entries = library_view.library_rows(self.remote, self.local.values())
+        personal.extend_rows(self.library_entries, self.personal_games)
         self.discoveries = library_view.discovery_rows(self.remote, self.review)
         try:
             locally_saved = core.local_artworks()
@@ -648,9 +693,11 @@ class Window(QMainWindow):
             description = self.t('Choose Favorite on a game to find it here.')
         elif self.nav.currentRow() == INSTALLED:
             description = self.t('Choose a game in Available and click Download.')
-        elif 'catalog' in self.jobs:
+        elif 'catalog' in self.jobs and self.personal_root:
+            description = self.t('Checking the personal library...')
+        elif 'catalog' in self.jobs or 'feed' in self.jobs:
             description = self.t('Checking GitHub for published games…')
-        elif not self.artwork_online:
+        elif not (self.artwork_online or self.library_online):
             description = self.t('No games cached here. Refresh the catalog when connected.')
         else:
             description = self.t('No games available for download. Check Discoveries for files awaiting review.')
@@ -772,7 +819,7 @@ class Window(QMainWindow):
                 continue
             if manual:
                 self.artwork_retry = None
-            self.fetch_artwork(image, reference, allow_download=manual or self.artwork_online)
+            self.fetch_artwork(image, reference, allow_download=manual or self.artwork_online or self.library_online)
             break
 
     def fetch_artwork(self, image, reference, *, allow_download):
@@ -882,7 +929,7 @@ class Window(QMainWindow):
         playing = bool(game and game['id'] in self.processes)
         launching = 'launch' in self.jobs
         self.import_action.setEnabled(not mutating and not self.closing)
-        self.sync_button.setEnabled('catalog' not in self.jobs and not self.closing)
+        self.sync_button.setEnabled('catalog' not in self.jobs and 'feed' not in self.jobs and not self.closing)
         self.favorite_button.setEnabled(bool(game and game['_aliases']) and not self.closing)
         favorite = game and library_view.is_favorite(game, self.values['favorites'])
         self.favorite_button.setText(self.t('Unfavorite' if favorite else 'Favorite'))
@@ -1044,10 +1091,15 @@ class Window(QMainWindow):
                 self.category.setCurrentIndex(0)
                 self.nav.setCurrentRow(INSTALLED)
                 for row, item in enumerate(self.rows):
-                    if item['id'] == entry['id']:
+                    if item['id'] == current['id']:
                         self.table.selectRow(row)
                         break
 
+        if current.get('_personal'):
+            total = entry['size_bytes'] + sum(i['size_bytes'] for i in entry.get('support', []))
+            self.transfer(entry['filename'], total, lambda progress, cancel: personal.install(
+                self.personal_root, entry, progress, cancel), installed)
+            return
         self.transfer(
             core.asset_filename(entry['download_url']), entry['size_bytes'],
             lambda progress, cancel: core.install_game(

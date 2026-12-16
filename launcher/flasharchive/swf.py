@@ -4,6 +4,7 @@
 import lzma
 import tempfile
 import zlib
+from contextlib import contextmanager
 from pathlib import Path
 
 MAX_PREFIX = 32
@@ -108,7 +109,7 @@ def _inflate(source, body, signature, expected, check):
         raise ValueError('SWF compression size mismatch')
 
 
-def _check_tags(body, end, check):
+def check_tags(body, end, check):
     first = body.read(1)
     if not first:
         raise ValueError('Empty movie')
@@ -130,33 +131,44 @@ def _check_tags(body, end, check):
         if body.tell() + length > end:
             break
         if code == 0:
-            if not length and body.tell() == end and seen and seen == frames:
+            if not length and body.tell() == end:
+                if not seen or seen != frames:
+                    raise ValueError(f'Invalid SWF frame count: declared {frames}, found {seen}')
                 return
             break
         if code == 1:
             if length:
-                break
+                raise ValueError(f'Invalid SWF ShowFrame payload length: {length}')
             seen += 1
         body.seek(length, 1)
     raise ValueError('Invalid SWF tag stream, frame count or end marker')
 
 
-def validate_movie(path: Path, check=lambda: None):
-    """Validate the full top-level timeline of a distribution, without executing code."""
-    metadata = inspect_swf(path)
+@contextmanager
+def movie_body(path: Path, check=lambda: None):
+    """Expose a bounded, decoded timeline without executing any ActionScript."""
     with path.open('rb') as source:
         header = source.read(8)
         end = int.from_bytes(header[4:], 'little')
-        if end > 512 * 1024**2:
-            raise ValueError('Oversized movie')
+        if header[:3] not in (b'FWS', b'CWS', b'ZWS') or not 14 <= end <= 512 * 1024**2:
+            raise ValueError('Invalid or oversized movie')
         if header[:3] == b'FWS':
-            _check_tags(source, end, check)
+            if path.stat().st_size != end:
+                raise ValueError('Uncompressed SWF size mismatch')
+            yield source, end
         else:
-            with tempfile.TemporaryFile() as body:
+            with tempfile.SpooledTemporaryFile(max_size=16 * 1024**2) as body:
                 try:
                     _inflate(source, body, header[:3], end - 8, check)
                 except (zlib.error, lzma.LZMAError) as exc:
                     raise ValueError('Invalid compressed movie') from exc
                 body.seek(0)
-                _check_tags(body, end - 8, check)
+                yield body, end - 8
+
+
+def validate_movie(path: Path, check=lambda: None):
+    """Validate the full top-level timeline of a distribution, without executing code."""
+    metadata = inspect_swf(path)
+    with movie_body(path, check) as (body, end):
+        check_tags(body, end, check)
     return metadata

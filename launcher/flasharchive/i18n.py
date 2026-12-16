@@ -5,6 +5,11 @@ LANGUAGES = {'en': 'English', 'fr': 'Français'}
 DEFAULT_LANGUAGE = 'en'
 
 FR = {
+    "Checking the personal library...": "Lecture de la collection personnelle...",
+    "Personal library · {count}": "Bibliothèque personnelle · {count}",
+    "GitHub library · {count}": "Bibliothèque GitHub · {count}",
+    "Library offline · cached": "Bibliothèque hors ligne · en cache",
+    "Library offline": "Bibliothèque hors ligne",
     "Catalog refresh": "Actualisation du catalogue",
     "Refresh the catalog in the background": "Actualiser le catalogue en arrière-plan",
     "Manual only after startup": "Manuelle après le démarrage",

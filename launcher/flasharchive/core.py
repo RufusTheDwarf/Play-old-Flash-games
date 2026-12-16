@@ -105,6 +105,8 @@ class Redirects(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         checked_url(newurl, self.hosts)
+        if urlsplit(req.full_url).hostname == 'raw.githubusercontent.com':
+            raise ValueError('Unexpected redirect for a pinned GitHub file')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -119,16 +121,17 @@ def request(url: str, hosts: set[str] = HOSTS, *, extra_headers=None):
     return urllib.request.build_opener(Redirects(hosts)).open(req, timeout=12)
 
 
-def read_json_response(response):
+def read_json_response(response, *, limit=4 * 1024**2, cancel=None):
     deadline = time.monotonic() + 30
     data = bytearray()
     checked_url(response.geturl())
     read_chunk = getattr(response, 'read1', response.read)
     while chunk := read_chunk(64 * 1024):
+        check_cancel(cancel)
         if time.monotonic() > deadline:
             raise TimeoutError('GitHub response timed out')
         data.extend(chunk)
-        if len(data) > 4 * 1024**2:
+        if len(data) > limit:
             raise ValueError('GitHub response too large')
     return json.loads(data)
 
@@ -160,6 +163,8 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
                 source = request(url) if hosts is HOSTS else request(url, hosts)
                 with source as response:
                     checked_url(response.geturl(), hosts)
+                    if urlsplit(url).hostname == 'raw.githubusercontent.com' and response.geturl() != url:
+                        raise ValueError('Unexpected GitHub file URL')
                     received = 0
                     progress(0, size)
                     h = hashlib.sha256()
@@ -180,6 +185,8 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
             os.replace(temp, target)
             return
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             check_cancel(cancel)
             if isinstance(exc, urllib.error.HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
                 raise
@@ -247,6 +254,12 @@ def game_path(game_id: str) -> Path:
         raise ValueError('Invalid game identifier')
     folder = DATA / 'games' / game_id
     metadata = read_json(profile_path(folder / 'game.json'), {})
+    if isinstance(metadata, dict) and 'private_file' in metadata:
+        name = metadata['private_file']
+        if (metadata.get('origin') != 'local' or not isinstance(name, str)
+                or not safe_filename(name) or not name.lower().endswith('.swf')):
+            raise ValueError('Invalid private movie path')
+        return profile_path(folder / 'files' / name)
     movie = metadata.get('movie') if isinstance(metadata, dict) else None
     if isinstance(movie, str) and re.fullmatch(r'[0-9a-f]{64}\.swf', movie):
         return profile_path(folder / movie)
@@ -330,13 +343,15 @@ def import_game(source: Path) -> str:
     sha = digest(source)
     game_id = 'local-' + sha
     dest = game_path(game_id)
-    record = read_json(dest.parent / 'game.json', None)
+    record = read_json(profile_path(DATA / 'games' / game_id / 'game.json'), None)
     if (dest.is_file() and digest(dest) == sha and isinstance(record, dict)
             and record.get('id') == game_id and record.get('sha256') == sha
             and record.get('origin') == 'local'
             and all(isinstance(record.get(key), str) for key in ('title', 'creator'))):
         verify_read_access(dest)
         return game_id
+    if dest.parent.name == 'files':
+        raise ValueError('Remove the damaged personal installation before importing again')
     with movie_file(dest.parent) as temp:
         shutil.copyfile(source, temp)
         if digest(temp) != sha:
@@ -358,7 +373,8 @@ def import_game(source: Path) -> str:
 
 
 def remove_game(game_id: str) -> None:
-    folder = game_path(game_id).parent
+    game_path(game_id)  # Validate the identifier and installed path.
+    folder = profile_path(DATA / 'games' / game_id)
     if folder.exists():
         trash = DATA / 'downloads' / f'removed-{uuid4().hex}'
         profile_path(trash)
@@ -459,6 +475,14 @@ def artwork_file(image: dict, progress=lambda n, t: None, cancel=None, *, allow_
     check_cancel(cancel)
     if path.is_file() and path.stat().st_size == size and digest(path) == sha:
         return path
+    if local and image.get('personal_path') and allow_download:
+        from . import personal
+        root = personal.configured()
+        if root:
+            data = personal.read_verified(personal.location(root, image['personal_path']), image, cancel)
+            folder.mkdir(parents=True, exist_ok=True)
+            store_image(data)
+            return path
     if local or not allow_download:
         return None
     fetch_asset({'url': url, 'sha': sha, 'size': size}, path, MAX_IMAGE, progress, cancel, attempts=1)
