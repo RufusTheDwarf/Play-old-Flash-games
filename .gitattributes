@@ -1,6 +1,7 @@
 # Keep historical third-party games, artwork and binaries out of launcher source archives.
 /games export-ignore
 /Ruffle export-ignore
+/personal-library export-ignore
 
 # Keep every game dependency byte-identical to its manifest checksum on checkout.
 /personal-library/games/** binary

@@ -1,15 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Optional read-only feed from a trusted local or synchronized directory."""
+"""Read a revision-pinned GitHub library or a trusted local directory."""
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
+from urllib.parse import quote
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 
-from . import core, storage, swf
+from . import collections, core, storage, swf
 
 ENV = 'FLASH_ARCHIVE_LIBRARY'
+BRANCH = 'main'
+RAW_HOST = 'raw.githubusercontent.com'
+REVISION = re.compile(r'[0-9a-f]{40}\Z')
 MAX_INDEX = 16 * 1024**2
 SUPPORT = {'.swf', '.json', '.xml', '.txt', '.bin', '.dat', '.jpg', '.jpeg', '.gif', '.png',
            '.mp3', '.ogg', '.wav', '.flv'}
@@ -32,6 +37,13 @@ def location(root, name):
     return core.external_path(storage.check_tree(root, root / relative(name)))
 
 
+def raw_url(revision, name):
+    if not isinstance(revision, str) or not REVISION.fullmatch(revision):
+        raise ValueError('Invalid library revision')
+    path = quote(relative(name).as_posix(), safe='/')
+    return f'https://{RAW_HOST}/{core.REPO}/{revision}/personal-library/{path}'
+
+
 def check_file(item, limit):
     if (not isinstance(item, dict) or not isinstance(item.get('sha256'), str)
             or not core.SHA.fullmatch(item['sha256']) or type(item.get('size_bytes')) is not int
@@ -40,7 +52,7 @@ def check_file(item, limit):
 
 
 def validate(index):
-    """Allow only display data, checked relative files and local artwork."""
+    """Validate the whole snapshot before replacing any cached metadata."""
     games = index.get('games') if isinstance(index, dict) else None
     if (not isinstance(games, list) or index.get('personal_version') != 1
             or type(index.get('count')) is not int or index.get('count') != len(games) or len(games) > 5000):
@@ -53,7 +65,7 @@ def validate(index):
     for game in games:
         check_file(game, core.MAX_GAME)
         fields.validate(game)
-        if any(k in game for k in ('distribution', 'download_url', 'asset_id')):
+        if any(k in game for k in ('distribution', 'download_url', 'asset_id', '_revision')):
             raise ValueError('Public payload in a personal library')
         key = game.get('id')
         if (not isinstance(key, str) or not core.ID.fullmatch(key) or not core.safe_filename(key)
@@ -66,16 +78,24 @@ def validate(index):
                 or game.get('file') != f'games/{key}/{name}'):
             raise ValueError('Invalid personal movie path')
         names = {name.casefold()}
+        directories = set()
         support = game.get('support', [])
         if not isinstance(support, list) or len(support) > 2000:
             raise ValueError('Invalid personal resources')
+        dependencies = game.get('dependencies', {})
+        if not isinstance(dependencies, dict) or dependencies.get('bundled', len(support)) != len(support):
+            raise ValueError('Incomplete personal resources')
         total = game['size_bytes']
         for item in support:
             check_file(item, core.MAX_GAME)
             path = relative(item.get('path'))
-            if path.suffix.lower() not in SUPPORT or path.as_posix().casefold() in names:
+            key_path = path.as_posix().casefold()
+            parents = {p.as_posix().casefold() for p in path.parents}
+            if (path.suffix.lower() not in SUPPORT or key_path in names or key_path in directories
+                    or parents.intersection(names)):
                 raise ValueError('Unexpected or duplicate resource')
-            names.add(path.as_posix().casefold())
+            directories.update(parents)
+            names.add(key_path)
             total += item['size_bytes']
         if total > 512 * 1024**2:
             raise ValueError('Game bundle too large')
@@ -96,11 +116,58 @@ def validate(index):
 
 
 def cache_path(root):
-    token = hashlib.sha256(str(root).encode()).hexdigest()[:20]
+    source = str(root) if root is not None else f'https://{RAW_HOST}/{core.REPO}/{BRANCH}'
+    token = hashlib.sha256(source.encode()).hexdigest()[:20]
     return core.profile_path(core.DATA / 'catalog' / f'personal-{token}.json')
 
 
+def pinned(snapshot):
+    if not isinstance(snapshot, dict):
+        raise ValueError('Invalid library cache')
+    revision = snapshot.get('revision')
+    raw_url(revision, 'manifest.json')
+    return [dict(game, _revision=revision) for game in validate(snapshot.get('index'))]
+
+
+def cached(root):
+    snapshot = core.read_json(cache_path(root), None)
+    if snapshot is None:
+        return []
+    return pinned(snapshot) if root is None else validate(snapshot)
+
+
+def synchronize_github(cancel=None):
+    # Read the ref once. Every file, including late artwork requests, uses this commit.
+    ref = collections.conditional_json(
+        f'https://api.github.com/repos/{core.REPO}/git/ref/heads/{BRANCH}', {}, {}, cancel)
+    obj = ref.get('object') if isinstance(ref, dict) else None
+    if (not isinstance(obj, dict) or obj.get('type') != 'commit'
+            or ref.get('ref') != f'refs/heads/{BRANCH}'):
+        raise ValueError('Unexpected GitHub library reference')
+    revision = obj.get('sha')
+    url = raw_url(revision, 'manifest.json')
+    cache = cache_path(None)
+    previous = core.read_json(cache, None)
+    core.check_cancel(cancel)
+    if isinstance(previous, dict) and previous.get('revision') == revision:
+        try:
+            return pinned(previous)
+        except (ValueError, ValidationError):
+            pass  # Repair a damaged cache from the same immutable source.
+    with core.request(url, {RAW_HOST}) as response:
+        if response.geturl() != url:
+            raise ValueError('Unexpected library manifest URL')
+        index = core.read_json_response(response, limit=MAX_INDEX, cancel=cancel)
+    snapshot = dict(revision=revision, index=index)
+    games = pinned(snapshot)
+    core.check_cancel(cancel)
+    core.atomic_json(cache, snapshot)
+    return games
+
+
 def synchronize(root, cancel=None):
+    if root is None:
+        return synchronize_github(cancel)
     with location(root, 'manifest.json').open('rb') as source:
         data = source.read(MAX_INDEX + 1)
     if len(data) > MAX_INDEX:
@@ -115,18 +182,21 @@ def synchronize(root, cancel=None):
 
 
 def display(game):
-    def local_image(image):
-        return {k: image[k] for k in ('kind', 'sha256', 'size_bytes')} | {
-            'local': True, 'personal_path': image['path']}
+    def picture(image):
+        item = {k: image[k] for k in ('kind', 'sha256', 'size_bytes')}
+        if '_revision' in game:
+            return dict(item, url=raw_url(game['_revision'], image['path']))
+        return dict(item, local=True, personal_path=image['path'])
     row = {k: game[k] for k in (*FIELDS, 'filename', 'size_bytes', 'sha256', 'compatibility') if k in game}
-    row.update(id='local-' + game['sha256'], origin='local', collection='Personal library',
-               rights_status='unverified', media=[local_image(i) for i in game.get('media', [])])
+    row.update(id='local-' + game['sha256'], origin='local',
+               collection='GitHub' if '_revision' in game else 'Personal library',
+               rights_status='unverified', media=[picture(i) for i in game.get('media', [])])
     if isinstance(game.get('dependencies'), dict):
         note = game['dependencies'].get('review')
         if isinstance(note, str):
             row['preservation'] = {'notes': note}
     if game.get('thumbnail'):
-        row['thumbnail'] = local_image(game['thumbnail'])
+        row['thumbnail'] = picture(game['thumbnail'])
     return row
 
 
@@ -153,7 +223,11 @@ def read_verified(path, item, cancel=None):
 
 
 def install(root, game, progress, cancel=None):
-    validate(dict(personal_version=1, count=1, games=[game]))
+    descriptor = dict(game)
+    revision = descriptor.pop('_revision', None)
+    if (root is None) != (revision is not None):
+        raise ValueError('Missing or inconsistent library source')
+    validate(dict(personal_version=1, count=1, games=[descriptor]))
     local = display(game)
     local.update(private_file=game['filename'], support=game.get('support', []))
     parent = core.profile_path(core.DATA / 'games')
@@ -169,11 +243,16 @@ def install(root, game, progress, cancel=None):
         bundle = stage / 'bundle'
         for item in files:
             name = item['path']
-            path = location(root, f"games/{game['id']}/{name}")
+            source = f"games/{game['id']}/{name}"
             storage.check_length(target / 'files' / name)
-            dest = storage.check_length(bundle / 'files' / name)
+            dest = core.profile_path(bundle / 'files' / name)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(read_verified(path, item, cancel))
+            if root is None:
+                core.download(raw_url(revision, source), dest, item['sha256'], item['size_bytes'],
+                              core.MAX_GAME, lambda n, _: progress(done + n, total),
+                              cancel=cancel, hosts={RAW_HOST})
+            else:
+                dest.write_bytes(read_verified(location(root, source), item, cancel))
             storage.verify_read_access(dest)
             if core.digest(dest) != item['sha256']:
                 raise ValueError('Personal copy changed')

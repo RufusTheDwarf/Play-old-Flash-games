@@ -105,6 +105,8 @@ class Redirects(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         checked_url(newurl, self.hosts)
+        if urlsplit(req.full_url).hostname == 'raw.githubusercontent.com':
+            raise ValueError('Unexpected redirect for a pinned GitHub file')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -119,16 +121,17 @@ def request(url: str, hosts: set[str] = HOSTS, *, extra_headers=None):
     return urllib.request.build_opener(Redirects(hosts)).open(req, timeout=12)
 
 
-def read_json_response(response):
+def read_json_response(response, *, limit=4 * 1024**2, cancel=None):
     deadline = time.monotonic() + 30
     data = bytearray()
     checked_url(response.geturl())
     read_chunk = getattr(response, 'read1', response.read)
     while chunk := read_chunk(64 * 1024):
+        check_cancel(cancel)
         if time.monotonic() > deadline:
             raise TimeoutError('GitHub response timed out')
         data.extend(chunk)
-        if len(data) > 4 * 1024**2:
+        if len(data) > limit:
             raise ValueError('GitHub response too large')
     return json.loads(data)
 
@@ -160,6 +163,8 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
                 source = request(url) if hosts is HOSTS else request(url, hosts)
                 with source as response:
                     checked_url(response.geturl(), hosts)
+                    if urlsplit(url).hostname == 'raw.githubusercontent.com' and response.geturl() != url:
+                        raise ValueError('Unexpected GitHub file URL')
                     received = 0
                     progress(0, size)
                     h = hashlib.sha256()
@@ -180,6 +185,8 @@ def download(url, target, sha, size, limit, progress=lambda n, t: None, *,
             os.replace(temp, target)
             return
         except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             check_cancel(cancel)
             if isinstance(exc, urllib.error.HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
                 raise

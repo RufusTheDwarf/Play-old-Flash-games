@@ -5,6 +5,12 @@ from collections import defaultdict
 
 from . import collections, core
 
+# The original demos still exist on a historical release and in older caches.
+RETIRED_DEMOS = {
+    '22b75dd1189e92f79bb2d8bd5d8bb62308237ded2e7018d387d7876e89217d8d',
+    '835eda621a72a2d006300eeb8b0266519bf84cbc8bae97fae2d178222152fa76',
+}
+
 PAYLOAD_FIELDS = (
     'distribution', 'download_url', 'size_bytes', 'sha256', 'rights', 'asset_id',
     'compatibility', 'offline', 'game_version', 'technical',
@@ -23,7 +29,8 @@ def categories(game):
 def library_rows(snapshot, installed):
     by_url = {asset['url']: asset for asset in snapshot.assets if asset.get('url')}
     by_sha = {}
-    approved = {entry['id']: entry for entry in snapshot.catalog['games']}
+    approved = {entry['id']: entry for entry in snapshot.catalog['games']
+                if entry['sha256'] not in RETIRED_DEMOS}
     local_groups = defaultdict(list)
     for game in approved.values():
         for payload in builds(game):
@@ -88,6 +95,8 @@ def discovery_rows(snapshot, review):
     reviewed_digests = {payload['sha256']: game for game, payload in by_url.values()}
     rows = []
     for asset in snapshot.assets:
+        if asset['sha256'] in RETIRED_DEMOS:
+            continue
         approved = by_url.get(asset.get('url'))
         if approved and collections.download_state(approved[1], {asset['url']: asset}, True)[0] == 'Available':
             continue

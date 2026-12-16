@@ -8,6 +8,7 @@ __pycache__/
 build/
 dist/
 .flash-archive-work/
+/RELEASE-v0.1.0/
 
 # Source collections, duplicate archives and Flashpoint installations
 /FLASH/
