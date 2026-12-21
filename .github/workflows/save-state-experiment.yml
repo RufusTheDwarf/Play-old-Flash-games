@@ -1,0 +1,27 @@
+name: Save state experiment
+
+on:
+  push:
+    branches: [feature/universal-save-states]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/save_states/**'
+      - '.github/workflows/save-state-experiment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Run experiment tests
+        run: python -m unittest discover -s experiments/save_states -v

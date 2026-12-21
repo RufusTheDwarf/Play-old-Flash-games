@@ -78,6 +78,10 @@ The [language settings](docs/i18n/README.md) add an English and French interface
 
 The Store refreshes the [GitHub library](docs/PERSONAL_LIBRARY.md) in the background. Refreshing leaves your installed games and saves in place. See the [Windows desktop guide](docs/WINDOWS_DESKTOP.md) for the installer build and acceptance checklist.
 
+### Save States / Phase 06
+
+The [Save States experiment](experiments/save_states/README.md) investigates runtime snapshots for Flash games without native saving. This branch includes an experimental file format, an original AVM1 regression fixture and an engine implementation plan. Ruffle capture and restoration are not available yet. The standard launcher remains unchanged.
+
 ### The Flash era
 
 Flash made it possible for independent creators to publish interactive experiences directly in a browser. Small games could spread across portals and communities without requiring a conventional installation. Racing, strategy, puzzle, platform and tower defense games were only a few examples of the variety of projects that emerged during this period.
