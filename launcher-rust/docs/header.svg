@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="230" viewBox="0 0 960 230" role="img" aria-labelledby="title desc">
+  <title id="title">Flash Archive | Phase 10</title>
+  <desc id="desc">Rust migration, desktop edition. Orange arcade console on charcoal.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#392b2c" stroke-width="1"/></pattern>
+    <linearGradient id="accent"><stop stop-color="#e63946"/><stop offset=".55" stop-color="#ff6b35"/><stop offset="1" stop-color="#ffb703"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="958" height="228" rx="13" fill="#171719" stroke="#ff6b35" stroke-width="2"/>
+  <rect x="12" y="12" width="936" height="206" rx="8" fill="url(#grid)"/>
+  <path d="M36 40H924M36 190H924" stroke="url(#accent)" stroke-width="2"/>
+  <g transform="translate(47 63)" fill="none" stroke="#ff6b35" stroke-width="4">
+    <rect width="112" height="104" rx="9" fill="#211b1d"/>
+    <rect x="13" y="13" width="86" height="59" rx="4"/>
+    <path d="M48 24 32 46H51L46 61 78 37H58L64 24Z" fill="#ffb703" stroke="none"/>
+    <path d="M18 87H36M27 78V96" stroke="#ffb703"/><circle cx="82" cy="87" r="5" fill="#e63946"/>
+  </g>
+  <g font-family="monospace">
+    <text x="186" y="80" fill="#ffb703" font-size="15" letter-spacing="3">FLASH ARCHIVE / DESKTOP EDITION</text>
+    <text x="186" y="127" fill="#f5eee8" font-size="37" font-weight="bold">PHASE 10 // RUST</text>
+    <text x="186" y="157" fill="#c5b7b1" font-size="16">Read-only core preview | Windows + Linux</text>
+    <text x="924" y="29" fill="#ff6b35" font-size="12" text-anchor="end">DEV / 010</text>
+    <text x="36" y="211" fill="#c5b7b1" font-size="12">RufusTheDwarf / Onlyrutsuu</text>
+    <text x="924" y="211" fill="#ffb703" font-size="12" text-anchor="end">GPL-3.0-or-later</text>
+  </g>
+</svg>

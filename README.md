@@ -267,6 +267,8 @@ The first edition uses a compact game list and details panel, a dark Qt styleshe
 
 See the [launcher technical guide](docs/LAUNCHER.md) for module boundaries and file handling.
 
+Development preview: [Phase 10 // Rust Migration](launcher-rust/README.md) documents an independent, read-only Rust core. The Python Desktop Edition remains the stable launcher.
+
 ### GitHub collection discovery
 
 The Store checks the library at startup and, by default, five minutes after each successful refresh. Use **Settings** to change the interval or **F5** to refresh manually. Each download uses the same Git commit as the manifest, including any levels, images and secondary SWFs. Every file must match its recorded size and SHA-256.
